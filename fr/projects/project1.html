@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="site-root" content="/" />
+  <title>Mémoire de licence : PPO vs MPC robuste sur un Roomba simulé - Leon Górecki</title>
+  <meta name="description" content="Comparaison structurée du Tube RMPC et du PPO sur la stabilité, la précision, la robustesse et la charge de calcul — en conditions nominales et avec refus GNSS." />
+  <meta name="theme-color" content="#070b12" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Mémoire de licence : PPO vs MPC robuste sur un Roomba simulé - Leon Górecki" />
+  <meta property="og:description" content="Comparaison structurée du Tube RMPC et du PPO sur la stabilité, la précision, la robustesse et la charge de calcul — en conditions nominales et avec refus GNSS." />
+  <meta property="og:url" content="https://www.leongorecki.eu/fr/projects/project1.html" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://www.leongorecki.eu/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="canonical" href="https://www.leongorecki.eu/fr/projects/project1.html" />
+  <link rel="alternate" hreflang="en" href="https://www.leongorecki.eu/projects/project1.html" />
+  <link rel="alternate" hreflang="fr" href="https://www.leongorecki.eu/fr/projects/project1.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.leongorecki.eu/projects/project1.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script defer src="/assets/main.js"></script>
+  <style>
+    /* ── project1 custom components ── */
+
+    /* Controllers grid */
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .ctrl-card {
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    .ctrl-rmpc {
+      border-left: 3px solid #4cc9e6;
+      background: rgba(76,201,230,0.05);
+    }
+    .ctrl-ppo {
+      border-left: 3px solid #6fb9cc;
+      background: rgba(111,185,204,0.05);
+    }
+    .ctrl-badge {
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .ctrl-rmpc .ctrl-badge { color: #4cc9e6; }
+    .ctrl-ppo  .ctrl-badge { color: #6fb9cc; }
+    .ctrl-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: rgba(255,255,255,0.88);
+    }
+    .ctrl-list {
+      margin: 0;
+      padding: 0 0 0 16px;
+      color: rgba(255,255,255,0.62);
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+
+    /* Stat row */
+    .stat-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .stat-box {
+      flex: 1;
+      min-width: 110px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #4cc9e6;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .stat-num.stat-safe { color: #4ade80; }
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.48);
+      line-height: 1.35;
+    }
+
+    /* Safety callout (overrides .card background) */
+    .callout {
+      background: rgba(76,201,230,0.06) !important;
+      border-color: rgba(76,201,230,0.22) !important;
+    }
+    .callout-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .callout-icon {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: #4cc9e6;
+    }
+    .callout strong {
+      color: #4cc9e6;
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .callout p {
+      margin: 0;
+      color: rgba(255,255,255,0.76);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* Delta grid */
+    .delta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .delta-item {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .delta-ctrl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #4cc9e6;
+      margin-bottom: 5px;
+    }
+    .delta-ctrl-ppo { color: #6fb9cc; }
+    .delta-metric {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.78);
+      font-weight: 500;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .delta-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .delta-up   { background: rgba(248,113,113,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.28); }
+    .delta-flat { background: rgba(250,204,21,0.11);  color: #fbbf24; border: 1px solid rgba(250,204,21,0.24); }
+    .delta-flag { background: rgba(111,185,204,0.13); color: #6fb9cc; border: 1px solid rgba(111,185,204,0.26); }
+    .delta-detail {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.36);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Verdict grid */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .verdict-card {
+      border-radius: 12px;
+      padding: 18px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-top: 3px solid transparent;
+    }
+    .verdict-rmpc    { border-top-color: #4cc9e6; }
+    .verdict-ppo     { border-top-color: #6fb9cc; }
+    .verdict-neutral { border-top-color: rgba(255,255,255,0.22); }
+    .verdict-badge {
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+    .verdict-rmpc    .verdict-badge { color: #4cc9e6; }
+    .verdict-ppo     .verdict-badge { color: #6fb9cc; }
+    .verdict-neutral .verdict-badge { color: rgba(255,255,255,0.42); }
+    .verdict-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.66);
+    }
+
+    /* GIF panels */
+    .gif-panel {
+      position: relative;
+    }
+    .gif-label {
+      display: inline-block;
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .gif-label-rmpc {
+      color: #4cc9e6;
+      background: rgba(76,201,230,0.12);
+      border: 1px solid rgba(76,201,230,0.28);
+    }
+    .gif-label-ppo {
+      color: #6fb9cc;
+      background: rgba(111,185,204,0.12);
+      border: 1px solid rgba(111,185,204,0.28);
+    }
+
+    @media (max-width: 600px) {
+      .ctrl-grid { grid-template-columns: 1fr; }
+      .stat-num  { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body data-project-id="1" data-project-slug="project1">
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div aria-hidden="true" class="mark"></div>
+        <div class="name">
+          <strong>Leon Górecki</strong>
+          <span>Ingénierie aérospatiale / mécanique</span>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-links">
+          <a class="pill" data-ui="home" href="/fr/">Accueil</a>
+          <a class="pill" data-ui="allProjects" href="/fr/projects/">Tous les projets</a>
+          <a class="pill" href="/notes/">Notes</a>
+        </div>
+        <div aria-label="Language switch" class="lang" role="group">
+          <a data-lang="en" href="/projects/project1.html">EN</a>
+          <a data-lang="fr" aria-current="page" href="/fr/projects/project1.html">FR</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" style="padding-bottom: 16px;">
+      <div class="hero-grid">
+        <div>
+          <h1 id="proj-title" style="margin-bottom: 10px;">Mémoire de licence : PPO vs MPC robuste sur un Roomba simulé</h1>
+          <p id="proj-desc" class="lead">Comparaison structurée du Tube RMPC et du PPO sur la stabilité, la précision, la robustesse et la charge de calcul — en conditions nominales et avec refus GNSS.</p>
+          <div id="proj-tags" class="meta" style="margin-top: 14px;"></div>
+          <div class="cta" style="margin-top: 18px;">
+            <a class="pill" id="proj-back" href="/projects/">Retour aux projets</a>
+            <a class="btn primary" id="p1-pdf-btn" href="/pracaINZ-nodata.pdf" target="_blank" rel="noopener noreferrer">Ouvrir le PDF du mémoire · 0,5 Mo</a>
+            <a class="btn" id="p1-repo-btn" href="https://github.com/leo-01000111/BEng-Thesis-PPOvsRMPC" target="_blank" rel="noopener noreferrer">Voir le dépôt</a>
+          </div>
+          <p class="small" id="p1-source" style="margin-top: 14px; color: var(--faint);">Mémoire de licence — Université de Technologie de Varsovie, nov. 2025. Directeur : Prof. Marcin Żugaj, DSc, Ing.</p>
+        </div>
+        <div class="hero-card">
+          <img id="proj-thumb" src="/assets/thumbs/robotDiagramReal-1200.webp" width="1200" height="847" alt="Project thumbnail" style="width:100%; height:auto; border-radius: 16px;" />
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Content">
+
+      <!-- 1 · Context -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-ctx-title">De quoi parle cette thèse</h2>
+        <p id="p1-ctx-text" class="muted" style="margin: 0; line-height: 1.72;">Titre complet : « Analyse comparative de l'apprentissage par renforcement et du contrôle prédictif robuste en conditions de refus GNSS sur une plateforme robotique mobile. » Un Roomba simulé navigue dans des environnements intérieurs encombrés, en suivant une trajectoire de référence tout en évitant les obstacles et une zone de refus GNSS locale. L'objectif de recherche était une comparaison structurée selon quatre dimensions : stabilité, précision, robustesse et charge de calcul — en conditions nominales et avec brouillage actif. Les deux contrôleurs ont été comparés sur 500 environnements identiques pour garantir une comparaison équitable et reproductible.</p>
+      </div>
+
+      <!-- 2 · Controllers at a glance -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-ctrl-title">Les contrôleurs en un coup d'œil</h2>
+        <div class="ctrl-grid">
+          <div class="ctrl-card ctrl-rmpc">
+            <div class="ctrl-badge">RMPC</div>
+            <div class="ctrl-name" id="p1-ctrl-rmpc-name">Tube Robust MPC</div>
+            <ul class="ctrl-list">
+              <li id="p1-ctrl-rmpc-1">Prédit les états futurs via un modèle dynamique explicite avec rejet de perturbations par LQR</li>
+              <li id="p1-ctrl-rmpc-2">La formulation tube borne l'effet du bruit — contraintes d'évitement d'obstacles garanties</li>
+              <li id="p1-ctrl-rmpc-3">Conservateur par construction ; taux de timeout de 10–15 % nécessitant une relaxation des contraintes en déploiement réel</li>
+            </ul>
+          </div>
+          <div class="ctrl-card ctrl-ppo">
+            <div class="ctrl-badge">PPO</div>
+            <div class="ctrl-name" id="p1-ctrl-ppo-name">Proximal Policy Optimisation (PPO)</div>
+            <ul class="ctrl-list">
+              <li id="p1-ctrl-ppo-1">Politique apprise de bout en bout par curriculum d'entraînement progressif — sans modèle explicite</li>
+              <li id="p1-ctrl-ppo-2">Passage direct dans un réseau de neurones ; 63× plus rapide en ligne que RMPC</li>
+              <li id="p1-ctrl-ppo-3">Taux de collision de 3–5 % en partie dû à un conflit de récompenses, pas nécessairement une limite fondamentale</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · In action -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-action-title">En action — course avec refus GNSS, environnement 044</h2>
+        <p id="p1-action-desc" class="muted" style="margin: 0 0 16px; font-size: 0.9rem; line-height: 1.6;">Même environnement, mêmes conditions. Observez comment chaque contrôleur gère la zone de refus.</p>
+        <div class="ctrl-grid">
+          <div class="gif-panel">
+            <div class="gif-label gif-label-rmpc">RMPC</div>
+            <video src="/assets/gifs/rmpc_deny.mp4"
+                   autoplay loop muted playsinline
+                   aria-label="RMPC controller navigating environment 044 under GNSS denial"
+                   style="width:100%; border-radius:10px; display:block;">
+            </video>
+          </div>
+          <div class="gif-panel">
+            <div class="gif-label gif-label-ppo">PPO</div>
+            <video src="/assets/gifs/ppo_deny.mp4"
+                   autoplay loop muted playsinline
+                   aria-label="PPO controller navigating environment 044 under GNSS denial"
+                   style="width:100%; border-radius:10px; display:block;">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 · Experiment at a glance -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-exp-title">L'expérience en chiffres</h2>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num">500</div>
+            <div class="stat-label" id="p1-stat-1">environnements évalués</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2</div>
+            <div class="stat-label" id="p1-stat-2">contrôleurs comparés</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2</div>
+            <div class="stat-label" id="p1-stat-3">conditions d'opération</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num stat-safe">0.0%</div>
+            <div class="stat-label" id="p1-stat-4">taux de collision RMPC</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 · Safety callout -->
+      <div class="card callout" style="grid-column: 1 / -1;">
+        <div class="callout-inner">
+          <svg class="callout-icon" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="width:20px;height:20px;">
+            <path fill-rule="evenodd" d="M9.661 2.237a.531.531 0 01.678 0 11.947 11.947 0 007.078 2.749.5.5 0 01.479.425c.069.52.104 1.05.104 1.589 0 5.162-3.26 9.563-7.834 11.256a.48.48 0 01-.332 0C5.26 16.563 2 12.162 2 7c0-.538.035-1.069.104-1.589a.5.5 0 01.48-.425 11.947 11.947 0 007.077-2.749z" clip-rule="evenodd" />
+          </svg>
+          <div>
+            <strong id="p1-safety-title">Résultat de sécurité</strong>
+            <p id="p1-safety-text">RMPC n'a enregistré aucune collision, ni en conditions nominales ni avec refus GNSS. PPO a percuté des obstacles dans 3,1 % des courses nominales et 4,7 % avec refus GPS — conséquence directe de l'absence de contraintes formelles d'évitement.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 · Results visualised -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-charts-title">Résultats visualisés</h2>
+        <div class="chart-grid-2">
+
+          <!-- Chart 1: Success Rate -->
+          <div class="chart-wrap">
+            <p class="chart-title" id="p1-chart1-title">Taux de succès</p>
+            <svg viewBox="0 0 580 148" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Success rate comparison: RMPC vs PPO under nominal and GNSS-denied conditions">
+              <line x1="148" y1="6" x2="148" y2="122" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <line x1="248" y1="6" x2="248" y2="122" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="348" y1="6" x2="348" y2="122" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="448" y1="6" x2="448" y2="122" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="548" y1="6" x2="548" y2="122" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="150" y="14" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.38)" letter-spacing="0.08em">NOMINAL</text>
+              <text x="150" y="76" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.38)" letter-spacing="0.08em">GNSS-DENIED</text>
+              <text x="144" y="29" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#4cc9e6" fill-opacity="0.9">RMPC</text>
+              <text x="144" y="51" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#6fb9cc" fill-opacity="0.9">PPO</text>
+              <text x="144" y="91" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#4cc9e6" fill-opacity="0.6">RMPC</text>
+              <text x="144" y="113" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#6fb9cc" fill-opacity="0.6">PPO</text>
+              <!-- RMPC Nominal 89.8% -->
+              <rect x="148" y="18" width="359" height="16" rx="4" fill="#4cc9e6" fill-opacity="0.82"/>
+              <text x="513" y="30" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.75)">89.8%</text>
+              <!-- PPO Nominal 93.6% -->
+              <rect x="148" y="38" width="374" height="16" rx="4" fill="#6fb9cc" fill-opacity="0.82"/>
+              <text x="528" y="50" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.75)">93.6%</text>
+              <line x1="148" y1="63" x2="548" y2="63" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+              <!-- RMPC Denied 85.2% -->
+              <rect x="148" y="80" width="341" height="16" rx="4" fill="#4cc9e6" fill-opacity="0.45"/>
+              <text x="495" y="92" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.55)">85.2%</text>
+              <!-- PPO Denied 91.3% -->
+              <rect x="148" y="100" width="365" height="16" rx="4" fill="#6fb9cc" fill-opacity="0.45"/>
+              <text x="519" y="112" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.55)">91.3%</text>
+              <text x="148" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">0%</text>
+              <text x="248" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">25%</text>
+              <text x="348" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">50%</text>
+              <text x="448" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">75%</text>
+              <text x="548" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">100%</text>
+            </svg>
+          </div>
+
+          <!-- Chart 2: Mean Cross-Track Error -->
+          <div class="chart-wrap">
+            <p class="chart-title" id="p1-chart2-title">Erreur transversale — plus bas = mieux</p>
+            <svg viewBox="0 0 580 148" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Mean cross-track error comparison: RMPC vs PPO">
+              <line x1="148" y1="6" x2="148" y2="122" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <line x1="281" y1="6" x2="281" y2="122" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="415" y1="6" x2="415" y2="122" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="548" y1="6" x2="548" y2="122" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="150" y="14" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.38)" letter-spacing="0.08em">NOMINAL</text>
+              <text x="150" y="76" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.38)" letter-spacing="0.08em">GNSS-DENIED</text>
+              <text x="144" y="29" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#4cc9e6" fill-opacity="0.9">RMPC</text>
+              <text x="144" y="51" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#6fb9cc" fill-opacity="0.9">PPO</text>
+              <text x="144" y="91" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#4cc9e6" fill-opacity="0.6">RMPC</text>
+              <text x="144" y="113" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#6fb9cc" fill-opacity="0.6">PPO</text>
+              <!-- RMPC Nominal 0.2664 m -->
+              <rect x="148" y="18" width="118" height="16" rx="4" fill="#4cc9e6" fill-opacity="0.82"/>
+              <text x="272" y="30" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.75)">0.266 m</text>
+              <!-- PPO Nominal 0.7312 m -->
+              <rect x="148" y="38" width="325" height="16" rx="4" fill="#6fb9cc" fill-opacity="0.82"/>
+              <text x="479" y="50" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.75)">0.731 m</text>
+              <line x1="148" y1="63" x2="548" y2="63" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+              <!-- RMPC Denied 0.3245 m -->
+              <rect x="148" y="80" width="144" height="16" rx="4" fill="#4cc9e6" fill-opacity="0.45"/>
+              <text x="298" y="92" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.55)">0.325 m</text>
+              <!-- PPO Denied 0.8515 m -->
+              <rect x="148" y="100" width="379" height="16" rx="4" fill="#6fb9cc" fill-opacity="0.45"/>
+              <text x="533" y="112" font-family="ui-sans-serif,sans-serif" font-size="11" fill="rgba(255,255,255,0.55)">0.852 m</text>
+              <text x="148" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">0</text>
+              <text x="281" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">0.3 m</text>
+              <text x="415" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">0.6 m</text>
+              <text x="548" y="138" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">0.9 m</text>
+            </svg>
+          </div>
+
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#4cc9e6;"></span>RMPC</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#6fb9cc;"></span>PPO</div>
+          <div class="legend-item" style="margin-left:auto;"><span>Full opacity = nominal &nbsp;·&nbsp; Faded = GNSS-denied</span></div>
+        </div>
+      </div>
+
+      <!-- 6 · Raw results table -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-raw-title">Résultats bruts (table de thèse, N = 500)</h2>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th id="p1-col-metric">Mesure</th>
+                <th id="p1-col-rmpc-nom">RMPC (nominal)</th>
+                <th id="p1-col-ppo-nom">PPO (nominal)</th>
+                <th id="p1-col-rmpc-den">RMPC (refus)</th>
+                <th id="p1-col-ppo-den">PPO (refus)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="p1-row-success">Succès [%]</td>
+                <td>89.8</td><td>93.6</td><td>85.2</td><td>91.3</td>
+              </tr>
+              <tr>
+                <td id="p1-row-collision">Collision [%]</td>
+                <td style="color:#4ade80;">0.0</td><td style="color:#f87171;">3.1</td><td style="color:#4ade80;">0.0</td><td style="color:#f87171;">4.7</td>
+              </tr>
+              <tr>
+                <td id="p1-row-timeout">Timeout [%]</td>
+                <td>10.2</td><td>3.3</td><td>14.8</td><td>4.0</td>
+              </tr>
+              <tr>
+                <td id="p1-row-xtemean">XTE_nom / XTE_mean [m]</td>
+                <td>0.2664</td><td>0.7312</td><td>0.3245</td><td>0.8515</td>
+              </tr>
+              <tr>
+                <td id="p1-row-xtein">XTE_in [m]</td>
+                <td>--</td><td>--</td><td>0.3209</td><td>0.2099</td>
+              </tr>
+              <tr>
+                <td id="p1-row-xteout">XTE_out [m]</td>
+                <td>--</td><td>--</td><td>0.3276</td><td>0.8667</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7 · GNSS denial impact -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-deg-title">Refus GNSS : impact sur les performances</h2>
+        <div class="delta-grid">
+          <div class="delta-item">
+            <div class="delta-ctrl">RMPC</div>
+            <div class="delta-metric" id="p1-deg-m1">Dégradation du suivi (nominal → refus)</div>
+            <div class="delta-badge delta-up">+21.8%</div>
+            <div class="delta-detail" id="p1-deg-d1">XTE moyenne 0,266 → 0,325 m</div>
+          </div>
+          <div class="delta-item">
+            <div class="delta-ctrl">RMPC</div>
+            <div class="delta-metric" id="p1-deg-m2">Cohérence en zone de refus (intérieur vs. extérieur)</div>
+            <div class="delta-badge delta-flat">−0.95%</div>
+            <div class="delta-detail" id="p1-deg-d2">XTE_in 0,321 m ≈ XTE_out 0,328 m</div>
+          </div>
+          <div class="delta-item">
+            <div class="delta-ctrl delta-ctrl-ppo">PPO</div>
+            <div class="delta-metric" id="p1-deg-m3">Dégradation du suivi (nominal → refus)</div>
+            <div class="delta-badge delta-up">+16.5%</div>
+            <div class="delta-detail" id="p1-deg-d3">XTE moyenne 0,731 → 0,852 m</div>
+          </div>
+          <div class="delta-item">
+            <div class="delta-ctrl delta-ctrl-ppo">PPO</div>
+            <div class="delta-metric" id="p1-deg-m4">Cohérence en zone de refus (intérieur vs. extérieur)</div>
+            <div class="delta-badge delta-flag">−75.8%</div>
+            <div class="delta-detail" id="p1-deg-d4">XTE_in 0,210 m vs XTE_out 0,867 m — pic après le refus</div>
+          </div>
+        </div>
+        <p class="small muted" id="p1-deg-note" style="margin: 14px 0 0; line-height: 1.65;">P_deg-nom : erreur de suivi avec refus vs nominale. P_deg-InOut : erreur à l'intérieur de la zone de refus par rapport à l'extérieur. Le −0,95 % de RMPC indique une dégradation uniforme. Le −75,8 % de PPO révèle qu'il suit bien à l'intérieur de la zone mais accumule une grande erreur après — suggérant une dérive de position qui s'amplifie une fois le refus terminé.</p>
+      </div>
+
+      <!-- 8 · Study setup + Key metric (2-col) -->
+      <div class="card">
+        <h2 id="p1-setup-title">Cadre de l'étude</h2>
+        <ul class="list">
+          <li id="p1-setup-1">Contrôleurs : Tube RMPC et PPO.</li>
+          <li id="p1-setup-2">Taille du jeu d'évaluation : N = 500 environnements.</li>
+          <li id="p1-setup-3">Mêmes mondes utilisés pour les deux contrôleurs et les deux configurations de refus.</li>
+          <li id="p1-setup-4">Conditions : nominale et GNSS refusé.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 id="p1-key-title">Définition de la mesure clé</h2>
+        <p id="p1-key-text" class="muted" style="margin:0; line-height:1.65;">La qualité de suivi est mesurée par la Cross-Track Error (XTE), définie comme la distance euclidienne entre la position du robot et le point de référence le plus proche, avec progression monotone de l'index le long de la trajectoire.</p>
+      </div>
+
+      <!-- 9 · Cost of deployment -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-work-title">Coût de déploiement</h2>
+        <p id="p1-work-note" class="muted" style="margin: 0 0 14px; font-size: 0.9rem; line-height: 1.65;">La vitesse de rollout mesure la rapidité avec laquelle chaque contrôleur émet des actions en fonctionnement. L'avantage de PPO (63× plus rapide) vient d'un passage direct dans un réseau de neurones, contre la résolution d'un problème d'optimisation en ligne à chaque pas de temps pour RMPC.</p>
+        <div class="table-wrap">
+          <table class="results-table" style="min-width:560px;">
+            <thead>
+              <tr>
+                <th id="p1-work-col-metric">Mesure</th>
+                <th id="p1-work-col-rmpc">Tube RMPC</th>
+                <th id="p1-work-col-ppo">PPO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="p1-work-row-impl">Temps d'implémentation [heures-homme]</td>
+                <td>24</td><td>120</td>
+              </tr>
+              <tr>
+                <td id="p1-work-row-train">Durée d'entraînement/réglage [h]</td>
+                <td>2</td><td>250</td>
+              </tr>
+              <tr>
+                <td id="p1-work-row-speed">Vitesse de rollout [actions/s]</td>
+                <td>20.2</td><td>1270</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 10 · Verdict -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2 id="p1-verdict-title">Verdict</h2>
+        <div class="verdict-grid">
+          <div class="verdict-card verdict-rmpc">
+            <div class="verdict-badge" id="p1-v1-badge">Sécurité &amp; Prévisibilité</div>
+            <p id="p1-v1-text">RMPC est le grand gagnant là où la sécurité est non-négociable. Zéro collision sur 1 000 courses et garanties formelles d'évitement font de lui le choix approprié pour les applications critiques. Point faible réel : un taux de timeout de 10–15 % — le solveur à horizon glissant ne trouve parfois pas de trajectoire faisable à temps, ce qui nécessiterait une relaxation des contraintes ou un contrôleur de secours en déploiement réel.</p>
+          </div>
+          <div class="verdict-card verdict-ppo">
+            <div class="verdict-badge" id="p1-v2-badge">Flexibilité &amp; Vitesse en ligne</div>
+            <p id="p1-v2-text">PPO égale ou dépasse RMPC sur le taux de succès brut et est 63× plus rapide en ligne. Résultat intra-contrôleur notable : la XTE de PPO est plus faible à l'intérieur de la zone de refus (0,21 m) qu'à l'extérieur (0,87 m) — il maintient la trajectoire correctement pendant le refus, mais accumule une dérive qui s'amplifie après le retour du GPS. Le taux de collision de 3–5 % est en partie un artefact de la forme de récompense — conflit entre suivi de trajectoire et évitement d'obstacles durant l'entraînement — et non nécessairement un plafond fondamental.</p>
+          </div>
+          <div class="verdict-card verdict-neutral">
+            <div class="verdict-badge" id="p1-v3-badge">À retenir honnêtement</div>
+            <p id="p1-v3-text">Pas de gagnant universel — et l'aveu honnête de la soutenance : l'environnement de test était peut-être trop simple pour un verdict définitif. RMPC excelle quand une opération lente (~20 fps) est acceptable et que des garanties de sécurité sont requises. Les forces relatives de PPO en adaptabilité et rejet du bruit se manifesteraient davantage dans des environnements plus complexes avec des perturbations plus sévères. La thèse établit une base reproductible ; une comparaison définitive nécessiterait les deux contrôleurs au même niveau d'optimisation.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card wrap" id="see-also" style="margin-top:16px;"></section>
+  </main>
+
+  <footer class="title-block" aria-label="Cartouche">
+    <div class="tb-cell"><span class="tb-key">Dessiné par</span><span class="tb-val">Leon Górecki</span></div>
+    <div class="tb-cell"><span class="tb-key">Feuille</span><span class="tb-val">THESIS</span></div>
+    <div class="tb-cell"><span class="tb-key">Échelle</span><span class="tb-val">NTS</span></div>
+    <div class="tb-cell"><span class="tb-key">Contact</span><span class="tb-val"><a href="mailto:leon.gorecki.fr@proton.me">leon.gorecki.fr@proton.me</a></span></div>
+    <div class="tb-cell"><span class="tb-key">Rév</span><span class="tb-val tb-rev">2026-06-15</span></div>
+    <div class="tb-cell"><span class="tb-key">©</span><span class="tb-val">© <span id="year"></span> Górecki</span></div>
+  </footer>
+<script data-goatcounter="https://leongorecki.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
