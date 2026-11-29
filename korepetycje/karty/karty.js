@@ -24,6 +24,7 @@ function norm(s){
   return String(s == null ? '' : s)
     .replace(/[−‒–—]/g, '-')
     .replace(/[·×⋅∙•]/g, '*')
+    .replace(/π/g, 'pi').replace(/√/g, 'sqrt')
     .replace(/\*\*/g, '^')
     .replace(/[{\[]/g, '(').replace(/[}\]]/g, ')')
     .replace(/:/g, '/')
@@ -40,6 +41,7 @@ function parseNum(raw){
     var mv = +mixed[2] + (+mixed[3]) / d0;
     return mixed[1] === '-' ? -mv : mv;
   }
+  if(/pi|sqrt|sin|cos|tan|tg/i.test(norm(s0))) return null;   /* π, √, trig: not a plain number */
   var s = norm(s0).replace(/(?:[a-ząćęłńóśźż%°]+\d?)(?:\/[a-z]+)?$/i, '');
   var m = s.match(/^([+-]?)(\d+(?:\.\d+)?|\.\d+)(?:\/(\d+(?:\.\d+)?))?$/);
   if(!m) return null;
@@ -58,20 +60,30 @@ function tokenize(s){
       if(!/^(\d+\.?\d*|\.\d+)$/.test(n)) throw new Error('num');
       t.push({k:'n', v:parseFloat(n), s:n}); i = j; continue;
     }
-    if(/[a-zA-Z]/.test(c)){ t.push({k:'v', v:c}); i++; continue; }
+    if(/[a-zA-Z]/.test(c)){
+      var w = s.slice(i).match(/^(sqrt|sin|cos|tan|tg|pi)/i);
+      if(w){
+        var nm = w[1].toLowerCase();
+        if(nm === 'pi') t.push({k:'n', v:Math.PI, s:'\\pi ', pi:true});
+        else t.push({k:'f', v:nm === 'tg' ? 'tan' : nm});
+        i += nm.length; continue;
+      }
+      t.push({k:'v', v:c}); i++; continue;
+    }
     if('+-*/^()'.indexOf(c) >= 0){ t.push({k:c}); i++; continue; }
     throw new Error('char');
   }
   var out = [];
   for(var k = 0; k < t.length; k++){
     var a = out[out.length - 1], b = t[k];
-    if(a && (a.k === 'n' || a.k === 'v' || a.k === ')') && (b.k === 'n' || b.k === 'v' || b.k === '(')) out.push({k:'*', imp:true});
+    if(a && (a.k === 'n' || a.k === 'v' || a.k === ')') && (b.k === 'n' || b.k === 'v' || b.k === '(' || b.k === 'f')) out.push({k:'*', imp:true});
     out.push(b);
   }
   return out;
 }
 
-/* AST: {t:'n',v} {t:'v',v} {t:'neg',a} {t:'+'|'-'|'*'|'/'|'^',a,b} {t:'()',a} */
+/* AST: {t:'n',v} {t:'v',v} {t:'neg',a} {t:'+'|'-'|'*'|'/'|'^',a,b} {t:'()',a} {t:'f',v:'sin'|'cos'|'tan'|'sqrt',a}
+ * A function takes the next atom: sin(pi*t) or sqrt3. sin(x)^2 = (sin x)^2. */
 function parse(raw){
   var toks = tokenize(norm(raw)), p = 0;
   if(!toks.length) throw new Error('empty');
@@ -101,6 +113,7 @@ function parse(raw){
     if(!tk) throw new Error('end');
     if(tk.k === 'n') return {t:'n', v:tk.v, s:tk.s};
     if(tk.k === 'v') return {t:'v', v:tk.v};
+    if(tk.k === 'f') return {t:'f', v:tk.v, a:atom()};
     if(tk.k === '('){ var e = expr(); if(peek() !== ')') throw new Error('paren'); p++; return {t:'()', a:e}; }
     throw new Error('token');
   }
@@ -120,6 +133,7 @@ function evalAst(n, env){
     case '*': return evalAst(n.a, env) * evalAst(n.b, env);
     case '/': return evalAst(n.a, env) / evalAst(n.b, env);
     case '^': return Math.pow(evalAst(n.a, env), evalAst(n.b, env));
+    case 'f': var x = evalAst(n.a, env); return n.v === 'sqrt' ? Math.sqrt(x) : Math[n.v](x);
   }
   throw new Error('node');
 }
@@ -150,13 +164,24 @@ function close(a, b){
 }
 
 /* value of a constant input (any notation), or null */
+var EXACT_RE = /pi|sqrt|sin|cos|tan|tg/i;          /* exact notation with π, √, trig */
+var UNIT_RE = /\s*(rad|hz|1\/s|m\/s\^?2|cm\/s\^?2|m\/s|cm\/s|mm|cm|m|s)\s*$/i;
 function constVal(raw){
   var v = parseNum(raw);
   if(v !== null) return v;
+  var r = constExpr(raw);
+  /* "pi/2 rad", "2pi s": strip a trailing unit, only for exact notation */
+  if(r === null && EXACT_RE.test(norm(raw))){
+    var u = String(raw).replace(UNIT_RE, '');
+    if(u !== String(raw)) r = constExpr(u);
+  }
+  return r;
+}
+function constExpr(raw){
   try{
     var ast = parse(raw);
     if(Object.keys(varCounts(ast)).length) return null;
-    v = evalAst(ast, {});
+    var v = evalAst(ast, {});
     return isFinite(v) ? v : null;
   }catch(e){ return null; }
 }
@@ -192,30 +217,41 @@ var Check = {
   num: function(ans, val){
     if(String(val).trim() === '') return {s:'empty'};
     var keys = [].concat(ans.key).map(function(k){ return constVal(k); });
+    var tol = ans.tol || 0, rtol = ans.rtol || 0;
+    function hit(x){
+      return keys.some(function(k){
+        if(tol) return Math.abs(x - k) <= tol;
+        if(rtol) return Math.abs(x - k) <= rtol * Math.abs(k);
+        return close(x, k);
+      });
+    }
     var v = parseNum(val);
     if(v === null){
       var cv = constVal(val);
       if(cv === null) return {s:'error', msg:'Nie rozumiem tego zapisu.'};
-      if(keys.some(function(k){ return close(cv, k); })) return {s:'form', msg:'Wartość dobra, ale zapisz wynik jako liczbę (np. 27/8 albo 3,375).'};
-      return {s:'bad'};
+      if(!hit(cv)) return {s:'bad'};
+      /* exact values with π or √ (pi/2, 2sqrt3) are a final answer; other notations are not */
+      if(EXACT_RE.test(norm(val)) && !/\^/.test(norm(val))) return {s:'ok'};
+      return {s:'form', msg:'Wartość dobra, ale zapisz wynik jako liczbę (np. 27/8 albo 3,375).'};
     }
-    var tol = ans.tol || 0, rtol = ans.rtol || 0;
-    var ok = keys.some(function(k){
-      if(tol) return Math.abs(v - k) <= tol;
-      if(rtol) return Math.abs(v - k) <= rtol * Math.abs(k);
-      return close(v, k);
-    });
-    return {s: ok ? 'ok' : 'bad'};
+    return {s: hit(v) ? 'ok' : 'bad'};
   },
   expr: function(ans, val){
     if(String(val).trim() === '') return {s:'empty'};
     var a, b;
+    val = String(val).replace(/^\s*[a-zA-Z]\w*\s*(\(\s*[a-z]\s*\))?\s*=\s*/, '');  /* drop "x(t) =" */
     try{ a = parse(val); }catch(e){ return {s:'error', msg:'Nie rozumiem tego zapisu.'}; }
     b = parse(ans.key);
     var vars = Object.keys(Object.assign({}, varCounts(a), varCounts(b)));
     var pts = samplePoints(vars, 8), same = true;
     try{
-      for(var i = 0; i < pts.length; i++){ if(!close(evalAst(a, pts[i]), evalAst(b, pts[i]))){ same = false; break; } }
+      var va = pts.map(function(pt){ return evalAst(a, pt); }), vb = pts.map(function(pt){ return evalAst(b, pt); });
+      /* rtol: tolerance relative to the largest |key value| at the sample points (rounded coefficients) */
+      var scale = Math.max.apply(null, vb.map(Math.abs));
+      for(var i = 0; i < pts.length; i++){
+        var hitI = ans.rtol ? isFinite(va[i]) && Math.abs(va[i] - vb[i]) <= ans.rtol * scale : close(va[i], vb[i]);
+        if(!hitI){ same = false; break; }
+      }
     }catch(e){ return {s:'error', msg:'Nie rozumiem tego zapisu.'}; }
     if(!same) return {s:'bad'};
     if(ans.noNeg !== false && hasNegExp(a)) return {s:'form', msg:'Dobrze, ale zapisz wynik bez wykładników ujemnych.'};
@@ -272,6 +308,8 @@ function texOf(n){
     case '*': return texOf(n.a) + (n.imp ? '' : '\\cdot ') + texOf(n.b);
     case '/': return '\\frac{' + texOf(strip(n.a)) + '}{' + texOf(strip(n.b)) + '}';
     case '^': return '{' + texOf(n.a) + '}^{' + texOf(strip(n.b)) + '}';
+    case 'f': return n.v === 'sqrt' ? '\\sqrt{' + texOf(strip(n.a)) + '}'
+      : (n.v === 'tan' ? '\\operatorname{tg}' : '\\' + n.v) + '\\left(' + texOf(strip(n.a)) + '\\right)';
   }
   return '';
 }
@@ -551,6 +589,8 @@ function render(){
     '<li>Ułamek: <code>3/4</code>, liczba mieszana: <code>1 1/2</code>, dziesiętna: <code>0,25</code> lub <code>0.25</code></li>' +
     '<li>Potęga: <code>2^7</code>, wykładnik ujemny: <code>10^-4</code>, złożony wykładnik w nawiasie: <code>2^(n+2)</code></li>' +
     '<li>Mnożenie: <code>4,7*10^-4</code> albo bez znaku: <code>2xy</code></li>' +
+    (/sin|cos|pi|sqrt/.test(JSON.stringify(sheet.tasks.map(function(t){ return t.parts.map(function(p){ return (p.answers || []).map(function(x){ return x.key; }); }); })))
+      ? '<li>π: <code>pi</code> lub <code>π</code>, pierwiastek: <code>sqrt(3)</code> lub <code>√3</code>, funkcje z nawiasem: <code>0,03sin(2πt+π/2)</code></li>' : '') +
     '<li>Jednostkę możesz pominąć. Pod polem widać, jak program odczytał Twój zapis.</li>' +
     '<li>Zielone pole: dobrze. Czerwone: źle. Żółte: wynik dobry, ale trzeba go jeszcze uprościć lub zapisać inaczej.</li>' +
     '</ul>';

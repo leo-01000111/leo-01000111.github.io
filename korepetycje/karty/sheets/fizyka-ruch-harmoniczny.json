@@ -1,0 +1,2611 @@
+{
+  "id": "fizyka-ruch-harmoniczny",
+  "track": "fizyka",
+  "levels": [
+    "PR"
+  ],
+  "order": 2,
+  "kicker": "Fizyka · Drgania i fale",
+  "title": "Ruch harmoniczny",
+  "subtitle": "Równanie ruchu, prędkość, przyspieszenie · zadania maturalne – poziom rozszerzony",
+  "description": "Czterdzieści trzy zadania z ruchu harmonicznego: równanie ruchu, prędkość i przyspieszenie, wykresy, siła zwracająca oraz zadania złożone.",
+  "date": "2026-11-29",
+  "intro": "W całej karcie $x(t)=A\\sin(\\omega t+\\varphi_0)$, gdzie $A>0$, a faza początkowa $\\varphi_0$ jest podana w radianach i leży w przedziale $[0,2\\pi)$. Wszystkie wielkości podajemy w jednostkach SI, jeśli zadanie nie mówi inaczej, a $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Wyniki z $\\pi$ możesz wpisać jako $4\\pi$ albo jako liczbę. Sprawdzarka toleruje zaokrąglenia do około $1\\%$. W równaniach ruchu pisz np. <code>0,05sin(4πt+π/3)</code>; dopuszczalna jest każda równoważna postać (np. z cosinusem).",
+  "tasks": [
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=0{,}05\\,\\sin\\!\\left(4\\pi t+\\frac{\\pi}{3}\\right)$ (w metrach, $t$ w sekundach).",
+      "parts": [
+        {
+          "q": "Podaj amplitudę i fazę początkową.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "m",
+              "key": "0.05"
+            },
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Porównujemy z $x=A\\sin(\\omega t+\\varphi_0)$: $A=0{,}05\\,\\mathrm{m}$, $\\varphi_0=\\frac{\\pi}{3}\\,\\mathrm{rad}$."
+        },
+        {
+          "q": "Podaj pulsację.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "4*pi",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Współczynnik przy $t$ to pulsacja: $\\omega=4\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}\\approx 12{,}6\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz okres i częstotliwość.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.5"
+            },
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "2"
+            }
+          ],
+          "solution": "$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{4\\pi}=0{,}5\\,\\mathrm{s}$, $f=\\frac{1}{T}=2\\,\\mathrm{Hz}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Okres drgań wahadła wynosi $T=0{,}4\\,\\mathrm{s}$.",
+      "parts": [
+        {
+          "q": "Oblicz częstotliwość drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "2.5"
+            }
+          ],
+          "solution": "$f=\\frac{1}{T}=\\frac{1}{0{,}4}=2{,}5\\,\\mathrm{Hz}$."
+        },
+        {
+          "q": "Oblicz pulsację.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "5*pi",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{0{,}4}=5\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}\\approx 15{,}7\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Kamerton wykonuje drgania o częstotliwości $f=440\\,\\mathrm{Hz}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań. Podaj w milisekundach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "ms",
+              "key": "2.27273",
+              "display": "≈ 2,273 ms",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=\\frac{1}{f}=\\frac{1}{440}\\,\\mathrm{s}\\approx 2{,}27\\cdot 10^{-3}\\,\\mathrm{s}=2{,}27\\,\\mathrm{ms}$."
+        },
+        {
+          "q": "Oblicz pulsację.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "2764.6",
+              "display": "≈ 2765 rad/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=880\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}\\approx 2765\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Pulsacja drgań wynosi $\\omega=6\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "pi/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{6}=\\frac{\\pi}{3}\\,\\mathrm{s}\\approx 1{,}05\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz częstotliwość drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "3/pi",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$f=\\frac{\\omega}{2\\pi}=\\frac{6}{2\\pi}=\\frac{3}{\\pi}\\,\\mathrm{Hz}\\approx 0{,}955\\,\\mathrm{Hz}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=0{,}2\\,\\sin\\!\\left(2\\pi t+\\frac{\\pi}{6}\\right)$ (w metrach). <i>Faza</i> to argument sinusa, czyli $2\\pi t+\\frac{\\pi}{6}$.",
+      "parts": [
+        {
+          "q": "Oblicz fazę drgań w chwili $t=0{,}25\\,\\mathrm{s}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "faza $=$",
+              "unit": "rad",
+              "key": "2*pi/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$2\\pi\\cdot 0{,}25+\\frac{\\pi}{6}=\\frac{\\pi}{2}+\\frac{\\pi}{6}=\\frac{2\\pi}{3}\\,\\mathrm{rad}$."
+        },
+        {
+          "q": "Oblicz fazę drgań w chwili $t=1{,}5\\,\\mathrm{s}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "faza $=$",
+              "unit": "rad",
+              "key": "19*pi/6",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$2\\pi\\cdot 1{,}5+\\frac{\\pi}{6}=3\\pi+\\frac{\\pi}{6}=\\frac{19\\pi}{6}\\,\\mathrm{rad}\\approx 9{,}95\\,\\mathrm{rad}$."
+        },
+        {
+          "q": "Ile wynosi wychylenie w chwili $t=1{,}5\\,\\mathrm{s}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x =$",
+              "unit": "m",
+              "key": "-0.1"
+            }
+          ],
+          "solution": "$\\sin\\frac{19\\pi}{6}=\\sin\\!\\left(3\\pi+\\frac{\\pi}{6}\\right)=-\\sin\\frac{\\pi}{6}=-\\frac12$, więc $x=0{,}2\\cdot\\left(-\\frac12\\right)=-0{,}1\\,\\mathrm{m}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Wybierz poprawną odpowiedź.",
+      "parts": [
+        {
+          "q": "Amplituda drgań wzrosła dwukrotnie, a częstotliwość się nie zmieniła. Okres drgań:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zmaleje",
+                "nie zmieni się",
+                "wzrośnie"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Okres zależy od częstotliwości ($T=1/f$), a nie od amplitudy. Nie zmieni się."
+        },
+        {
+          "q": "Okres drgań wzrósł dwukrotnie. Częstotliwość drgań:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zmaleje dwukrotnie",
+                "nie zmieni się",
+                "wzrośnie dwukrotnie"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$f=\\frac1T$. Gdy $T$ rośnie dwa razy, $f$ maleje dwa razy."
+        },
+        {
+          "q": "Częstotliwość drgań wzrosła trzykrotnie. Pulsacja:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zmaleje trzykrotnie",
+                "nie zmieni się",
+                "wzrośnie trzykrotnie"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "$\\omega=2\\pi f$, więc $\\omega$ jest proporcjonalna do $f$ i rośnie trzy razy."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Ciężarek na sprężynie wykonał $90$ pełnych drgań w czasie $1\\,\\mathrm{min}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "2/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=\\frac{60\\,\\mathrm{s}}{90}=\\frac{2}{3}\\,\\mathrm{s}\\approx 0{,}667\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz częstotliwość.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "1.5"
+            }
+          ],
+          "solution": "$f=\\frac{90}{60\\,\\mathrm{s}}=1{,}5\\,\\mathrm{Hz}$."
+        },
+        {
+          "q": "Oblicz pulsację.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "3*pi",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=3\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}\\approx 9{,}42\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Zapisz każde z równań w postaci $x(t)=A\\sin(\\omega t+\\varphi_0)$ z amplitudą $A>0$ i fazą początkową $\\varphi_0\\in[0,2\\pi)$.",
+      "parts": [
+        {
+          "q": "$x(t)=0{,}12\\cos(2\\pi t)$. Podaj $\\varphi_0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi/2",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\cos\\alpha=\\sin\\!\\left(\\alpha+\\frac{\\pi}{2}\\right)$, więc $x=0{,}12\\sin\\!\\left(2\\pi t+\\frac{\\pi}{2}\\right)$ i $\\varphi_0=\\frac{\\pi}{2}$."
+        },
+        {
+          "q": "$x(t)=-0{,}08\\sin(\\pi t)$. Podaj $A$ i $\\varphi_0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "m",
+              "key": "0.08"
+            },
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$-\\sin\\alpha=\\sin(\\alpha+\\pi)$, więc $x=0{,}08\\sin(\\pi t+\\pi)$: $A=0{,}08\\,\\mathrm{m}$, $\\varphi_0=\\pi$."
+        },
+        {
+          "q": "$x(t)=0{,}05\\sin\\!\\left(3t-\\frac{\\pi}{2}\\right)$. Podaj $\\varphi_0$ z przedziału $[0,2\\pi)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "3*pi/2",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Faza początkowa $-\\frac{\\pi}{2}$ różni się o $2\\pi$ od $\\frac{3\\pi}{2}$, bo $-\\frac{\\pi}{2}+2\\pi=\\frac{3\\pi}{2}$. Zatem $\\varphi_0=\\frac{3\\pi}{2}\\approx 4{,}71\\,\\mathrm{rad}$."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=0{,}1\\,\\sin\\!\\left(2\\pi t+\\frac{\\pi}{6}\\right)$ (w metrach). Rozważ chwilę $t=0{,}25\\,\\mathrm{s}$. Faza w tej chwili wynosi $\\frac{2\\pi}{3}$.",
+      "parts": [
+        {
+          "q": "Oblicz wychylenie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x =$",
+              "unit": "m",
+              "key": "0.0866025",
+              "display": "≈ 0,0866 m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x=0{,}1\\sin\\frac{2\\pi}{3}=0{,}1\\cdot\\frac{\\sqrt3}{2}\\approx 0{,}0866\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Oblicz prędkość.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "unit": "m/s",
+              "key": "-0.314159",
+              "display": "≈ −0,3142 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v=A\\omega\\cos(\\omega t+\\varphi_0)=0{,}1\\cdot 2\\pi\\cdot\\cos\\frac{2\\pi}{3}=0{,}2\\pi\\cdot\\left(-\\frac12\\right)=-0{,}1\\pi\\approx -0{,}314\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Ciało porusza się w stronę ujemnych $x$."
+        },
+        {
+          "q": "Oblicz przyspieszenie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "-3.41893",
+              "display": "≈ −3,419 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a=-\\omega^2x=-(2\\pi)^2\\cdot 0{,}0866\\approx -3{,}42\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=0{,}03\\,\\sin(8\\pi t)$ (w metrach).",
+      "parts": [
+        {
+          "q": "Oblicz maksymalną prędkość.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.753982",
+              "display": "≈ 0,754 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=0{,}03\\cdot 8\\pi=0{,}24\\pi\\approx 0{,}754\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalne przyspieszenie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "18.9496",
+              "display": "≈ 18,95 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a_{max}=A\\omega^2=0{,}03\\cdot(8\\pi)^2=1{,}92\\pi^2\\approx 18{,}9\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Przyspieszenie ma największą wartość bezwzględną:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "w położeniu równowagi",
+                "w skrajnych położeniach"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$|a|=\\omega^2|x|$ jest największe, gdy $|x|=A$, czyli w skrajnych położeniach. W położeniu równowagi $a=0$, a prędkość jest maksymalna."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Ciało drga z okresem $T=0{,}8\\,\\mathrm{s}$ i amplitudą $A=5\\,\\mathrm{cm}$.",
+      "parts": [
+        {
+          "q": "Oblicz pulsację.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "7.85398",
+              "display": "≈ 7,854 rad/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{0{,}8}=2{,}5\\pi\\approx 7{,}85\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość ciała.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.392699",
+              "display": "≈ 0,3927 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=0{,}05\\cdot 7{,}85\\approx 0{,}393\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalne przyspieszenie ciała.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "3.08425",
+              "display": "≈ 3,084 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a_{max}=A\\omega^2=0{,}05\\cdot 7{,}85^2\\approx 3{,}08\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Ciało drga ruchem harmonicznym z pulsacją $\\omega=4\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$. Oś $x$ ma początek w położeniu równowagi.",
+      "parts": [
+        {
+          "q": "Oblicz przyspieszenie ciała w chwili, gdy $x=0{,}05\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "-0.8"
+            }
+          ],
+          "solution": "$a=-\\omega^2x=-16\\cdot 0{,}05=-0{,}8\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie ciała w chwili, gdy $x=-0{,}12\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "1.92"
+            }
+          ],
+          "solution": "$a=-16\\cdot(-0{,}12)=+1{,}92\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Przyspieszenie jest zawsze skierowane do położenia równowagi."
+        },
+        {
+          "q": "Dla jakiej wartości bezwzględnej wychylenia $|x|$ przyspieszenie ma wartość $3{,}2\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$|x| =$",
+              "unit": "m",
+              "key": "0.2"
+            }
+          ],
+          "solution": "$|x|=\\frac{|a|}{\\omega^2}=\\frac{3{,}2}{16}=0{,}2\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Wykaż, że dla $x(t)=A\\sin(\\omega t+\\varphi_0)$ zachodzi $a=-\\omega^2x$.",
+          "answers": [
+            {
+              "type": "self"
+            }
+          ],
+          "solution": "Przyspieszenie to pochodna prędkości, a prędkość to pochodna położenia. $v(t)=A\\omega\\cos(\\omega t+\\varphi_0)$, $a(t)=-A\\omega^2\\sin(\\omega t+\\varphi_0)$. Ponieważ $x=A\\sin(\\omega t+\\varphi_0)$, więc $a=-\\omega^2\\cdot A\\sin(\\omega t+\\varphi_0)=-\\omega^2x$."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Amplituda drgań wynosi $A=0{,}10\\,\\mathrm{m}$, a pulsacja $\\omega=10\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$. Skorzystaj ze wzoru $v=\\omega\\sqrt{A^2-x^2}$ na wartość prędkości.",
+      "parts": [
+        {
+          "q": "Oblicz wartość prędkości w chwili, gdy $|x|=0{,}06\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "unit": "m/s",
+              "key": "0.8"
+            }
+          ],
+          "solution": "$v=10\\sqrt{0{,}1^2-0{,}06^2}=10\\sqrt{0{,}0064}=10\\cdot 0{,}08=0{,}8\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz wartość prędkości w chwili, gdy $|x|=0{,}08\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "unit": "m/s",
+              "key": "0.6"
+            }
+          ],
+          "solution": "$v=10\\sqrt{0{,}01-0{,}0064}=10\\sqrt{0{,}0036}=10\\cdot 0{,}06=0{,}6\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Przy jakim $|x|$ wartość prędkości jest równa połowie wartości maksymalnej?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$|x| =$",
+              "unit": "m",
+              "key": "0.05*sqrt(3)",
+              "rtol": 0.01,
+              "display": "≈ 0,0866 m"
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=1\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$, więc $v=0{,}5\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Z $v=\\omega\\sqrt{A^2-x^2}$: $A^2-x^2=\\left(\\frac{0{,}5}{10}\\right)^2=0{,}0025$, $x^2=0{,}0075$, $|x|=0{,}05\\sqrt3\\approx 0{,}0866\\,\\mathrm{m}$."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Ciężarek drga na sprężynie wokół położenia równowagi. Wybierz poprawne dokończenia.",
+      "parts": [
+        {
+          "q": "Wartość prędkości jest największa:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "w położeniu równowagi",
+                "w skrajnych położeniach"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Z $v=\\omega\\sqrt{A^2-x^2}$: dla $x=0$ mamy $v=A\\omega=v_{max}$."
+        },
+        {
+          "q": "Wartość przyspieszenia jest równa zeru:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "w położeniu równowagi",
+                "w skrajnych położeniach"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$a=-\\omega^2x=0$ dla $x=0$."
+        },
+        {
+          "q": "Chwilowo ciężarek się zatrzymuje ($v=0$):",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "w położeniu równowagi",
+                "w skrajnych położeniach"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Dla $|x|=A$ mamy $v=\\omega\\sqrt{A^2-A^2}=0$. Tam ciężarek zawraca."
+        },
+        {
+          "q": "Przyspieszenie jest skierowane:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zgodnie z wychyleniem",
+                "przeciwnie do wychylenia"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$a=-\\omega^2x$. Znak minus oznacza, że $a$ ma zwrot przeciwny do $x$, czyli ku położeniu równowagi."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=0{,}06\\,\\sin(10t)$ (w metrach). Argument sinusa jest w radianach, więc ustaw kalkulator w tryb RAD. Rozważ chwilę $t=0{,}2\\,\\mathrm{s}$.",
+      "parts": [
+        {
+          "q": "Oblicz wychylenie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x =$",
+              "unit": "m",
+              "key": "0.0545578",
+              "display": "≈ 0,05456 m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x=0{,}06\\sin(10\\cdot 0{,}2)=0{,}06\\sin 2\\approx 0{,}06\\cdot 0{,}9093\\approx 0{,}0546\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Oblicz prędkość.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "unit": "m/s",
+              "key": "-0.249688",
+              "display": "≈ −0,2497 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v=A\\omega\\cos(\\omega t)=0{,}6\\cos 2\\approx 0{,}6\\cdot(-0{,}4161)\\approx -0{,}250\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "-5.45578",
+              "display": "≈ −5,456 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a=-\\omega^2x=-100\\cdot 0{,}0546\\approx -5{,}46\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ]
+    },
+    {
+      "label": "Wychylenie, prędkość, przyspieszenie",
+      "cols": 1,
+      "prompt": "Ciało drga ruchem harmonicznym z amplitudą $A$. Podaj stosunki (liczby bez jednostek).",
+      "parts": [
+        {
+          "q": "Ile wynosi stosunek $\\dfrac{v}{v_{max}}$ w chwili, gdy $x=\\frac{A}{2}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\dfrac{v}{v_{max}} =$",
+              "key": "sqrt(3)/2",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v=\\omega\\sqrt{A^2-\\frac{A^2}{4}}=\\omega A\\frac{\\sqrt3}{2}$, więc $\\frac{v}{v_{max}}=\\frac{\\sqrt3}{2}\\approx 0{,}866$."
+        },
+        {
+          "q": "Ile wynosi stosunek $\\dfrac{|a|}{a_{max}}$ w chwili, gdy $x=\\frac{A}{2}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\dfrac{|a|}{a_{max}} =$",
+              "key": "0.5"
+            }
+          ],
+          "solution": "$|a|=\\omega^2|x|=\\omega^2\\frac{A}{2}$, więc $\\frac{|a|}{a_{max}}=\\frac12$."
+        },
+        {
+          "q": "Ile wynosi stosunek $\\dfrac{v}{v_{max}}$ w chwili, gdy $|x|=0{,}8A$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\dfrac{v}{v_{max}} =$",
+              "key": "0.6"
+            }
+          ],
+          "solution": "$\\frac{v}{v_{max}}=\\frac{\\omega\\sqrt{A^2-0{,}64A^2}}{\\omega A}=\\sqrt{0{,}36}=0{,}6$."
+        }
+      ]
+    },
+    {
+      "label": "Równanie ruchu",
+      "cols": 1,
+      "prompt": "Ciało drga z amplitudą $A=4\\,\\mathrm{cm}$ i częstotliwością $f=0{,}5\\,\\mathrm{Hz}$. W chwili $t=0$ jest w położeniu równowagi i porusza się w stronę dodatnich $x$ ($\\varphi_0=0$). Zapisz równania w jednostkach SI.",
+      "parts": [
+        {
+          "q": "Podaj $x(t)$ w metrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$x(t) =$",
+              "key": "0.04*sin(pi*t)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "0.04cos(pi*t-pi/2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.04sin(2pi*t)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $A=0{,}04\\,\\mathrm{m}$: $x(t)=0{,}04\\sin(\\pi t)$."
+        },
+        {
+          "q": "Podaj $v(t)$ w metrach na sekundę.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$v(t) =$",
+              "key": "0.1257*cos(pi*t)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "0.04*pi*cos(pi*t)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.04*pi*sin(pi*t)",
+                  "expect": "bad"
+                }
+              ],
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v(t)=A\\omega\\cos(\\omega t)=0{,}04\\pi\\cos(\\pi t)\\approx 0{,}126\\cos(\\pi t)$."
+        },
+        {
+          "q": "Podaj $a(t)$ w metrach na sekundę do kwadratu.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$a(t) =$",
+              "key": "-0.3948*sin(pi*t)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "-0.04*pi*pi*sin(pi*t)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.3948*sin(pi*t)",
+                  "expect": "bad"
+                }
+              ],
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a(t)=-A\\omega^2\\sin(\\omega t)=-0{,}04\\pi^2\\sin(\\pi t)\\approx -0{,}395\\sin(\\pi t)$."
+        }
+      ]
+    },
+    {
+      "label": "Równanie ruchu",
+      "cols": 1,
+      "prompt": "Ciało drga z amplitudą $A=0{,}12\\,\\mathrm{m}$ i okresem $T=2\\,\\mathrm{s}$. Faza początkowa wynosi $\\varphi_0=\\frac{\\pi}{3}$.",
+      "parts": [
+        {
+          "q": "Podaj $x(t)$ w metrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$x(t) =$",
+              "key": "0.12*sin(pi*t+pi/3)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "0.12cos(pi*t-pi/6)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.12sin(2pi*t+pi/3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, więc $x(t)=0{,}12\\sin\\!\\left(\\pi t+\\frac{\\pi}{3}\\right)$."
+        },
+        {
+          "q": "Podaj $a(t)$ w metrach na sekundę do kwadratu.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$a(t) =$",
+              "key": "-1.1844*sin(pi*t+pi/3)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "-0.12*pi*pi*sin(pi*t+pi/3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1.1844*cos(pi*t+pi/3)",
+                  "expect": "bad"
+                }
+              ],
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a(t)=-A\\omega^2\\sin(\\omega t+\\varphi_0)=-0{,}12\\pi^2\\sin\\!\\left(\\pi t+\\frac{\\pi}{3}\\right)\\approx -1{,}18\\sin\\!\\left(\\pi t+\\frac{\\pi}{3}\\right)$."
+        }
+      ]
+    },
+    {
+      "label": "Równanie ruchu",
+      "cols": 1,
+      "prompt": "Ciało o amplitudzie $A=0{,}05\\,\\mathrm{m}$ i pulsacji $\\omega=3\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$ w chwili $t=0$ znajduje się w skrajnym położeniu dodatnim ($x=+A$).",
+      "parts": [
+        {
+          "q": "Podaj fazę początkową.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi/2",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x(0)=A\\sin\\varphi_0=A$, więc $\\sin\\varphi_0=1$ i $\\varphi_0=\\frac{\\pi}{2}$."
+        },
+        {
+          "q": "Podaj $x(t)$ w metrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$x(t) =$",
+              "key": "0.05*sin(3*t+pi/2)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "0.05cos(3t)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.05sin(3t)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x(t)=0{,}05\\sin\\!\\left(3t+\\frac{\\pi}{2}\\right)=0{,}05\\cos(3t)$."
+        },
+        {
+          "q": "Podaj $v(t)$ w metrach na sekundę.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$v(t) =$",
+              "key": "0.15*cos(3*t+pi/2)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "-0.15sin(3t)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.15sin(3t)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$v(t)=A\\omega\\cos(\\omega t+\\varphi_0)=0{,}15\\cos\\!\\left(3t+\\frac{\\pi}{2}\\right)=-0{,}15\\sin(3t)$. W chwili $t=0$ prędkość jest zerowa, bo ciało jest w skrajnym położeniu."
+        }
+      ]
+    },
+    {
+      "label": "Równanie ruchu",
+      "cols": 1,
+      "prompt": "Ciało o amplitudzie $A=0{,}08\\,\\mathrm{m}$ i częstotliwości $f=2\\,\\mathrm{Hz}$ w chwili $t=0$ przechodzi przez położenie równowagi w stronę <b>ujemnych</b> $x$.",
+      "parts": [
+        {
+          "q": "Podaj fazę początkową.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x(0)=0$ daje $\\sin\\varphi_0=0$, czyli $\\varphi_0=0$ lub $\\pi$. Prędkość $v(0)=A\\omega\\cos\\varphi_0$ ma być ujemna, więc $\\cos\\varphi_0=-1$, $\\varphi_0=\\pi$."
+        },
+        {
+          "q": "Podaj $x(t)$ w metrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$x(t) =$",
+              "key": "0.08*sin(4*pi*t+pi)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "-0.08sin(4pi*t)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.08sin(4pi*t)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=4\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, więc $x(t)=0{,}08\\sin(4\\pi t+\\pi)=-0{,}08\\sin(4\\pi t)$."
+        },
+        {
+          "q": "Oblicz prędkość w chwili $t=0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v(0) =$",
+              "unit": "m/s",
+              "key": "-1.00531",
+              "display": "≈ −1,005 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v(0)=A\\omega\\cos\\pi=-0{,}08\\cdot 4\\pi=-0{,}32\\pi\\approx -1{,}005\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        }
+      ]
+    },
+    {
+      "label": "Równanie ruchu",
+      "cols": 1,
+      "prompt": "Ciało o amplitudzie $A=0{,}02\\,\\mathrm{m}$ i pulsacji $\\omega=10\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$ w chwili $t=0$ znajduje się w skrajnym położeniu <b>ujemnym</b> ($x=-A$).",
+      "parts": [
+        {
+          "q": "Podaj fazę początkową z przedziału $[0,2\\pi)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "3*pi/2",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\sin\\varphi_0=-1$, więc $\\varphi_0=\\frac{3\\pi}{2}$."
+        },
+        {
+          "q": "Podaj $x(t)$ w metrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$x(t) =$",
+              "key": "0.02*sin(10*t+3*pi/2)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "-0.02cos(10t)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.02cos(10t)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x(t)=0{,}02\\sin\\!\\left(10t+\\frac{3\\pi}{2}\\right)=-0{,}02\\cos(10t)$."
+        },
+        {
+          "q": "Po jakim czasie od chwili $t=0$ ciało po raz pierwszy przejdzie przez położenie równowagi?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "pi/20",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Faza rośnie od $\\frac{3\\pi}{2}$ do $2\\pi$, gdzie $x=0$: $10t=\\frac{\\pi}{2}$, więc $t=\\frac{\\pi}{20}\\,\\mathrm{s}\\approx 0{,}157\\,\\mathrm{s}$. To ćwierć okresu."
+        }
+      ]
+    },
+    {
+      "label": "Równanie ruchu",
+      "cols": 1,
+      "prompt": "Ciało o amplitudzie $A=0{,}06\\,\\mathrm{m}$ i okresie $T=1\\,\\mathrm{s}$ w chwili $t=0$ ma wychylenie $x=\\frac{A}{2}$ i porusza się w stronę <b>dodatnich</b> $x$.",
+      "parts": [
+        {
+          "q": "Podaj fazę początkową.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi/6",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\sin\\varphi_0=\\frac12$, więc $\\varphi_0=\\frac{\\pi}{6}$ lub $\\frac{5\\pi}{6}$. Ruch w stronę dodatnich $x$ oznacza $v(0)>0$, czyli $\\cos\\varphi_0>0$, więc $\\varphi_0=\\frac{\\pi}{6}$."
+        },
+        {
+          "q": "Podaj $x(t)$ w metrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$x(t) =$",
+              "key": "0.06*sin(2*pi*t+pi/6)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "0.06cos(2pi*t-pi/3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.06sin(2pi*t+5pi/6)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=2\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, więc $x(t)=0{,}06\\sin\\!\\left(2\\pi t+\\frac{\\pi}{6}\\right)$."
+        },
+        {
+          "q": "Jaka byłaby faza początkowa, gdyby przy tym samym $x(0)=\\frac{A}{2}$ ciało poruszało się w stronę <b>ujemnych</b> $x$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "5*pi/6",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Teraz $\\cos\\varphi_0<0$, więc $\\varphi_0=\\pi-\\frac{\\pi}{6}=\\frac{5\\pi}{6}$."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Na wykresie pokazano wychylenie ciała z położenia równowagi w funkcji czasu.<svg class='kt-fig' viewBox='0 0 440 200' role='img' aria-label='Wykres x(t)'><path class='g' d='M48.0 18.0V164.0M95.0 18.0V164.0M142.0 18.0V164.0M189.0 18.0V164.0M236.0 18.0V164.0M283.0 18.0V164.0M330.0 18.0V164.0M377.0 18.0V164.0M424.0 18.0V164.0M48.0 164.0H424.0M48.0 149.4H424.0M48.0 134.8H424.0M48.0 120.2H424.0M48.0 105.6H424.0M48.0 91.0H424.0M48.0 76.4H424.0M48.0 61.8H424.0M48.0 47.2H424.0M48.0 32.6H424.0M48.0 18.0H424.0'/><path class='ax' d='M48.0 164.0V10.0M48.0 10.0l-3 6M48.0 10.0l3 6M48.0 91.0H432.0M432.0 91.0l-6 -3M432.0 91.0l-6 3M48.0 91.0v-3M48.0 91.0v3M95.0 91.0v-3M95.0 91.0v3M142.0 91.0v-3M142.0 91.0v3M189.0 91.0v-3M189.0 91.0v3M236.0 91.0v-3M236.0 91.0v3M283.0 91.0v-3M283.0 91.0v3M330.0 91.0v-3M330.0 91.0v3M377.0 91.0v-3M377.0 91.0v3M424.0 91.0v-3M424.0 91.0v3M45.0 164.0h3M45.0 149.4h3M45.0 134.8h3M45.0 120.2h3M45.0 105.6h3M45.0 91.0h3M45.0 76.4h3M45.0 61.8h3M45.0 47.2h3M45.0 32.6h3M45.0 18.0h3'/><text x='48.0' y='178.0' text-anchor='middle'>0</text><text x='95.0' y='178.0' text-anchor='middle'>0,5</text><text x='142.0' y='178.0' text-anchor='middle'>1</text><text x='189.0' y='178.0' text-anchor='middle'>1,5</text><text x='236.0' y='178.0' text-anchor='middle'>2</text><text x='283.0' y='178.0' text-anchor='middle'>2,5</text><text x='330.0' y='178.0' text-anchor='middle'>3</text><text x='377.0' y='178.0' text-anchor='middle'>3,5</text><text x='424.0' y='178.0' text-anchor='middle'>4</text><text x='42.0' y='168.0' text-anchor='end'>−5</text><text x='42.0' y='153.4' text-anchor='end'>−4</text><text x='42.0' y='138.8' text-anchor='end'>−3</text><text x='42.0' y='124.2' text-anchor='end'>−2</text><text x='42.0' y='109.6' text-anchor='end'>−1</text><text x='42.0' y='95.0' text-anchor='end'>0</text><text x='42.0' y='80.4' text-anchor='end'>1</text><text x='42.0' y='65.8' text-anchor='end'>2</text><text x='42.0' y='51.2' text-anchor='end'>3</text><text x='42.0' y='36.6' text-anchor='end'>4</text><text x='42.0' y='22.0' text-anchor='end'>5</text><path class='c' d='M48.00 61.80L48.78 60.49L49.57 59.19L50.35 57.92L51.13 56.67L51.92 55.45L52.70 54.25L53.48 53.07L54.27 51.92L55.05 50.80L55.83 49.70L56.62 48.64L57.40 47.60L58.18 46.59L58.97 45.61L59.75 44.67L60.53 43.75L61.32 42.87L62.10 42.02L62.88 41.21L63.67 40.42L64.45 39.68L65.23 38.97L66.02 38.29L66.80 37.65L67.58 37.05L68.37 36.48L69.15 35.95L69.93 35.46L70.72 35.00L71.50 34.59L72.28 34.21L73.07 33.88L73.85 33.58L74.63 33.32L75.42 33.10L76.20 32.92L76.98 32.78L77.77 32.68L78.55 32.62L79.33 32.60L80.12 32.62L80.90 32.68L81.68 32.78L82.47 32.92L83.25 33.10L84.03 33.32L84.82 33.58L85.60 33.88L86.38 34.21L87.17 34.59L87.95 35.00L88.73 35.46L89.52 35.95L90.30 36.48L91.08 37.05L91.87 37.65L92.65 38.29L93.43 38.97L94.22 39.68L95.00 40.42L95.78 41.21L96.57 42.02L97.35 42.87L98.13 43.75L98.92 44.67L99.70 45.61L100.48 46.59L101.27 47.60L102.05 48.64L102.83 49.70L103.62 50.80L104.40 51.92L105.18 53.07L105.97 54.25L106.75 55.45L107.53 56.67L108.32 57.92L109.10 59.19L109.88 60.49L110.67 61.80L111.45 63.13L112.23 64.49L113.02 65.86L113.80 67.25L114.58 68.65L115.37 70.07L116.15 71.51L116.93 72.95L117.72 74.41L118.50 75.88L119.28 77.37L120.07 78.86L120.85 80.36L121.63 81.86L122.42 83.38L123.20 84.90L123.98 86.42L124.77 87.94L125.55 89.47L126.33 91.00L127.12 92.53L127.90 94.06L128.68 95.58L129.47 97.10L130.25 98.62L131.03 100.14L131.82 101.64L132.60 103.14L133.38 104.63L134.17 106.12L134.95 107.59L135.73 109.05L136.52 110.49L137.30 111.93L138.08 113.35L138.87 114.75L139.65 116.14L140.43 117.51L141.22 118.87L142.00 120.20L142.78 121.51L143.57 122.81L144.35 124.08L145.13 125.33L145.92 126.55L146.70 127.75L147.48 128.93L148.27 130.08L149.05 131.20L149.83 132.30L150.62 133.36L151.40 134.40L152.18 135.41L152.97 136.39L153.75 137.33L154.53 138.25L155.32 139.13L156.10 139.98L156.88 140.79L157.67 141.58L158.45 142.32L159.23 143.03L160.02 143.71L160.80 144.35L161.58 144.95L162.37 145.52L163.15 146.05L163.93 146.54L164.72 147.00L165.50 147.41L166.28 147.79L167.07 148.12L167.85 148.42L168.63 148.68L169.42 148.90L170.20 149.08L170.98 149.22L171.77 149.32L172.55 149.38L173.33 149.40L174.12 149.38L174.90 149.32L175.68 149.22L176.47 149.08L177.25 148.90L178.03 148.68L178.82 148.42L179.60 148.12L180.38 147.79L181.17 147.41L181.95 147.00L182.73 146.54L183.52 146.05L184.30 145.52L185.08 144.95L185.87 144.35L186.65 143.71L187.43 143.03L188.22 142.32L189.00 141.58L189.78 140.79L190.57 139.98L191.35 139.13L192.13 138.25L192.92 137.33L193.70 136.39L194.48 135.41L195.27 134.40L196.05 133.36L196.83 132.30L197.62 131.20L198.40 130.08L199.18 128.93L199.97 127.75L200.75 126.55L201.53 125.33L202.32 124.08L203.10 122.81L203.88 121.51L204.67 120.20L205.45 118.87L206.23 117.51L207.02 116.14L207.80 114.75L208.58 113.35L209.37 111.93L210.15 110.49L210.93 109.05L211.72 107.59L212.50 106.12L213.28 104.63L214.07 103.14L214.85 101.64L215.63 100.14L216.42 98.62L217.20 97.10L217.98 95.58L218.77 94.06L219.55 92.53L220.33 91.00L221.12 89.47L221.90 87.94L222.68 86.42L223.47 84.90L224.25 83.38L225.03 81.86L225.82 80.36L226.60 78.86L227.38 77.37L228.17 75.88L228.95 74.41L229.73 72.95L230.52 71.51L231.30 70.07L232.08 68.65L232.87 67.25L233.65 65.86L234.43 64.49L235.22 63.13L236.00 61.80L236.78 60.49L237.57 59.19L238.35 57.92L239.13 56.67L239.92 55.45L240.70 54.25L241.48 53.07L242.27 51.92L243.05 50.80L243.83 49.70L244.62 48.64L245.40 47.60L246.18 46.59L246.97 45.61L247.75 44.67L248.53 43.75L249.32 42.87L250.10 42.02L250.88 41.21L251.67 40.42L252.45 39.68L253.23 38.97L254.02 38.29L254.80 37.65L255.58 37.05L256.37 36.48L257.15 35.95L257.93 35.46L258.72 35.00L259.50 34.59L260.28 34.21L261.07 33.88L261.85 33.58L262.63 33.32L263.42 33.10L264.20 32.92L264.98 32.78L265.77 32.68L266.55 32.62L267.33 32.60L268.12 32.62L268.90 32.68L269.68 32.78L270.47 32.92L271.25 33.10L272.03 33.32L272.82 33.58L273.60 33.88L274.38 34.21L275.17 34.59L275.95 35.00L276.73 35.46L277.52 35.95L278.30 36.48L279.08 37.05L279.87 37.65L280.65 38.29L281.43 38.97L282.22 39.68L283.00 40.42L283.78 41.21L284.57 42.02L285.35 42.87L286.13 43.75L286.92 44.67L287.70 45.61L288.48 46.59L289.27 47.60L290.05 48.64L290.83 49.70L291.62 50.80L292.40 51.92L293.18 53.07L293.97 54.25L294.75 55.45L295.53 56.67L296.32 57.92L297.10 59.19L297.88 60.49L298.67 61.80L299.45 63.13L300.23 64.49L301.02 65.86L301.80 67.25L302.58 68.65L303.37 70.07L304.15 71.51L304.93 72.95L305.72 74.41L306.50 75.88L307.28 77.37L308.07 78.86L308.85 80.36L309.63 81.86L310.42 83.38L311.20 84.90L311.98 86.42L312.77 87.94L313.55 89.47L314.33 91.00L315.12 92.53L315.90 94.06L316.68 95.58L317.47 97.10L318.25 98.62L319.03 100.14L319.82 101.64L320.60 103.14L321.38 104.63L322.17 106.12L322.95 107.59L323.73 109.05L324.52 110.49L325.30 111.93L326.08 113.35L326.87 114.75L327.65 116.14L328.43 117.51L329.22 118.87L330.00 120.20L330.78 121.51L331.57 122.81L332.35 124.08L333.13 125.33L333.92 126.55L334.70 127.75L335.48 128.93L336.27 130.08L337.05 131.20L337.83 132.30L338.62 133.36L339.40 134.40L340.18 135.41L340.97 136.39L341.75 137.33L342.53 138.25L343.32 139.13L344.10 139.98L344.88 140.79L345.67 141.58L346.45 142.32L347.23 143.03L348.02 143.71L348.80 144.35L349.58 144.95L350.37 145.52L351.15 146.05L351.93 146.54L352.72 147.00L353.50 147.41L354.28 147.79L355.07 148.12L355.85 148.42L356.63 148.68L357.42 148.90L358.20 149.08L358.98 149.22L359.77 149.32L360.55 149.38L361.33 149.40L362.12 149.38L362.90 149.32L363.68 149.22L364.47 149.08L365.25 148.90L366.03 148.68L366.82 148.42L367.60 148.12L368.38 147.79L369.17 147.41L369.95 147.00L370.73 146.54L371.52 146.05L372.30 145.52L373.08 144.95L373.87 144.35L374.65 143.71L375.43 143.03L376.22 142.32L377.00 141.58L377.78 140.79L378.57 139.98L379.35 139.13L380.13 138.25L380.92 137.33L381.70 136.39L382.48 135.41L383.27 134.40L384.05 133.36L384.83 132.30L385.62 131.20L386.40 130.08L387.18 128.93L387.97 127.75L388.75 126.55L389.53 125.33L390.32 124.08L391.10 122.81L391.88 121.51L392.67 120.20L393.45 118.87L394.23 117.51L395.02 116.14L395.80 114.75L396.58 113.35L397.37 111.93L398.15 110.49L398.93 109.05L399.72 107.59L400.50 106.12L401.28 104.63L402.07 103.14L402.85 101.64L403.63 100.14L404.42 98.62L405.20 97.10L405.98 95.58L406.77 94.06L407.55 92.53L408.33 91.00L409.12 89.47L409.90 87.94L410.68 86.42L411.47 84.90L412.25 83.38L413.03 81.86L413.82 80.36L414.60 78.86L415.38 77.37L416.17 75.88L416.95 74.41L417.73 72.95L418.52 71.51L419.30 70.07L420.08 68.65L420.87 67.25L421.65 65.86L422.43 64.49L423.22 63.13L424.00 61.80'/><text x='56.0' y='15.0'>x, cm</text><text x='432.0' y='192.0' text-anchor='end'>t, s</text></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj amplitudę i okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "cm",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "2"
+            }
+          ],
+          "solution": "Największe wychylenie to $4\\,\\mathrm{cm}$. Dwa kolejne maksima są w $t=\\frac13\\,\\mathrm{s}$ i $t=\\frac73\\,\\mathrm{s}$, więc okres to $2\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz pulsację i częstotliwość.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "pi",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "0.5"
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $f=\\frac1T=0{,}5\\,\\mathrm{Hz}$."
+        },
+        {
+          "q": "Odczytaj $x(0)$ i wyznacz fazę początkową (na początku wykres rośnie).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi/6",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Z wykresu $x(0)=2\\,\\mathrm{cm}=\\frac{A}{2}$, więc $\\sin\\varphi_0=\\frac12$. Wykres rośnie, więc $\\cos\\varphi_0>0$ i $\\varphi_0=\\frac{\\pi}{6}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość ciała.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "cm/s",
+              "key": "12.5664",
+              "display": "≈ 12,57 cm/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=4\\cdot\\pi\\approx 12{,}6\\,\\frac{\\mathrm{cm}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Podaj $x(t)$ w centymetrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$x(t) =$",
+              "key": "4*sin(pi*t+pi/6)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "4cos(pi*t-pi/3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "4sin(pi*t)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x(t)=4\\sin\\!\\left(\\pi t+\\frac{\\pi}{6}\\right)$."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Na wykresie pokazano prędkość ciała drgającego harmonicznie (dodatnia prędkość oznacza ruch w stronę dodatnich $x$).<svg class='kt-fig' viewBox='0 0 440 200' role='img' aria-label='Wykres v(t)'><path class='g' d='M48.0 18.0V164.0M95.0 18.0V164.0M142.0 18.0V164.0M189.0 18.0V164.0M236.0 18.0V164.0M283.0 18.0V164.0M330.0 18.0V164.0M377.0 18.0V164.0M424.0 18.0V164.0M48.0 164.0H424.0M48.0 145.8H424.0M48.0 127.5H424.0M48.0 109.2H424.0M48.0 91.0H424.0M48.0 72.8H424.0M48.0 54.5H424.0M48.0 36.3H424.0M48.0 18.0H424.0'/><path class='ax' d='M48.0 164.0V10.0M48.0 10.0l-3 6M48.0 10.0l3 6M48.0 91.0H432.0M432.0 91.0l-6 -3M432.0 91.0l-6 3M48.0 91.0v-3M48.0 91.0v3M95.0 91.0v-3M95.0 91.0v3M142.0 91.0v-3M142.0 91.0v3M189.0 91.0v-3M189.0 91.0v3M236.0 91.0v-3M236.0 91.0v3M283.0 91.0v-3M283.0 91.0v3M330.0 91.0v-3M330.0 91.0v3M377.0 91.0v-3M377.0 91.0v3M424.0 91.0v-3M424.0 91.0v3M45.0 164.0h3M45.0 145.8h3M45.0 127.5h3M45.0 109.2h3M45.0 91.0h3M45.0 72.8h3M45.0 54.5h3M45.0 36.3h3M45.0 18.0h3'/><text x='48.0' y='178.0' text-anchor='middle'>0</text><text x='95.0' y='178.0' text-anchor='middle'>0,5</text><text x='142.0' y='178.0' text-anchor='middle'>1</text><text x='189.0' y='178.0' text-anchor='middle'>1,5</text><text x='236.0' y='178.0' text-anchor='middle'>2</text><text x='283.0' y='178.0' text-anchor='middle'>2,5</text><text x='330.0' y='178.0' text-anchor='middle'>3</text><text x='377.0' y='178.0' text-anchor='middle'>3,5</text><text x='424.0' y='178.0' text-anchor='middle'>4</text><text x='42.0' y='168.0' text-anchor='end'>−0,4</text><text x='42.0' y='149.8' text-anchor='end'>−0,3</text><text x='42.0' y='131.5' text-anchor='end'>−0,2</text><text x='42.0' y='113.2' text-anchor='end'>−0,1</text><text x='42.0' y='95.0' text-anchor='end'>0</text><text x='42.0' y='76.8' text-anchor='end'>0,1</text><text x='42.0' y='58.5' text-anchor='end'>0,2</text><text x='42.0' y='40.3' text-anchor='end'>0,3</text><text x='42.0' y='22.0' text-anchor='end'>0,4</text><path class='c' d='M48.00 91.00L48.78 92.43L49.57 93.87L50.35 95.30L51.13 96.72L51.92 98.15L52.70 99.56L53.48 100.98L54.27 102.38L55.05 103.78L55.83 105.17L56.62 106.55L57.40 107.92L58.18 109.28L58.97 110.62L59.75 111.95L60.53 113.27L61.32 114.57L62.10 115.86L62.88 117.12L63.67 118.37L64.45 119.61L65.23 120.82L66.02 122.01L66.80 123.18L67.58 124.33L68.37 125.46L69.15 126.56L69.93 127.63L70.72 128.69L71.50 129.71L72.28 130.71L73.07 131.69L73.85 132.63L74.63 133.55L75.42 134.44L76.20 135.29L76.98 136.12L77.77 136.92L78.55 137.68L79.33 138.41L80.12 139.12L80.90 139.78L81.68 140.42L82.47 141.02L83.25 141.58L84.03 142.11L84.82 142.61L85.60 143.07L86.38 143.50L87.17 143.88L87.95 144.24L88.73 144.55L89.52 144.83L90.30 145.08L91.08 145.28L91.87 145.45L92.65 145.58L93.43 145.67L94.22 145.73L95.00 145.75L95.78 145.73L96.57 145.67L97.35 145.58L98.13 145.45L98.92 145.28L99.70 145.08L100.48 144.83L101.27 144.55L102.05 144.24L102.83 143.88L103.62 143.50L104.40 143.07L105.18 142.61L105.97 142.11L106.75 141.58L107.53 141.02L108.32 140.42L109.10 139.78L109.88 139.12L110.67 138.41L111.45 137.68L112.23 136.92L113.02 136.12L113.80 135.29L114.58 134.44L115.37 133.55L116.15 132.63L116.93 131.69L117.72 130.71L118.50 129.71L119.28 128.69L120.07 127.63L120.85 126.56L121.63 125.46L122.42 124.33L123.20 123.18L123.98 122.01L124.77 120.82L125.55 119.61L126.33 118.37L127.12 117.12L127.90 115.86L128.68 114.57L129.47 113.27L130.25 111.95L131.03 110.62L131.82 109.28L132.60 107.92L133.38 106.55L134.17 105.17L134.95 103.78L135.73 102.38L136.52 100.98L137.30 99.56L138.08 98.15L138.87 96.72L139.65 95.30L140.43 93.87L141.22 92.43L142.00 91.00L142.78 89.57L143.57 88.13L144.35 86.70L145.13 85.28L145.92 83.85L146.70 82.44L147.48 81.02L148.27 79.62L149.05 78.22L149.83 76.83L150.62 75.45L151.40 74.08L152.18 72.72L152.97 71.38L153.75 70.05L154.53 68.73L155.32 67.43L156.10 66.14L156.88 64.88L157.67 63.62L158.45 62.39L159.23 61.18L160.02 59.99L160.80 58.82L161.58 57.67L162.37 56.54L163.15 55.44L163.93 54.37L164.72 53.31L165.50 52.29L166.28 51.29L167.07 50.31L167.85 49.37L168.63 48.45L169.42 47.56L170.20 46.71L170.98 45.88L171.77 45.08L172.55 44.32L173.33 43.59L174.12 42.88L174.90 42.22L175.68 41.58L176.47 40.98L177.25 40.42L178.03 39.89L178.82 39.39L179.60 38.93L180.38 38.50L181.17 38.12L181.95 37.76L182.73 37.45L183.52 37.17L184.30 36.92L185.08 36.72L185.87 36.55L186.65 36.42L187.43 36.33L188.22 36.27L189.00 36.25L189.78 36.27L190.57 36.33L191.35 36.42L192.13 36.55L192.92 36.72L193.70 36.92L194.48 37.17L195.27 37.45L196.05 37.76L196.83 38.12L197.62 38.50L198.40 38.93L199.18 39.39L199.97 39.89L200.75 40.42L201.53 40.98L202.32 41.58L203.10 42.22L203.88 42.88L204.67 43.59L205.45 44.32L206.23 45.08L207.02 45.88L207.80 46.71L208.58 47.56L209.37 48.45L210.15 49.37L210.93 50.31L211.72 51.29L212.50 52.29L213.28 53.31L214.07 54.37L214.85 55.44L215.63 56.54L216.42 57.67L217.20 58.82L217.98 59.99L218.77 61.18L219.55 62.39L220.33 63.62L221.12 64.88L221.90 66.14L222.68 67.43L223.47 68.73L224.25 70.05L225.03 71.38L225.82 72.72L226.60 74.08L227.38 75.45L228.17 76.83L228.95 78.22L229.73 79.62L230.52 81.02L231.30 82.44L232.08 83.85L232.87 85.28L233.65 86.70L234.43 88.13L235.22 89.57L236.00 91.00L236.78 92.43L237.57 93.87L238.35 95.30L239.13 96.72L239.92 98.15L240.70 99.56L241.48 100.98L242.27 102.38L243.05 103.78L243.83 105.17L244.62 106.55L245.40 107.92L246.18 109.28L246.97 110.62L247.75 111.95L248.53 113.27L249.32 114.57L250.10 115.86L250.88 117.12L251.67 118.37L252.45 119.61L253.23 120.82L254.02 122.01L254.80 123.18L255.58 124.33L256.37 125.46L257.15 126.56L257.93 127.63L258.72 128.69L259.50 129.71L260.28 130.71L261.07 131.69L261.85 132.63L262.63 133.55L263.42 134.44L264.20 135.29L264.98 136.12L265.77 136.92L266.55 137.68L267.33 138.41L268.12 139.12L268.90 139.78L269.68 140.42L270.47 141.02L271.25 141.58L272.03 142.11L272.82 142.61L273.60 143.07L274.38 143.50L275.17 143.88L275.95 144.24L276.73 144.55L277.52 144.83L278.30 145.08L279.08 145.28L279.87 145.45L280.65 145.58L281.43 145.67L282.22 145.73L283.00 145.75L283.78 145.73L284.57 145.67L285.35 145.58L286.13 145.45L286.92 145.28L287.70 145.08L288.48 144.83L289.27 144.55L290.05 144.24L290.83 143.88L291.62 143.50L292.40 143.07L293.18 142.61L293.97 142.11L294.75 141.58L295.53 141.02L296.32 140.42L297.10 139.78L297.88 139.12L298.67 138.41L299.45 137.68L300.23 136.92L301.02 136.12L301.80 135.29L302.58 134.44L303.37 133.55L304.15 132.63L304.93 131.69L305.72 130.71L306.50 129.71L307.28 128.69L308.07 127.63L308.85 126.56L309.63 125.46L310.42 124.33L311.20 123.18L311.98 122.01L312.77 120.82L313.55 119.61L314.33 118.37L315.12 117.12L315.90 115.86L316.68 114.57L317.47 113.27L318.25 111.95L319.03 110.62L319.82 109.28L320.60 107.92L321.38 106.55L322.17 105.17L322.95 103.78L323.73 102.38L324.52 100.98L325.30 99.56L326.08 98.15L326.87 96.72L327.65 95.30L328.43 93.87L329.22 92.43L330.00 91.00L330.78 89.57L331.57 88.13L332.35 86.70L333.13 85.28L333.92 83.85L334.70 82.44L335.48 81.02L336.27 79.62L337.05 78.22L337.83 76.83L338.62 75.45L339.40 74.08L340.18 72.72L340.97 71.38L341.75 70.05L342.53 68.73L343.32 67.43L344.10 66.14L344.88 64.88L345.67 63.63L346.45 62.39L347.23 61.18L348.02 59.99L348.80 58.82L349.58 57.67L350.37 56.54L351.15 55.44L351.93 54.37L352.72 53.31L353.50 52.29L354.28 51.29L355.07 50.31L355.85 49.37L356.63 48.45L357.42 47.56L358.20 46.71L358.98 45.88L359.77 45.08L360.55 44.32L361.33 43.59L362.12 42.88L362.90 42.22L363.68 41.58L364.47 40.98L365.25 40.42L366.03 39.89L366.82 39.39L367.60 38.93L368.38 38.50L369.17 38.12L369.95 37.76L370.73 37.45L371.52 37.17L372.30 36.92L373.08 36.72L373.87 36.55L374.65 36.42L375.43 36.33L376.22 36.27L377.00 36.25L377.78 36.27L378.57 36.33L379.35 36.42L380.13 36.55L380.92 36.72L381.70 36.92L382.48 37.17L383.27 37.45L384.05 37.76L384.83 38.12L385.62 38.50L386.40 38.93L387.18 39.39L387.97 39.89L388.75 40.42L389.53 40.98L390.32 41.58L391.10 42.22L391.88 42.88L392.67 43.59L393.45 44.32L394.23 45.08L395.02 45.88L395.80 46.71L396.58 47.56L397.37 48.45L398.15 49.37L398.93 50.31L399.72 51.29L400.50 52.29L401.28 53.31L402.07 54.37L402.85 55.44L403.63 56.54L404.42 57.67L405.20 58.82L405.98 59.99L406.77 61.18L407.55 62.39L408.33 63.62L409.12 64.88L409.90 66.14L410.68 67.43L411.47 68.73L412.25 70.05L413.03 71.38L413.82 72.72L414.60 74.08L415.38 75.45L416.17 76.83L416.95 78.22L417.73 79.62L418.52 81.02L419.30 82.44L420.08 83.85L420.87 85.28L421.65 86.70L422.43 88.13L423.22 89.57L424.00 91.00'/><text x='56.0' y='15.0'>v, m/s</text><text x='432.0' y='192.0' text-anchor='end'>t, s</text></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj maksymalną wartość prędkości i okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.3"
+            },
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "2"
+            }
+          ],
+          "solution": "Największa wartość prędkości to $0{,}3\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Wykres powtarza się co $2\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz amplitudę drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "m",
+              "key": "0.095493",
+              "display": "≈ 0,09549 m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, a $v_{max}=A\\omega$, więc $A=\\frac{v_{max}}{\\omega}=\\frac{0{,}3}{\\pi}\\approx 0{,}0955\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Oblicz maksymalne przyspieszenie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "0.942478",
+              "display": "≈ 0,9425 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a_{max}=A\\omega^2=v_{max}\\omega=0{,}3\\pi\\approx 0{,}942\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Podaj fazę początkową ruchu (dla $x(t)=A\\sin(\\omega t+\\varphi_0)$).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi/2",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v(t)=A\\omega\\cos(\\omega t+\\varphi_0)$. Z wykresu $v(t)=-0{,}3\\sin(\\pi t)=0{,}3\\cos\\!\\left(\\pi t+\\frac{\\pi}{2}\\right)$, więc $\\varphi_0=\\frac{\\pi}{2}$. Dla $t=0$ prędkość jest zerowa i zaraz robi się ujemna, więc ciało jest w skrajnym położeniu dodatnim."
+        },
+        {
+          "q": "W jakiej chwili ciało po raz pierwszy ($t>0$) przechodzi przez położenie równowagi?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "0.5"
+            }
+          ],
+          "solution": "Przez położenie równowagi ciało przechodzi z największą wartością prędkości. Pierwszy raz po $t=0$ jest to $t=0{,}5\\,\\mathrm{s}$ (ćwierć okresu)."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Na wykresie pokazano przyspieszenie ciała drgającego harmonicznie.<svg class='kt-fig' viewBox='0 0 440 200' role='img' aria-label='Wykres a(t)'><path class='g' d='M48.0 18.0V164.0M95.0 18.0V164.0M142.0 18.0V164.0M189.0 18.0V164.0M236.0 18.0V164.0M283.0 18.0V164.0M330.0 18.0V164.0M377.0 18.0V164.0M424.0 18.0V164.0M48.0 164.0H424.0M48.0 149.4H424.0M48.0 134.8H424.0M48.0 120.2H424.0M48.0 105.6H424.0M48.0 91.0H424.0M48.0 76.4H424.0M48.0 61.8H424.0M48.0 47.2H424.0M48.0 32.6H424.0M48.0 18.0H424.0'/><path class='ax' d='M48.0 164.0V10.0M48.0 10.0l-3 6M48.0 10.0l3 6M48.0 91.0H432.0M432.0 91.0l-6 -3M432.0 91.0l-6 3M48.0 91.0v-3M48.0 91.0v3M95.0 91.0v-3M95.0 91.0v3M142.0 91.0v-3M142.0 91.0v3M189.0 91.0v-3M189.0 91.0v3M236.0 91.0v-3M236.0 91.0v3M283.0 91.0v-3M283.0 91.0v3M330.0 91.0v-3M330.0 91.0v3M377.0 91.0v-3M377.0 91.0v3M424.0 91.0v-3M424.0 91.0v3M45.0 164.0h3M45.0 149.4h3M45.0 134.8h3M45.0 120.2h3M45.0 105.6h3M45.0 91.0h3M45.0 76.4h3M45.0 61.8h3M45.0 47.2h3M45.0 32.6h3M45.0 18.0h3'/><text x='48.0' y='178.0' text-anchor='middle'>0</text><text x='95.0' y='178.0' text-anchor='middle'>0,25</text><text x='142.0' y='178.0' text-anchor='middle'>0,5</text><text x='189.0' y='178.0' text-anchor='middle'>0,75</text><text x='236.0' y='178.0' text-anchor='middle'>1</text><text x='283.0' y='178.0' text-anchor='middle'>1,25</text><text x='330.0' y='178.0' text-anchor='middle'>1,5</text><text x='377.0' y='178.0' text-anchor='middle'>1,75</text><text x='424.0' y='178.0' text-anchor='middle'>2</text><text x='42.0' y='168.0' text-anchor='end'>−5</text><text x='42.0' y='153.4' text-anchor='end'>−4</text><text x='42.0' y='138.8' text-anchor='end'>−3</text><text x='42.0' y='124.2' text-anchor='end'>−2</text><text x='42.0' y='109.6' text-anchor='end'>−1</text><text x='42.0' y='95.0' text-anchor='end'>0</text><text x='42.0' y='80.4' text-anchor='end'>1</text><text x='42.0' y='65.8' text-anchor='end'>2</text><text x='42.0' y='51.2' text-anchor='end'>3</text><text x='42.0' y='36.6' text-anchor='end'>4</text><text x='42.0' y='22.0' text-anchor='end'>5</text><path class='c' d='M48.00 120.20L48.78 121.51L49.57 122.81L50.35 124.08L51.13 125.33L51.92 126.55L52.70 127.75L53.48 128.93L54.27 130.08L55.05 131.20L55.83 132.30L56.62 133.36L57.40 134.40L58.18 135.41L58.97 136.39L59.75 137.33L60.53 138.25L61.32 139.13L62.10 139.98L62.88 140.79L63.67 141.58L64.45 142.32L65.23 143.03L66.02 143.71L66.80 144.35L67.58 144.95L68.37 145.52L69.15 146.05L69.93 146.54L70.72 147.00L71.50 147.41L72.28 147.79L73.07 148.12L73.85 148.42L74.63 148.68L75.42 148.90L76.20 149.08L76.98 149.22L77.77 149.32L78.55 149.38L79.33 149.40L80.12 149.38L80.90 149.32L81.68 149.22L82.47 149.08L83.25 148.90L84.03 148.68L84.82 148.42L85.60 148.12L86.38 147.79L87.17 147.41L87.95 147.00L88.73 146.54L89.52 146.05L90.30 145.52L91.08 144.95L91.87 144.35L92.65 143.71L93.43 143.03L94.22 142.32L95.00 141.58L95.78 140.79L96.57 139.98L97.35 139.13L98.13 138.25L98.92 137.33L99.70 136.39L100.48 135.41L101.27 134.40L102.05 133.36L102.83 132.30L103.62 131.20L104.40 130.08L105.18 128.93L105.97 127.75L106.75 126.55L107.53 125.33L108.32 124.08L109.10 122.81L109.88 121.51L110.67 120.20L111.45 118.87L112.23 117.51L113.02 116.14L113.80 114.75L114.58 113.35L115.37 111.93L116.15 110.49L116.93 109.05L117.72 107.59L118.50 106.12L119.28 104.63L120.07 103.14L120.85 101.64L121.63 100.14L122.42 98.62L123.20 97.10L123.98 95.58L124.77 94.06L125.55 92.53L126.33 91.00L127.12 89.47L127.90 87.94L128.68 86.42L129.47 84.90L130.25 83.38L131.03 81.86L131.82 80.36L132.60 78.86L133.38 77.37L134.17 75.88L134.95 74.41L135.73 72.95L136.52 71.51L137.30 70.07L138.08 68.65L138.87 67.25L139.65 65.86L140.43 64.49L141.22 63.13L142.00 61.80L142.78 60.49L143.57 59.19L144.35 57.92L145.13 56.67L145.92 55.45L146.70 54.25L147.48 53.07L148.27 51.92L149.05 50.80L149.83 49.70L150.62 48.64L151.40 47.60L152.18 46.59L152.97 45.61L153.75 44.67L154.53 43.75L155.32 42.87L156.10 42.02L156.88 41.21L157.67 40.42L158.45 39.68L159.23 38.97L160.02 38.29L160.80 37.65L161.58 37.05L162.37 36.48L163.15 35.95L163.93 35.46L164.72 35.00L165.50 34.59L166.28 34.21L167.07 33.88L167.85 33.58L168.63 33.32L169.42 33.10L170.20 32.92L170.98 32.78L171.77 32.68L172.55 32.62L173.33 32.60L174.12 32.62L174.90 32.68L175.68 32.78L176.47 32.92L177.25 33.10L178.03 33.32L178.82 33.58L179.60 33.88L180.38 34.21L181.17 34.59L181.95 35.00L182.73 35.46L183.52 35.95L184.30 36.48L185.08 37.05L185.87 37.65L186.65 38.29L187.43 38.97L188.22 39.68L189.00 40.42L189.78 41.21L190.57 42.02L191.35 42.87L192.13 43.75L192.92 44.67L193.70 45.61L194.48 46.59L195.27 47.60L196.05 48.64L196.83 49.70L197.62 50.80L198.40 51.92L199.18 53.07L199.97 54.25L200.75 55.45L201.53 56.67L202.32 57.92L203.10 59.19L203.88 60.49L204.67 61.80L205.45 63.13L206.23 64.49L207.02 65.86L207.80 67.25L208.58 68.65L209.37 70.07L210.15 71.51L210.93 72.95L211.72 74.41L212.50 75.88L213.28 77.37L214.07 78.86L214.85 80.36L215.63 81.86L216.42 83.38L217.20 84.90L217.98 86.42L218.77 87.94L219.55 89.47L220.33 91.00L221.12 92.53L221.90 94.06L222.68 95.58L223.47 97.10L224.25 98.62L225.03 100.14L225.82 101.64L226.60 103.14L227.38 104.63L228.17 106.12L228.95 107.59L229.73 109.05L230.52 110.49L231.30 111.93L232.08 113.35L232.87 114.75L233.65 116.14L234.43 117.51L235.22 118.87L236.00 120.20L236.78 121.51L237.57 122.81L238.35 124.08L239.13 125.33L239.92 126.55L240.70 127.75L241.48 128.93L242.27 130.08L243.05 131.20L243.83 132.30L244.62 133.36L245.40 134.40L246.18 135.41L246.97 136.39L247.75 137.33L248.53 138.25L249.32 139.13L250.10 139.98L250.88 140.79L251.67 141.58L252.45 142.32L253.23 143.03L254.02 143.71L254.80 144.35L255.58 144.95L256.37 145.52L257.15 146.05L257.93 146.54L258.72 147.00L259.50 147.41L260.28 147.79L261.07 148.12L261.85 148.42L262.63 148.68L263.42 148.90L264.20 149.08L264.98 149.22L265.77 149.32L266.55 149.38L267.33 149.40L268.12 149.38L268.90 149.32L269.68 149.22L270.47 149.08L271.25 148.90L272.03 148.68L272.82 148.42L273.60 148.12L274.38 147.79L275.17 147.41L275.95 147.00L276.73 146.54L277.52 146.05L278.30 145.52L279.08 144.95L279.87 144.35L280.65 143.71L281.43 143.03L282.22 142.32L283.00 141.58L283.78 140.79L284.57 139.98L285.35 139.13L286.13 138.25L286.92 137.33L287.70 136.39L288.48 135.41L289.27 134.40L290.05 133.36L290.83 132.30L291.62 131.20L292.40 130.08L293.18 128.93L293.97 127.75L294.75 126.55L295.53 125.33L296.32 124.08L297.10 122.81L297.88 121.51L298.67 120.20L299.45 118.87L300.23 117.51L301.02 116.14L301.80 114.75L302.58 113.35L303.37 111.93L304.15 110.49L304.93 109.05L305.72 107.59L306.50 106.12L307.28 104.63L308.07 103.14L308.85 101.64L309.63 100.14L310.42 98.62L311.20 97.10L311.98 95.58L312.77 94.06L313.55 92.53L314.33 91.00L315.12 89.47L315.90 87.94L316.68 86.42L317.47 84.90L318.25 83.38L319.03 81.86L319.82 80.36L320.60 78.86L321.38 77.37L322.17 75.88L322.95 74.41L323.73 72.95L324.52 71.51L325.30 70.07L326.08 68.65L326.87 67.25L327.65 65.86L328.43 64.49L329.22 63.13L330.00 61.80L330.78 60.49L331.57 59.19L332.35 57.92L333.13 56.67L333.92 55.45L334.70 54.25L335.48 53.07L336.27 51.92L337.05 50.80L337.83 49.70L338.62 48.64L339.40 47.60L340.18 46.59L340.97 45.61L341.75 44.67L342.53 43.75L343.32 42.87L344.10 42.02L344.88 41.21L345.67 40.42L346.45 39.68L347.23 38.97L348.02 38.29L348.80 37.65L349.58 37.05L350.37 36.48L351.15 35.95L351.93 35.46L352.72 35.00L353.50 34.59L354.28 34.21L355.07 33.88L355.85 33.58L356.63 33.32L357.42 33.10L358.20 32.92L358.98 32.78L359.77 32.68L360.55 32.62L361.33 32.60L362.12 32.62L362.90 32.68L363.68 32.78L364.47 32.92L365.25 33.10L366.03 33.32L366.82 33.58L367.60 33.88L368.38 34.21L369.17 34.59L369.95 35.00L370.73 35.46L371.52 35.95L372.30 36.48L373.08 37.05L373.87 37.65L374.65 38.29L375.43 38.97L376.22 39.68L377.00 40.42L377.78 41.21L378.57 42.02L379.35 42.87L380.13 43.75L380.92 44.67L381.70 45.61L382.48 46.59L383.27 47.60L384.05 48.64L384.83 49.70L385.62 50.80L386.40 51.92L387.18 53.07L387.97 54.25L388.75 55.45L389.53 56.67L390.32 57.92L391.10 59.19L391.88 60.49L392.67 61.80L393.45 63.13L394.23 64.49L395.02 65.86L395.80 67.25L396.58 68.65L397.37 70.07L398.15 71.51L398.93 72.95L399.72 74.41L400.50 75.88L401.28 77.37L402.07 78.86L402.85 80.36L403.63 81.86L404.42 83.38L405.20 84.90L405.98 86.42L406.77 87.94L407.55 89.47L408.33 91.00L409.12 92.53L409.90 94.06L410.68 95.58L411.47 97.10L412.25 98.62L413.03 100.14L413.82 101.64L414.60 103.14L415.38 104.63L416.17 106.12L416.95 107.59L417.73 109.05L418.52 110.49L419.30 111.93L420.08 113.35L420.87 114.75L421.65 116.14L422.43 117.51L423.22 118.87L424.00 120.20'/><text x='56.0' y='15.0'>a, m/s²</text><text x='432.0' y='192.0' text-anchor='end'>t, s</text></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj maksymalną wartość przyspieszenia i okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "1"
+            }
+          ],
+          "solution": "Wartość bezwzględna przyspieszenia sięga $4\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Wykres powtarza się co $1\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz amplitudę drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "m",
+              "key": "0.101321",
+              "display": "≈ 0,1013 m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=2\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $a_{max}=A\\omega^2$, więc $A=\\frac{4}{4\\pi^2}=\\frac{1}{\\pi^2}\\approx 0{,}101\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość ciała.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.63662",
+              "display": "≈ 0,6366 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=\\frac{a_{max}}{\\omega}=\\frac{4}{2\\pi}=\\frac{2}{\\pi}\\approx 0{,}637\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Wyznacz fazę początkową $\\varphi_0\\in[0,2\\pi)$. Skorzystaj z tego, że $a=-a_{max}\\sin(\\omega t+\\varphi_0)$ i odczytaj $a(0)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "pi/6",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Z wykresu $a(0)=-2\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}=-\\frac{a_{max}}{2}$, więc $\\sin\\varphi_0=\\frac12$ i $\\varphi_0=\\frac{\\pi}{6}$ lub $\\frac{5\\pi}{6}$. Zaraz po $t=0$ przyspieszenie maleje (wykres opada), a pochodna $-a_{max}\\omega\\cos\\varphi_0$ jest ujemna tylko dla $\\cos\\varphi_0>0$. Zatem $\\varphi_0=\\frac{\\pi}{6}$."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Na wykresie pokazano wychylenie ciała drgającego harmonicznie. Oś $x$ jest skierowana w górę. Oceń prawdziwość zdań.<svg class='kt-fig' viewBox='0 0 440 200' role='img' aria-label='Wykres x(t)'><path class='g' d='M48.0 18.0V164.0M110.7 18.0V164.0M173.3 18.0V164.0M236.0 18.0V164.0M298.7 18.0V164.0M361.3 18.0V164.0M424.0 18.0V164.0M48.0 164.0H424.0M48.0 145.8H424.0M48.0 127.5H424.0M48.0 109.2H424.0M48.0 91.0H424.0M48.0 72.8H424.0M48.0 54.5H424.0M48.0 36.2H424.0M48.0 18.0H424.0'/><path class='ax' d='M48.0 164.0V10.0M48.0 10.0l-3 6M48.0 10.0l3 6M48.0 91.0H432.0M432.0 91.0l-6 -3M432.0 91.0l-6 3M48.0 91.0v-3M48.0 91.0v3M110.7 91.0v-3M110.7 91.0v3M173.3 91.0v-3M173.3 91.0v3M236.0 91.0v-3M236.0 91.0v3M298.7 91.0v-3M298.7 91.0v3M361.3 91.0v-3M361.3 91.0v3M424.0 91.0v-3M424.0 91.0v3M45.0 164.0h3M45.0 145.8h3M45.0 127.5h3M45.0 109.2h3M45.0 91.0h3M45.0 72.8h3M45.0 54.5h3M45.0 36.2h3M45.0 18.0h3'/><text x='48.0' y='178.0' text-anchor='middle'>0</text><text x='110.7' y='178.0' text-anchor='middle'>1</text><text x='173.3' y='178.0' text-anchor='middle'>2</text><text x='236.0' y='178.0' text-anchor='middle'>3</text><text x='298.7' y='178.0' text-anchor='middle'>4</text><text x='361.3' y='178.0' text-anchor='middle'>5</text><text x='424.0' y='178.0' text-anchor='middle'>6</text><text x='42.0' y='168.0' text-anchor='end'>−8</text><text x='42.0' y='149.8' text-anchor='end'>−6</text><text x='42.0' y='131.5' text-anchor='end'>−4</text><text x='42.0' y='113.2' text-anchor='end'>−2</text><text x='42.0' y='95.0' text-anchor='end'>0</text><text x='42.0' y='76.8' text-anchor='end'>2</text><text x='42.0' y='58.5' text-anchor='end'>4</text><text x='42.0' y='40.2' text-anchor='end'>6</text><text x='42.0' y='22.0' text-anchor='end'>8</text><path class='c' d='M48.00 91.00L48.78 89.93L49.57 88.85L50.35 87.78L51.13 86.70L51.92 85.63L52.70 84.56L53.48 83.50L54.27 82.44L55.05 81.38L55.83 80.32L56.62 79.27L57.40 78.22L58.18 77.18L58.97 76.14L59.75 75.11L60.53 74.08L61.32 73.06L62.10 72.05L62.88 71.05L63.67 70.05L64.45 69.06L65.23 68.08L66.02 67.11L66.80 66.14L67.58 65.19L68.37 64.25L69.15 63.32L69.93 62.39L70.72 61.48L71.50 60.58L72.28 59.69L73.07 58.82L73.85 57.96L74.63 57.10L75.42 56.27L76.20 55.44L76.98 54.63L77.77 53.84L78.55 53.05L79.33 52.29L80.12 51.53L80.90 50.80L81.68 50.07L82.47 49.37L83.25 48.68L84.03 48.00L84.82 47.35L85.60 46.71L86.38 46.08L87.17 45.48L87.95 44.89L88.73 44.32L89.52 43.77L90.30 43.23L91.08 42.71L91.87 42.22L92.65 41.74L93.43 41.28L94.22 40.84L95.00 40.42L95.78 40.02L96.57 39.63L97.35 39.27L98.13 38.93L98.92 38.61L99.70 38.31L100.48 38.02L101.27 37.76L102.05 37.52L102.83 37.30L103.62 37.10L104.40 36.92L105.18 36.77L105.97 36.63L106.75 36.51L107.53 36.42L108.32 36.34L109.10 36.29L109.88 36.26L110.67 36.25L111.45 36.26L112.23 36.29L113.02 36.34L113.80 36.42L114.58 36.51L115.37 36.63L116.15 36.77L116.93 36.92L117.72 37.10L118.50 37.30L119.28 37.52L120.07 37.76L120.85 38.02L121.63 38.31L122.42 38.61L123.20 38.93L123.98 39.27L124.77 39.63L125.55 40.02L126.33 40.42L127.12 40.84L127.90 41.28L128.68 41.74L129.47 42.22L130.25 42.71L131.03 43.23L131.82 43.77L132.60 44.32L133.38 44.89L134.17 45.48L134.95 46.08L135.73 46.71L136.52 47.35L137.30 48.00L138.08 48.68L138.87 49.37L139.65 50.07L140.43 50.80L141.22 51.53L142.00 52.29L142.78 53.05L143.57 53.84L144.35 54.63L145.13 55.44L145.92 56.27L146.70 57.10L147.48 57.96L148.27 58.82L149.05 59.69L149.83 60.58L150.62 61.48L151.40 62.39L152.18 63.32L152.97 64.25L153.75 65.19L154.53 66.14L155.32 67.11L156.10 68.08L156.88 69.06L157.67 70.05L158.45 71.05L159.23 72.05L160.02 73.06L160.80 74.08L161.58 75.11L162.37 76.14L163.15 77.18L163.93 78.22L164.72 79.27L165.50 80.32L166.28 81.38L167.07 82.44L167.85 83.50L168.63 84.56L169.42 85.63L170.20 86.70L170.98 87.78L171.77 88.85L172.55 89.93L173.33 91.00L174.12 92.07L174.90 93.15L175.68 94.22L176.47 95.30L177.25 96.37L178.03 97.44L178.82 98.50L179.60 99.56L180.38 100.62L181.17 101.68L181.95 102.73L182.73 103.78L183.52 104.82L184.30 105.86L185.08 106.89L185.87 107.92L186.65 108.94L187.43 109.95L188.22 110.95L189.00 111.95L189.78 112.94L190.57 113.92L191.35 114.89L192.13 115.86L192.92 116.81L193.70 117.75L194.48 118.68L195.27 119.61L196.05 120.52L196.83 121.42L197.62 122.31L198.40 123.18L199.18 124.04L199.97 124.90L200.75 125.73L201.53 126.56L202.32 127.37L203.10 128.16L203.88 128.95L204.67 129.71L205.45 130.47L206.23 131.20L207.02 131.93L207.80 132.63L208.58 133.32L209.37 134.00L210.15 134.65L210.93 135.29L211.72 135.92L212.50 136.52L213.28 137.11L214.07 137.68L214.85 138.23L215.63 138.77L216.42 139.29L217.20 139.78L217.98 140.26L218.77 140.72L219.55 141.16L220.33 141.58L221.12 141.98L221.90 142.37L222.68 142.73L223.47 143.07L224.25 143.39L225.03 143.69L225.82 143.98L226.60 144.24L227.38 144.48L228.17 144.70L228.95 144.90L229.73 145.08L230.52 145.23L231.30 145.37L232.08 145.49L232.87 145.58L233.65 145.66L234.43 145.71L235.22 145.74L236.00 145.75L236.78 145.74L237.57 145.71L238.35 145.66L239.13 145.58L239.92 145.49L240.70 145.37L241.48 145.23L242.27 145.08L243.05 144.90L243.83 144.70L244.62 144.48L245.40 144.24L246.18 143.98L246.97 143.69L247.75 143.39L248.53 143.07L249.32 142.73L250.10 142.37L250.88 141.98L251.67 141.58L252.45 141.16L253.23 140.72L254.02 140.26L254.80 139.78L255.58 139.29L256.37 138.77L257.15 138.23L257.93 137.68L258.72 137.11L259.50 136.52L260.28 135.92L261.07 135.29L261.85 134.65L262.63 134.00L263.42 133.32L264.20 132.63L264.98 131.93L265.77 131.20L266.55 130.47L267.33 129.71L268.12 128.95L268.90 128.16L269.68 127.37L270.47 126.56L271.25 125.73L272.03 124.90L272.82 124.04L273.60 123.18L274.38 122.31L275.17 121.42L275.95 120.52L276.73 119.61L277.52 118.68L278.30 117.75L279.08 116.81L279.87 115.86L280.65 114.89L281.43 113.92L282.22 112.94L283.00 111.95L283.78 110.95L284.57 109.95L285.35 108.94L286.13 107.92L286.92 106.89L287.70 105.86L288.48 104.82L289.27 103.78L290.05 102.73L290.83 101.68L291.62 100.62L292.40 99.56L293.18 98.50L293.97 97.44L294.75 96.37L295.53 95.30L296.32 94.22L297.10 93.15L297.88 92.07L298.67 91.00L299.45 89.93L300.23 88.85L301.02 87.78L301.80 86.70L302.58 85.63L303.37 84.56L304.15 83.50L304.93 82.44L305.72 81.38L306.50 80.32L307.28 79.27L308.07 78.22L308.85 77.18L309.63 76.14L310.42 75.11L311.20 74.08L311.98 73.06L312.77 72.05L313.55 71.05L314.33 70.05L315.12 69.06L315.90 68.08L316.68 67.11L317.47 66.14L318.25 65.19L319.03 64.25L319.82 63.32L320.60 62.39L321.38 61.48L322.17 60.58L322.95 59.69L323.73 58.82L324.52 57.96L325.30 57.10L326.08 56.27L326.87 55.44L327.65 54.63L328.43 53.84L329.22 53.05L330.00 52.29L330.78 51.53L331.57 50.80L332.35 50.07L333.13 49.37L333.92 48.68L334.70 48.00L335.48 47.35L336.27 46.71L337.05 46.08L337.83 45.48L338.62 44.89L339.40 44.32L340.18 43.77L340.97 43.23L341.75 42.71L342.53 42.22L343.32 41.74L344.10 41.28L344.88 40.84L345.67 40.42L346.45 40.02L347.23 39.63L348.02 39.27L348.80 38.93L349.58 38.61L350.37 38.31L351.15 38.02L351.93 37.76L352.72 37.52L353.50 37.30L354.28 37.10L355.07 36.92L355.85 36.77L356.63 36.63L357.42 36.51L358.20 36.42L358.98 36.34L359.77 36.29L360.55 36.26L361.33 36.25L362.12 36.26L362.90 36.29L363.68 36.34L364.47 36.42L365.25 36.51L366.03 36.63L366.82 36.77L367.60 36.92L368.38 37.10L369.17 37.30L369.95 37.52L370.73 37.76L371.52 38.02L372.30 38.31L373.08 38.61L373.87 38.93L374.65 39.27L375.43 39.63L376.22 40.02L377.00 40.42L377.78 40.84L378.57 41.28L379.35 41.74L380.13 42.22L380.92 42.71L381.70 43.23L382.48 43.77L383.27 44.32L384.05 44.89L384.83 45.48L385.62 46.08L386.40 46.71L387.18 47.35L387.97 48.00L388.75 48.68L389.53 49.37L390.32 50.07L391.10 50.80L391.88 51.53L392.67 52.29L393.45 53.05L394.23 53.84L395.02 54.63L395.80 55.44L396.58 56.27L397.37 57.10L398.15 57.96L398.93 58.82L399.72 59.69L400.50 60.58L401.28 61.48L402.07 62.39L402.85 63.32L403.63 64.25L404.42 65.19L405.20 66.14L405.98 67.11L406.77 68.08L407.55 69.06L408.33 70.05L409.12 71.05L409.90 72.05L410.68 73.06L411.47 74.08L412.25 75.11L413.03 76.14L413.82 77.18L414.60 78.22L415.38 79.27L416.17 80.32L416.95 81.38L417.73 82.44L418.52 83.50L419.30 84.56L420.08 85.63L420.87 86.70L421.65 87.78L422.43 88.85L423.22 89.93L424.00 91.00'/><text x='56.0' y='15.0'>x, cm</text><text x='432.0' y='192.0' text-anchor='end'>t, s</text></svg>",
+      "parts": [
+        {
+          "q": "Amplituda drgań wynosi $6\\,\\mathrm{cm}$.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "P",
+                "F"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Największe wychylenie to $6\\,\\mathrm{cm}$. Prawda."
+        },
+        {
+          "q": "Częstotliwość drgań wynosi $0{,}25\\,\\mathrm{Hz}$.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "P",
+                "F"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Okres to $4\\,\\mathrm{s}$ (od $t=0$ do $t=4\\,\\mathrm{s}$), więc $f=\\frac{1}{4}=0{,}25\\,\\mathrm{Hz}$. Prawda."
+        },
+        {
+          "q": "W chwili $t=1\\,\\mathrm{s}$ prędkość ciała ma największą wartość.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "P",
+                "F"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "W $t=1\\,\\mathrm{s}$ ciało jest w skrajnym położeniu ($x=A$), więc $v=0$. Fałsz."
+        },
+        {
+          "q": "W chwili $t=2\\,\\mathrm{s}$ przyspieszenie ciała jest równe zeru.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "P",
+                "F"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "W $t=2\\,\\mathrm{s}$ jest $x=0$, więc $a=-\\omega^2x=0$. Prawda."
+        },
+        {
+          "q": "W chwili $t=3\\,\\mathrm{s}$ przyspieszenie ciała jest skierowane w górę.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "P",
+                "F"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "W $t=3\\,\\mathrm{s}$ jest $x=-6\\,\\mathrm{cm}$ (poniżej położenia równowagi). Przyspieszenie ma zwrot przeciwny do wychylenia, czyli w górę. Prawda."
+        },
+        {
+          "q": "W chwili $t=0$ ciało porusza się w dół.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "P",
+                "F"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Wykres zaczyna się od zera i rośnie, więc ciało porusza się w górę (w stronę dodatnich $x$). Fałsz."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Dwa ciała drgają z tą samą częstotliwością. Wykresy ich wychyleń $x_1(t)$ (linia ciągła) i $x_2(t)$ (linia przerywana) przedstawiono na rysunku.<svg class='kt-fig' viewBox='0 0 440 200' role='img' aria-label='Wykresy x1(t) i x2(t)'><path class='g' d='M48.0 18.0V164.0M85.6 18.0V164.0M123.2 18.0V164.0M160.8 18.0V164.0M198.4 18.0V164.0M236.0 18.0V164.0M273.6 18.0V164.0M311.2 18.0V164.0M348.8 18.0V164.0M386.4 18.0V164.0M424.0 18.0V164.0M48.0 164.0H424.0M48.0 149.4H424.0M48.0 134.8H424.0M48.0 120.2H424.0M48.0 105.6H424.0M48.0 91.0H424.0M48.0 76.4H424.0M48.0 61.8H424.0M48.0 47.2H424.0M48.0 32.6H424.0M48.0 18.0H424.0'/><path class='ax' d='M48.0 164.0V10.0M48.0 10.0l-3 6M48.0 10.0l3 6M48.0 91.0H432.0M432.0 91.0l-6 -3M432.0 91.0l-6 3M48.0 91.0v-3M48.0 91.0v3M85.6 91.0v-3M85.6 91.0v3M123.2 91.0v-3M123.2 91.0v3M160.8 91.0v-3M160.8 91.0v3M198.4 91.0v-3M198.4 91.0v3M236.0 91.0v-3M236.0 91.0v3M273.6 91.0v-3M273.6 91.0v3M311.2 91.0v-3M311.2 91.0v3M348.8 91.0v-3M348.8 91.0v3M386.4 91.0v-3M386.4 91.0v3M424.0 91.0v-3M424.0 91.0v3M45.0 164.0h3M45.0 149.4h3M45.0 134.8h3M45.0 120.2h3M45.0 105.6h3M45.0 91.0h3M45.0 76.4h3M45.0 61.8h3M45.0 47.2h3M45.0 32.6h3M45.0 18.0h3'/><text x='48.0' y='178.0' text-anchor='middle'>0</text><text x='85.6' y='178.0' text-anchor='middle'>0,25</text><text x='123.2' y='178.0' text-anchor='middle'>0,5</text><text x='160.8' y='178.0' text-anchor='middle'>0,75</text><text x='198.4' y='178.0' text-anchor='middle'>1</text><text x='236.0' y='178.0' text-anchor='middle'>1,25</text><text x='273.6' y='178.0' text-anchor='middle'>1,5</text><text x='311.2' y='178.0' text-anchor='middle'>1,75</text><text x='348.8' y='178.0' text-anchor='middle'>2</text><text x='386.4' y='178.0' text-anchor='middle'>2,25</text><text x='424.0' y='178.0' text-anchor='middle'>2,5</text><text x='42.0' y='168.0' text-anchor='end'>−5</text><text x='42.0' y='153.4' text-anchor='end'>−4</text><text x='42.0' y='138.8' text-anchor='end'>−3</text><text x='42.0' y='124.2' text-anchor='end'>−2</text><text x='42.0' y='109.6' text-anchor='end'>−1</text><text x='42.0' y='95.0' text-anchor='end'>0</text><text x='42.0' y='80.4' text-anchor='end'>1</text><text x='42.0' y='65.8' text-anchor='end'>2</text><text x='42.0' y='51.2' text-anchor='end'>3</text><text x='42.0' y='36.6' text-anchor='end'>4</text><text x='42.0' y='22.0' text-anchor='end'>5</text><path class='c' d='M48.00 91.00L48.78 90.04L49.57 89.09L50.35 88.13L51.13 87.18L51.92 86.23L52.70 85.28L53.48 84.33L54.27 83.38L55.05 82.43L55.83 81.49L56.62 80.55L57.40 79.61L58.18 78.67L58.97 77.74L59.75 76.81L60.53 75.88L61.32 74.96L62.10 74.05L62.88 73.14L63.67 72.23L64.45 71.33L65.23 70.43L66.02 69.54L66.80 68.65L67.58 67.77L68.37 66.90L69.15 66.03L69.93 65.17L70.72 64.32L71.50 63.47L72.28 62.63L73.07 61.80L73.85 60.98L74.63 60.16L75.42 59.35L76.20 58.55L76.98 57.76L77.77 56.98L78.55 56.21L79.33 55.45L80.12 54.70L80.90 53.95L81.68 53.22L82.47 52.49L83.25 51.78L84.03 51.08L84.82 50.39L85.60 49.70L86.38 49.03L87.17 48.38L87.95 47.73L88.73 47.09L89.52 46.47L90.30 45.86L91.08 45.26L91.87 44.67L92.65 44.09L93.43 43.53L94.22 42.98L95.00 42.44L95.78 41.92L96.57 41.41L97.35 40.91L98.13 40.42L98.92 39.95L99.70 39.50L100.48 39.05L101.27 38.62L102.05 38.21L102.83 37.81L103.62 37.42L104.40 37.05L105.18 36.69L105.97 36.34L106.75 36.01L107.53 35.70L108.32 35.40L109.10 35.11L109.88 34.84L110.67 34.59L111.45 34.35L112.23 34.13L113.02 33.92L113.80 33.72L114.58 33.54L115.37 33.38L116.15 33.23L116.93 33.10L117.72 32.98L118.50 32.88L119.28 32.80L120.07 32.73L120.85 32.67L121.63 32.63L122.42 32.61L123.20 32.60L123.98 32.61L124.77 32.63L125.55 32.67L126.33 32.73L127.12 32.80L127.90 32.88L128.68 32.98L129.47 33.10L130.25 33.23L131.03 33.38L131.82 33.54L132.60 33.72L133.38 33.92L134.17 34.13L134.95 34.35L135.73 34.59L136.52 34.84L137.30 35.11L138.08 35.40L138.87 35.70L139.65 36.01L140.43 36.34L141.22 36.69L142.00 37.05L142.78 37.42L143.57 37.81L144.35 38.21L145.13 38.62L145.92 39.05L146.70 39.50L147.48 39.95L148.27 40.42L149.05 40.91L149.83 41.41L150.62 41.92L151.40 42.44L152.18 42.98L152.97 43.53L153.75 44.09L154.53 44.67L155.32 45.26L156.10 45.86L156.88 46.47L157.67 47.09L158.45 47.73L159.23 48.38L160.02 49.03L160.80 49.70L161.58 50.39L162.37 51.08L163.15 51.78L163.93 52.49L164.72 53.22L165.50 53.95L166.28 54.70L167.07 55.45L167.85 56.21L168.63 56.98L169.42 57.76L170.20 58.55L170.98 59.35L171.77 60.16L172.55 60.98L173.33 61.80L174.12 62.63L174.90 63.47L175.68 64.32L176.47 65.17L177.25 66.03L178.03 66.90L178.82 67.77L179.60 68.65L180.38 69.54L181.17 70.43L181.95 71.33L182.73 72.23L183.52 73.14L184.30 74.05L185.08 74.96L185.87 75.88L186.65 76.81L187.43 77.74L188.22 78.67L189.00 79.61L189.78 80.55L190.57 81.49L191.35 82.43L192.13 83.38L192.92 84.33L193.70 85.28L194.48 86.23L195.27 87.18L196.05 88.13L196.83 89.09L197.62 90.04L198.40 91.00L199.18 91.96L199.97 92.91L200.75 93.87L201.53 94.82L202.32 95.77L203.10 96.72L203.88 97.67L204.67 98.62L205.45 99.57L206.23 100.51L207.02 101.45L207.80 102.39L208.58 103.33L209.37 104.26L210.15 105.19L210.93 106.12L211.72 107.04L212.50 107.95L213.28 108.86L214.07 109.77L214.85 110.67L215.63 111.57L216.42 112.46L217.20 113.35L217.98 114.23L218.77 115.10L219.55 115.97L220.33 116.83L221.12 117.68L221.90 118.53L222.68 119.37L223.47 120.20L224.25 121.02L225.03 121.84L225.82 122.65L226.60 123.45L227.38 124.24L228.17 125.02L228.95 125.79L229.73 126.55L230.52 127.30L231.30 128.05L232.08 128.78L232.87 129.51L233.65 130.22L234.43 130.92L235.22 131.61L236.00 132.30L236.78 132.97L237.57 133.62L238.35 134.27L239.13 134.91L239.92 135.53L240.70 136.14L241.48 136.74L242.27 137.33L243.05 137.91L243.83 138.47L244.62 139.02L245.40 139.56L246.18 140.08L246.97 140.59L247.75 141.09L248.53 141.58L249.32 142.05L250.10 142.50L250.88 142.95L251.67 143.38L252.45 143.79L253.23 144.19L254.02 144.58L254.80 144.95L255.58 145.31L256.37 145.66L257.15 145.99L257.93 146.30L258.72 146.60L259.50 146.89L260.28 147.16L261.07 147.41L261.85 147.65L262.63 147.87L263.42 148.08L264.20 148.28L264.98 148.46L265.77 148.62L266.55 148.77L267.33 148.90L268.12 149.02L268.90 149.12L269.68 149.20L270.47 149.27L271.25 149.33L272.03 149.37L272.82 149.39L273.60 149.40L274.38 149.39L275.17 149.37L275.95 149.33L276.73 149.27L277.52 149.20L278.30 149.12L279.08 149.02L279.87 148.90L280.65 148.77L281.43 148.62L282.22 148.46L283.00 148.28L283.78 148.08L284.57 147.87L285.35 147.65L286.13 147.41L286.92 147.16L287.70 146.89L288.48 146.60L289.27 146.30L290.05 145.99L290.83 145.66L291.62 145.31L292.40 144.95L293.18 144.58L293.97 144.19L294.75 143.79L295.53 143.38L296.32 142.95L297.10 142.50L297.88 142.05L298.67 141.58L299.45 141.09L300.23 140.59L301.02 140.08L301.80 139.56L302.58 139.02L303.37 138.47L304.15 137.91L304.93 137.33L305.72 136.74L306.50 136.14L307.28 135.53L308.07 134.91L308.85 134.27L309.63 133.62L310.42 132.97L311.20 132.30L311.98 131.61L312.77 130.92L313.55 130.22L314.33 129.51L315.12 128.78L315.90 128.05L316.68 127.30L317.47 126.55L318.25 125.79L319.03 125.02L319.82 124.24L320.60 123.45L321.38 122.65L322.17 121.84L322.95 121.02L323.73 120.20L324.52 119.37L325.30 118.53L326.08 117.68L326.87 116.83L327.65 115.97L328.43 115.10L329.22 114.23L330.00 113.35L330.78 112.46L331.57 111.57L332.35 110.67L333.13 109.77L333.92 108.86L334.70 107.95L335.48 107.04L336.27 106.12L337.05 105.19L337.83 104.26L338.62 103.33L339.40 102.39L340.18 101.45L340.97 100.51L341.75 99.57L342.53 98.62L343.32 97.67L344.10 96.72L344.88 95.77L345.67 94.82L346.45 93.87L347.23 92.91L348.02 91.96L348.80 91.00L349.58 90.04L350.37 89.09L351.15 88.13L351.93 87.18L352.72 86.23L353.50 85.28L354.28 84.33L355.07 83.38L355.85 82.43L356.63 81.49L357.42 80.55L358.20 79.61L358.98 78.67L359.77 77.74L360.55 76.81L361.33 75.88L362.12 74.96L362.90 74.05L363.68 73.14L364.47 72.23L365.25 71.33L366.03 70.43L366.82 69.54L367.60 68.65L368.38 67.77L369.17 66.90L369.95 66.03L370.73 65.17L371.52 64.32L372.30 63.47L373.08 62.63L373.87 61.80L374.65 60.98L375.43 60.16L376.22 59.35L377.00 58.55L377.78 57.76L378.57 56.98L379.35 56.21L380.13 55.45L380.92 54.70L381.70 53.95L382.48 53.22L383.27 52.49L384.05 51.78L384.83 51.08L385.62 50.39L386.40 49.70L387.18 49.03L387.97 48.38L388.75 47.73L389.53 47.09L390.32 46.47L391.10 45.86L391.88 45.26L392.67 44.67L393.45 44.09L394.23 43.53L395.02 42.98L395.80 42.44L396.58 41.92L397.37 41.41L398.15 40.91L398.93 40.42L399.72 39.95L400.50 39.50L401.28 39.05L402.07 38.62L402.85 38.21L403.63 37.81L404.42 37.42L405.20 37.05L405.98 36.69L406.77 36.34L407.55 36.01L408.33 35.70L409.12 35.40L409.90 35.11L410.68 34.84L411.47 34.59L412.25 34.35L413.03 34.13L413.82 33.92L414.60 33.72L415.38 33.54L416.17 33.38L416.95 33.23L417.73 33.10L418.52 32.98L419.30 32.88L420.08 32.80L420.87 32.73L421.65 32.67L422.43 32.63L423.22 32.61L424.00 32.60'/><path class='c' stroke-dasharray='6 4' d='M48.00 49.70L48.78 49.03L49.57 48.38L50.35 47.73L51.13 47.09L51.92 46.47L52.70 45.86L53.48 45.26L54.27 44.67L55.05 44.09L55.83 43.53L56.62 42.98L57.40 42.44L58.18 41.92L58.97 41.41L59.75 40.91L60.53 40.42L61.32 39.95L62.10 39.50L62.88 39.05L63.67 38.62L64.45 38.21L65.23 37.81L66.02 37.42L66.80 37.05L67.58 36.69L68.37 36.34L69.15 36.01L69.93 35.70L70.72 35.40L71.50 35.11L72.28 34.84L73.07 34.59L73.85 34.35L74.63 34.13L75.42 33.92L76.20 33.72L76.98 33.54L77.77 33.38L78.55 33.23L79.33 33.10L80.12 32.98L80.90 32.88L81.68 32.80L82.47 32.73L83.25 32.67L84.03 32.63L84.82 32.61L85.60 32.60L86.38 32.61L87.17 32.63L87.95 32.67L88.73 32.73L89.52 32.80L90.30 32.88L91.08 32.98L91.87 33.10L92.65 33.23L93.43 33.38L94.22 33.54L95.00 33.72L95.78 33.92L96.57 34.13L97.35 34.35L98.13 34.59L98.92 34.84L99.70 35.11L100.48 35.40L101.27 35.70L102.05 36.01L102.83 36.34L103.62 36.69L104.40 37.05L105.18 37.42L105.97 37.81L106.75 38.21L107.53 38.62L108.32 39.05L109.10 39.50L109.88 39.95L110.67 40.42L111.45 40.91L112.23 41.41L113.02 41.92L113.80 42.44L114.58 42.98L115.37 43.53L116.15 44.09L116.93 44.67L117.72 45.26L118.50 45.86L119.28 46.47L120.07 47.09L120.85 47.73L121.63 48.38L122.42 49.03L123.20 49.70L123.98 50.39L124.77 51.08L125.55 51.78L126.33 52.49L127.12 53.22L127.90 53.95L128.68 54.70L129.47 55.45L130.25 56.21L131.03 56.98L131.82 57.76L132.60 58.55L133.38 59.35L134.17 60.16L134.95 60.98L135.73 61.80L136.52 62.63L137.30 63.47L138.08 64.32L138.87 65.17L139.65 66.03L140.43 66.90L141.22 67.77L142.00 68.65L142.78 69.54L143.57 70.43L144.35 71.33L145.13 72.23L145.92 73.14L146.70 74.05L147.48 74.96L148.27 75.88L149.05 76.81L149.83 77.74L150.62 78.67L151.40 79.61L152.18 80.55L152.97 81.49L153.75 82.43L154.53 83.38L155.32 84.33L156.10 85.28L156.88 86.23L157.67 87.18L158.45 88.13L159.23 89.09L160.02 90.04L160.80 91.00L161.58 91.96L162.37 92.91L163.15 93.87L163.93 94.82L164.72 95.77L165.50 96.72L166.28 97.67L167.07 98.62L167.85 99.57L168.63 100.51L169.42 101.45L170.20 102.39L170.98 103.33L171.77 104.26L172.55 105.19L173.33 106.12L174.12 107.04L174.90 107.95L175.68 108.86L176.47 109.77L177.25 110.67L178.03 111.57L178.82 112.46L179.60 113.35L180.38 114.23L181.17 115.10L181.95 115.97L182.73 116.83L183.52 117.68L184.30 118.53L185.08 119.37L185.87 120.20L186.65 121.02L187.43 121.84L188.22 122.65L189.00 123.45L189.78 124.24L190.57 125.02L191.35 125.79L192.13 126.55L192.92 127.30L193.70 128.05L194.48 128.78L195.27 129.51L196.05 130.22L196.83 130.92L197.62 131.61L198.40 132.30L199.18 132.97L199.97 133.62L200.75 134.27L201.53 134.91L202.32 135.53L203.10 136.14L203.88 136.74L204.67 137.33L205.45 137.91L206.23 138.47L207.02 139.02L207.80 139.56L208.58 140.08L209.37 140.59L210.15 141.09L210.93 141.58L211.72 142.05L212.50 142.50L213.28 142.95L214.07 143.38L214.85 143.79L215.63 144.19L216.42 144.58L217.20 144.95L217.98 145.31L218.77 145.66L219.55 145.99L220.33 146.30L221.12 146.60L221.90 146.89L222.68 147.16L223.47 147.41L224.25 147.65L225.03 147.87L225.82 148.08L226.60 148.28L227.38 148.46L228.17 148.62L228.95 148.77L229.73 148.90L230.52 149.02L231.30 149.12L232.08 149.20L232.87 149.27L233.65 149.33L234.43 149.37L235.22 149.39L236.00 149.40L236.78 149.39L237.57 149.37L238.35 149.33L239.13 149.27L239.92 149.20L240.70 149.12L241.48 149.02L242.27 148.90L243.05 148.77L243.83 148.62L244.62 148.46L245.40 148.28L246.18 148.08L246.97 147.87L247.75 147.65L248.53 147.41L249.32 147.16L250.10 146.89L250.88 146.60L251.67 146.30L252.45 145.99L253.23 145.66L254.02 145.31L254.80 144.95L255.58 144.58L256.37 144.19L257.15 143.79L257.93 143.38L258.72 142.95L259.50 142.50L260.28 142.05L261.07 141.58L261.85 141.09L262.63 140.59L263.42 140.08L264.20 139.56L264.98 139.02L265.77 138.47L266.55 137.91L267.33 137.33L268.12 136.74L268.90 136.14L269.68 135.53L270.47 134.91L271.25 134.27L272.03 133.62L272.82 132.97L273.60 132.30L274.38 131.61L275.17 130.92L275.95 130.22L276.73 129.51L277.52 128.78L278.30 128.05L279.08 127.30L279.87 126.55L280.65 125.79L281.43 125.02L282.22 124.24L283.00 123.45L283.78 122.65L284.57 121.84L285.35 121.02L286.13 120.20L286.92 119.37L287.70 118.53L288.48 117.68L289.27 116.83L290.05 115.97L290.83 115.10L291.62 114.23L292.40 113.35L293.18 112.46L293.97 111.57L294.75 110.67L295.53 109.77L296.32 108.86L297.10 107.95L297.88 107.04L298.67 106.12L299.45 105.19L300.23 104.26L301.02 103.33L301.80 102.39L302.58 101.45L303.37 100.51L304.15 99.57L304.93 98.62L305.72 97.67L306.50 96.72L307.28 95.77L308.07 94.82L308.85 93.87L309.63 92.91L310.42 91.96L311.20 91.00L311.98 90.04L312.77 89.09L313.55 88.13L314.33 87.18L315.12 86.23L315.90 85.28L316.68 84.33L317.47 83.38L318.25 82.43L319.03 81.49L319.82 80.55L320.60 79.61L321.38 78.67L322.17 77.74L322.95 76.81L323.73 75.88L324.52 74.96L325.30 74.05L326.08 73.14L326.87 72.23L327.65 71.33L328.43 70.43L329.22 69.54L330.00 68.65L330.78 67.77L331.57 66.90L332.35 66.03L333.13 65.17L333.92 64.32L334.70 63.47L335.48 62.63L336.27 61.80L337.05 60.98L337.83 60.16L338.62 59.35L339.40 58.55L340.18 57.76L340.97 56.98L341.75 56.21L342.53 55.45L343.32 54.70L344.10 53.95L344.88 53.22L345.67 52.49L346.45 51.78L347.23 51.08L348.02 50.39L348.80 49.70L349.58 49.03L350.37 48.38L351.15 47.73L351.93 47.09L352.72 46.47L353.50 45.86L354.28 45.26L355.07 44.67L355.85 44.09L356.63 43.53L357.42 42.98L358.20 42.44L358.98 41.92L359.77 41.41L360.55 40.91L361.33 40.42L362.12 39.95L362.90 39.50L363.68 39.05L364.47 38.62L365.25 38.21L366.03 37.81L366.82 37.42L367.60 37.05L368.38 36.69L369.17 36.34L369.95 36.01L370.73 35.70L371.52 35.40L372.30 35.11L373.08 34.84L373.87 34.59L374.65 34.35L375.43 34.13L376.22 33.92L377.00 33.72L377.78 33.54L378.57 33.38L379.35 33.23L380.13 33.10L380.92 32.98L381.70 32.88L382.48 32.80L383.27 32.73L384.05 32.67L384.83 32.63L385.62 32.61L386.40 32.60L387.18 32.61L387.97 32.63L388.75 32.67L389.53 32.73L390.32 32.80L391.10 32.88L391.88 32.98L392.67 33.10L393.45 33.23L394.23 33.38L395.02 33.54L395.80 33.72L396.58 33.92L397.37 34.13L398.15 34.35L398.93 34.59L399.72 34.84L400.50 35.11L401.28 35.40L402.07 35.70L402.85 36.01L403.63 36.34L404.42 36.69L405.20 37.05L405.98 37.42L406.77 37.81L407.55 38.21L408.33 38.62L409.12 39.05L409.90 39.50L410.68 39.95L411.47 40.42L412.25 40.91L413.03 41.41L413.82 41.92L414.60 42.44L415.38 42.98L416.17 43.53L416.95 44.09L417.73 44.67L418.52 45.26L419.30 45.86L420.08 46.47L420.87 47.09L421.65 47.73L422.43 48.38L423.22 49.03L424.00 49.70'/><text x='56.0' y='15.0'>x, cm</text><text x='432.0' y='192.0' text-anchor='end'>t, s</text><text x='165' y='27'>x1: linia ciągła</text><text x='165' y='41'>x2: linia przerywana</text></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "2"
+            }
+          ],
+          "solution": "Wykres $x_1$ ma maksima w $t=0{,}5\\,\\mathrm{s}$ i $t=2{,}5\\,\\mathrm{s}$, więc $T=2\\,\\mathrm{s}$."
+        },
+        {
+          "q": "O ile sekund maksimum $x_2$ występuje wcześniej niż maksimum $x_1$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta t =$",
+              "unit": "s",
+              "key": "0.25"
+            }
+          ],
+          "solution": "Maksimum $x_1$ jest w $t=0{,}5\\,\\mathrm{s}$, a $x_2$ w $t=0{,}25\\,\\mathrm{s}$. Różnica: $0{,}25\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz różnicę faz drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta\\varphi =$",
+              "unit": "rad",
+              "key": "pi/4",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\Delta\\varphi=\\omega\\,\\Delta t=\\pi\\cdot 0{,}25=\\frac{\\pi}{4}\\,\\mathrm{rad}$. To jedna ósma okresu: $\\frac18\\cdot 2\\pi=\\frac{\\pi}{4}$."
+        },
+        {
+          "q": "Które ciało wyprzedza w fazie drugie (osiąga te same stany ruchu wcześniej)?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "ciało 1",
+                "ciało 2"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Maksimum $x_2$ występuje wcześniej, więc ciało 2 wyprzedza ciało 1."
+        },
+        {
+          "q": "Podaj fazę początkową ciała 2, jeśli dla ciała 1 wynosi ona $0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_{02} =$",
+              "unit": "rad",
+              "key": "pi/4",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Ciało wyprzedzające ma większą fazę: $\\varphi_{02}=\\varphi_{01}+\\Delta\\varphi=\\frac{\\pi}{4}$. Sprawdzenie: $x_2(0)=4\\sin\\frac{\\pi}{4}\\approx 2{,}83\\,\\mathrm{cm}$, co zgadza się z wykresem."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=3\\,\\sin\\!\\left(2\\pi t+\\frac{\\pi}{2}\\right)$ ($x$ w centymetrach, $t$ w sekundach).",
+      "parts": [
+        {
+          "q": "Naszkicuj w trzech układach współrzędnych (jeden pod drugim, ta sama oś czasu od $0$ do $2\\,\\mathrm{s}$) wykresy $x(t)$, $v(t)$ i $a(t)$. Zaznacz wartości maksymalne i chwile, w których wykresy przecinają oś czasu.",
+          "answers": [
+            {
+              "type": "self"
+            }
+          ],
+          "solution": "$x(t)=3\\cos(2\\pi t)$, $v(t)=-6\\pi\\sin(2\\pi t)$ (największa wartość $6\\pi\\approx 18{,}8\\,\\frac{\\mathrm{cm}}{\\mathrm{s}}$), $a(t)=-12\\pi^2\\cos(2\\pi t)$ (największa wartość $12\\pi^2\\approx 118\\,\\frac{\\mathrm{cm}}{\\mathrm{s}^2}$). Okres to $1\\,\\mathrm{s}$.<svg class='kt-fig' viewBox='0 0 440 380' role='img' aria-label='Wykresy x(t), v(t), a(t)'><path class='g' d='M48.0 16.0V90.0M142.0 16.0V90.0M236.0 16.0V90.0M330.0 16.0V90.0M424.0 16.0V90.0M48.0 90.0H424.0M48.0 71.5H424.0M48.0 53.0H424.0M48.0 34.5H424.0M48.0 16.0H424.0'/><path class='ax' d='M48.0 90.0V8.0M48.0 8.0l-3 6M48.0 8.0l3 6M48.0 53.0H432.0M432.0 53.0l-6 -3M432.0 53.0l-6 3M48.0 53.0v-3M48.0 53.0v3M142.0 53.0v-3M142.0 53.0v3M236.0 53.0v-3M236.0 53.0v3M330.0 53.0v-3M330.0 53.0v3M424.0 53.0v-3M424.0 53.0v3M45.0 90.0h3M45.0 71.5h3M45.0 53.0h3M45.0 34.5h3M45.0 16.0h3'/><text x='42.0' y='94.0' text-anchor='end'>−4</text><text x='42.0' y='75.5' text-anchor='end'>−2</text><text x='42.0' y='57.0' text-anchor='end'>0</text><text x='42.0' y='38.5' text-anchor='end'>2</text><text x='42.0' y='20.0' text-anchor='end'>4</text><path class='c' d='M48.00 25.25L48.78 25.26L49.57 25.29L50.35 25.34L51.13 25.40L51.92 25.49L52.70 25.59L53.48 25.71L54.27 25.86L55.05 26.02L55.83 26.20L56.62 26.39L57.40 26.61L58.18 26.84L58.97 27.09L59.75 27.36L60.53 27.65L61.32 27.95L62.10 28.27L62.88 28.61L63.67 28.97L64.45 29.34L65.23 29.73L66.02 30.13L66.80 30.55L67.58 30.98L68.37 31.43L69.15 31.90L69.93 32.38L70.72 32.87L71.50 33.38L72.28 33.90L73.07 34.43L73.85 34.98L74.63 35.54L75.42 36.11L76.20 36.69L76.98 37.28L77.77 37.89L78.55 38.50L79.33 39.12L80.12 39.76L80.90 40.40L81.68 41.05L82.47 41.71L83.25 42.38L84.03 43.06L84.82 43.74L85.60 44.42L86.38 45.12L87.17 45.82L87.95 46.52L88.73 47.23L89.52 47.94L90.30 48.66L91.08 49.38L91.87 50.10L92.65 50.82L93.43 51.55L94.22 52.27L95.00 53.00L95.78 53.73L96.57 54.45L97.35 55.18L98.13 55.90L98.92 56.62L99.70 57.34L100.48 58.06L101.27 58.77L102.05 59.48L102.83 60.18L103.62 60.88L104.40 61.58L105.18 62.26L105.97 62.94L106.75 63.62L107.53 64.29L108.32 64.95L109.10 65.60L109.88 66.24L110.67 66.88L111.45 67.50L112.23 68.11L113.02 68.72L113.80 69.31L114.58 69.89L115.37 70.46L116.15 71.02L116.93 71.57L117.72 72.10L118.50 72.62L119.28 73.13L120.07 73.62L120.85 74.10L121.63 74.57L122.42 75.02L123.20 75.45L123.98 75.87L124.77 76.27L125.55 76.66L126.33 77.03L127.12 77.39L127.90 77.73L128.68 78.05L129.47 78.35L130.25 78.64L131.03 78.91L131.82 79.16L132.60 79.39L133.38 79.61L134.17 79.80L134.95 79.98L135.73 80.14L136.52 80.29L137.30 80.41L138.08 80.51L138.87 80.60L139.65 80.66L140.43 80.71L141.22 80.74L142.00 80.75L142.78 80.74L143.57 80.71L144.35 80.66L145.13 80.60L145.92 80.51L146.70 80.41L147.48 80.29L148.27 80.14L149.05 79.98L149.83 79.80L150.62 79.61L151.40 79.39L152.18 79.16L152.97 78.91L153.75 78.64L154.53 78.35L155.32 78.05L156.10 77.73L156.88 77.39L157.67 77.03L158.45 76.66L159.23 76.27L160.02 75.87L160.80 75.45L161.58 75.02L162.37 74.57L163.15 74.10L163.93 73.62L164.72 73.13L165.50 72.62L166.28 72.10L167.07 71.57L167.85 71.02L168.63 70.46L169.42 69.89L170.20 69.31L170.98 68.72L171.77 68.11L172.55 67.50L173.33 66.88L174.12 66.24L174.90 65.60L175.68 64.95L176.47 64.29L177.25 63.62L178.03 62.94L178.82 62.26L179.60 61.58L180.38 60.88L181.17 60.18L181.95 59.48L182.73 58.77L183.52 58.06L184.30 57.34L185.08 56.62L185.87 55.90L186.65 55.18L187.43 54.45L188.22 53.73L189.00 53.00L189.78 52.27L190.57 51.55L191.35 50.82L192.13 50.10L192.92 49.38L193.70 48.66L194.48 47.94L195.27 47.23L196.05 46.52L196.83 45.82L197.62 45.12L198.40 44.42L199.18 43.74L199.97 43.06L200.75 42.38L201.53 41.71L202.32 41.05L203.10 40.40L203.88 39.76L204.67 39.12L205.45 38.50L206.23 37.89L207.02 37.28L207.80 36.69L208.58 36.11L209.37 35.54L210.15 34.98L210.93 34.43L211.72 33.90L212.50 33.38L213.28 32.87L214.07 32.38L214.85 31.90L215.63 31.43L216.42 30.98L217.20 30.55L217.98 30.13L218.77 29.73L219.55 29.34L220.33 28.97L221.12 28.61L221.90 28.27L222.68 27.95L223.47 27.65L224.25 27.36L225.03 27.09L225.82 26.84L226.60 26.61L227.38 26.39L228.17 26.20L228.95 26.02L229.73 25.86L230.52 25.71L231.30 25.59L232.08 25.49L232.87 25.40L233.65 25.34L234.43 25.29L235.22 25.26L236.00 25.25L236.78 25.26L237.57 25.29L238.35 25.34L239.13 25.40L239.92 25.49L240.70 25.59L241.48 25.71L242.27 25.86L243.05 26.02L243.83 26.20L244.62 26.39L245.40 26.61L246.18 26.84L246.97 27.09L247.75 27.36L248.53 27.65L249.32 27.95L250.10 28.27L250.88 28.61L251.67 28.97L252.45 29.34L253.23 29.73L254.02 30.13L254.80 30.55L255.58 30.98L256.37 31.43L257.15 31.90L257.93 32.38L258.72 32.87L259.50 33.38L260.28 33.90L261.07 34.43L261.85 34.98L262.63 35.54L263.42 36.11L264.20 36.69L264.98 37.28L265.77 37.89L266.55 38.50L267.33 39.13L268.12 39.76L268.90 40.40L269.68 41.05L270.47 41.71L271.25 42.38L272.03 43.06L272.82 43.74L273.60 44.42L274.38 45.12L275.17 45.82L275.95 46.52L276.73 47.23L277.52 47.94L278.30 48.66L279.08 49.38L279.87 50.10L280.65 50.82L281.43 51.55L282.22 52.27L283.00 53.00L283.78 53.73L284.57 54.45L285.35 55.18L286.13 55.90L286.92 56.62L287.70 57.34L288.48 58.06L289.27 58.77L290.05 59.48L290.83 60.18L291.62 60.88L292.40 61.58L293.18 62.26L293.97 62.94L294.75 63.62L295.53 64.29L296.32 64.95L297.10 65.60L297.88 66.24L298.67 66.87L299.45 67.50L300.23 68.11L301.02 68.72L301.80 69.31L302.58 69.89L303.37 70.46L304.15 71.02L304.93 71.57L305.72 72.10L306.50 72.62L307.28 73.13L308.07 73.62L308.85 74.10L309.63 74.57L310.42 75.02L311.20 75.45L311.98 75.87L312.77 76.27L313.55 76.66L314.33 77.03L315.12 77.39L315.90 77.73L316.68 78.05L317.47 78.35L318.25 78.64L319.03 78.91L319.82 79.16L320.60 79.39L321.38 79.61L322.17 79.80L322.95 79.98L323.73 80.14L324.52 80.29L325.30 80.41L326.08 80.51L326.87 80.60L327.65 80.66L328.43 80.71L329.22 80.74L330.00 80.75L330.78 80.74L331.57 80.71L332.35 80.66L333.13 80.60L333.92 80.51L334.70 80.41L335.48 80.29L336.27 80.14L337.05 79.98L337.83 79.80L338.62 79.61L339.40 79.39L340.18 79.16L340.97 78.91L341.75 78.64L342.53 78.35L343.32 78.05L344.10 77.73L344.88 77.39L345.67 77.03L346.45 76.66L347.23 76.27L348.02 75.87L348.80 75.45L349.58 75.02L350.37 74.57L351.15 74.10L351.93 73.62L352.72 73.13L353.50 72.62L354.28 72.10L355.07 71.57L355.85 71.02L356.63 70.46L357.42 69.89L358.20 69.31L358.98 68.72L359.77 68.11L360.55 67.50L361.33 66.88L362.12 66.24L362.90 65.60L363.68 64.95L364.47 64.29L365.25 63.62L366.03 62.94L366.82 62.26L367.60 61.58L368.38 60.88L369.17 60.18L369.95 59.48L370.73 58.77L371.52 58.06L372.30 57.34L373.08 56.62L373.87 55.90L374.65 55.18L375.43 54.45L376.22 53.73L377.00 53.00L377.78 52.27L378.57 51.55L379.35 50.82L380.13 50.10L380.92 49.38L381.70 48.66L382.48 47.94L383.27 47.23L384.05 46.52L384.83 45.82L385.62 45.12L386.40 44.42L387.18 43.74L387.97 43.06L388.75 42.38L389.53 41.71L390.32 41.05L391.10 40.40L391.88 39.76L392.67 39.13L393.45 38.50L394.23 37.89L395.02 37.28L395.80 36.69L396.58 36.11L397.37 35.54L398.15 34.98L398.93 34.43L399.72 33.90L400.50 33.38L401.28 32.87L402.07 32.38L402.85 31.90L403.63 31.43L404.42 30.98L405.20 30.55L405.98 30.13L406.77 29.73L407.55 29.34L408.33 28.97L409.12 28.61L409.90 28.27L410.68 27.95L411.47 27.65L412.25 27.36L413.03 27.09L413.82 26.84L414.60 26.61L415.38 26.39L416.17 26.20L416.95 26.02L417.73 25.86L418.52 25.71L419.30 25.59L420.08 25.49L420.87 25.40L421.65 25.34L422.43 25.29L423.22 25.26L424.00 25.25'/><text x='56.0' y='13.0'>x, cm</text><text x='432.0' y='47.0' text-anchor='end'></text><path class='g' d='M48.0 134.0V208.0M142.0 134.0V208.0M236.0 134.0V208.0M330.0 134.0V208.0M424.0 134.0V208.0M48.0 208.0H424.0M48.0 189.5H424.0M48.0 171.0H424.0M48.0 152.5H424.0M48.0 134.0H424.0'/><path class='ax' d='M48.0 208.0V126.0M48.0 126.0l-3 6M48.0 126.0l3 6M48.0 171.0H432.0M432.0 171.0l-6 -3M432.0 171.0l-6 3M48.0 171.0v-3M48.0 171.0v3M142.0 171.0v-3M142.0 171.0v3M236.0 171.0v-3M236.0 171.0v3M330.0 171.0v-3M330.0 171.0v3M424.0 171.0v-3M424.0 171.0v3M45.0 208.0h3M45.0 189.5h3M45.0 171.0h3M45.0 152.5h3M45.0 134.0h3'/><text x='42.0' y='212.0' text-anchor='end'>−20</text><text x='42.0' y='193.5' text-anchor='end'>−10</text><text x='42.0' y='175.0' text-anchor='end'>0</text><text x='42.0' y='156.5' text-anchor='end'>10</text><text x='42.0' y='138.0' text-anchor='end'>20</text><path class='c' d='M48.00 171.00L48.78 171.91L49.57 172.83L50.35 173.74L51.13 174.65L51.92 175.55L52.70 176.46L53.48 177.35L54.27 178.25L55.05 179.14L55.83 180.03L56.62 180.90L57.40 181.78L58.18 182.64L58.97 183.50L59.75 184.34L60.53 185.18L61.32 186.01L62.10 186.83L62.88 187.64L63.67 188.44L64.45 189.22L65.23 189.99L66.02 190.75L66.80 191.50L67.58 192.23L68.37 192.95L69.15 193.65L69.93 194.33L70.72 195.00L71.50 195.66L72.28 196.30L73.07 196.91L73.85 197.52L74.63 198.10L75.42 198.67L76.20 199.21L76.98 199.74L77.77 200.25L78.55 200.73L79.33 201.20L80.12 201.65L80.90 202.07L81.68 202.47L82.47 202.86L83.25 203.22L84.03 203.56L84.82 203.87L85.60 204.16L86.38 204.44L87.17 204.68L87.95 204.91L88.73 205.11L89.52 205.29L90.30 205.44L91.08 205.57L91.87 205.68L92.65 205.76L93.43 205.82L94.22 205.86L95.00 205.87L95.78 205.86L96.57 205.82L97.35 205.76L98.13 205.68L98.92 205.57L99.70 205.44L100.48 205.29L101.27 205.11L102.05 204.91L102.83 204.68L103.62 204.44L104.40 204.16L105.18 203.87L105.97 203.56L106.75 203.22L107.53 202.86L108.32 202.47L109.10 202.07L109.88 201.65L110.67 201.20L111.45 200.73L112.23 200.25L113.02 199.74L113.80 199.21L114.58 198.67L115.37 198.10L116.15 197.52L116.93 196.91L117.72 196.30L118.50 195.66L119.28 195.00L120.07 194.33L120.85 193.65L121.63 192.95L122.42 192.23L123.20 191.50L123.98 190.75L124.77 189.99L125.55 189.22L126.33 188.44L127.12 187.64L127.90 186.83L128.68 186.01L129.47 185.18L130.25 184.34L131.03 183.50L131.82 182.64L132.60 181.78L133.38 180.90L134.17 180.03L134.95 179.14L135.73 178.25L136.52 177.35L137.30 176.46L138.08 175.55L138.87 174.65L139.65 173.74L140.43 172.83L141.22 171.91L142.00 171.00L142.78 170.09L143.57 169.17L144.35 168.26L145.13 167.35L145.92 166.45L146.70 165.54L147.48 164.65L148.27 163.75L149.05 162.86L149.83 161.97L150.62 161.10L151.40 160.22L152.18 159.36L152.97 158.50L153.75 157.66L154.53 156.82L155.32 155.99L156.10 155.17L156.88 154.36L157.67 153.56L158.45 152.78L159.23 152.01L160.02 151.25L160.80 150.50L161.58 149.77L162.37 149.05L163.15 148.35L163.93 147.67L164.72 147.00L165.50 146.34L166.28 145.70L167.07 145.09L167.85 144.48L168.63 143.90L169.42 143.33L170.20 142.79L170.98 142.26L171.77 141.75L172.55 141.27L173.33 140.80L174.12 140.35L174.90 139.93L175.68 139.53L176.47 139.14L177.25 138.78L178.03 138.44L178.82 138.13L179.60 137.84L180.38 137.56L181.17 137.32L181.95 137.09L182.73 136.89L183.52 136.71L184.30 136.56L185.08 136.43L185.87 136.32L186.65 136.24L187.43 136.18L188.22 136.14L189.00 136.13L189.78 136.14L190.57 136.18L191.35 136.24L192.13 136.32L192.92 136.43L193.70 136.56L194.48 136.71L195.27 136.89L196.05 137.09L196.83 137.32L197.62 137.56L198.40 137.84L199.18 138.13L199.97 138.44L200.75 138.78L201.53 139.14L202.32 139.53L203.10 139.93L203.88 140.35L204.67 140.80L205.45 141.27L206.23 141.75L207.02 142.26L207.80 142.79L208.58 143.33L209.37 143.90L210.15 144.48L210.93 145.09L211.72 145.70L212.50 146.34L213.28 147.00L214.07 147.67L214.85 148.35L215.63 149.05L216.42 149.77L217.20 150.50L217.98 151.25L218.77 152.01L219.55 152.78L220.33 153.56L221.12 154.36L221.90 155.17L222.68 155.99L223.47 156.82L224.25 157.66L225.03 158.50L225.82 159.36L226.60 160.22L227.38 161.10L228.17 161.97L228.95 162.86L229.73 163.75L230.52 164.65L231.30 165.54L232.08 166.45L232.87 167.35L233.65 168.26L234.43 169.17L235.22 170.09L236.00 171.00L236.78 171.91L237.57 172.83L238.35 173.74L239.13 174.65L239.92 175.55L240.70 176.46L241.48 177.35L242.27 178.25L243.05 179.14L243.83 180.03L244.62 180.90L245.40 181.78L246.18 182.64L246.97 183.50L247.75 184.34L248.53 185.18L249.32 186.01L250.10 186.83L250.88 187.64L251.67 188.44L252.45 189.22L253.23 189.99L254.02 190.75L254.80 191.50L255.58 192.23L256.37 192.95L257.15 193.65L257.93 194.33L258.72 195.00L259.50 195.66L260.28 196.30L261.07 196.91L261.85 197.52L262.63 198.10L263.42 198.67L264.20 199.21L264.98 199.74L265.77 200.25L266.55 200.73L267.33 201.20L268.12 201.65L268.90 202.07L269.68 202.47L270.47 202.86L271.25 203.22L272.03 203.56L272.82 203.87L273.60 204.16L274.38 204.44L275.17 204.68L275.95 204.91L276.73 205.11L277.52 205.29L278.30 205.44L279.08 205.57L279.87 205.68L280.65 205.76L281.43 205.82L282.22 205.86L283.00 205.87L283.78 205.86L284.57 205.82L285.35 205.76L286.13 205.68L286.92 205.57L287.70 205.44L288.48 205.29L289.27 205.11L290.05 204.91L290.83 204.68L291.62 204.44L292.40 204.16L293.18 203.87L293.97 203.56L294.75 203.22L295.53 202.86L296.32 202.47L297.10 202.07L297.88 201.65L298.67 201.20L299.45 200.73L300.23 200.25L301.02 199.74L301.80 199.21L302.58 198.67L303.37 198.10L304.15 197.52L304.93 196.91L305.72 196.30L306.50 195.66L307.28 195.00L308.07 194.33L308.85 193.65L309.63 192.95L310.42 192.23L311.20 191.50L311.98 190.75L312.77 189.99L313.55 189.22L314.33 188.44L315.12 187.64L315.90 186.83L316.68 186.01L317.47 185.18L318.25 184.34L319.03 183.50L319.82 182.64L320.60 181.78L321.38 180.90L322.17 180.03L322.95 179.14L323.73 178.25L324.52 177.35L325.30 176.46L326.08 175.55L326.87 174.65L327.65 173.74L328.43 172.83L329.22 171.91L330.00 171.00L330.78 170.09L331.57 169.17L332.35 168.26L333.13 167.35L333.92 166.45L334.70 165.54L335.48 164.65L336.27 163.75L337.05 162.86L337.83 161.97L338.62 161.10L339.40 160.22L340.18 159.36L340.97 158.50L341.75 157.66L342.53 156.82L343.32 155.99L344.10 155.17L344.88 154.36L345.67 153.56L346.45 152.78L347.23 152.01L348.02 151.25L348.80 150.50L349.58 149.77L350.37 149.05L351.15 148.35L351.93 147.67L352.72 147.00L353.50 146.34L354.28 145.70L355.07 145.09L355.85 144.48L356.63 143.90L357.42 143.33L358.20 142.79L358.98 142.26L359.77 141.75L360.55 141.27L361.33 140.80L362.12 140.35L362.90 139.93L363.68 139.53L364.47 139.14L365.25 138.78L366.03 138.44L366.82 138.13L367.60 137.84L368.38 137.56L369.17 137.32L369.95 137.09L370.73 136.89L371.52 136.71L372.30 136.56L373.08 136.43L373.87 136.32L374.65 136.24L375.43 136.18L376.22 136.14L377.00 136.13L377.78 136.14L378.57 136.18L379.35 136.24L380.13 136.32L380.92 136.43L381.70 136.56L382.48 136.71L383.27 136.89L384.05 137.09L384.83 137.32L385.62 137.56L386.40 137.84L387.18 138.13L387.97 138.44L388.75 138.78L389.53 139.14L390.32 139.53L391.10 139.93L391.88 140.35L392.67 140.80L393.45 141.27L394.23 141.75L395.02 142.26L395.80 142.79L396.58 143.33L397.37 143.90L398.15 144.48L398.93 145.09L399.72 145.70L400.50 146.34L401.28 147.00L402.07 147.67L402.85 148.35L403.63 149.05L404.42 149.77L405.20 150.50L405.98 151.25L406.77 152.01L407.55 152.78L408.33 153.56L409.12 154.36L409.90 155.17L410.68 155.99L411.47 156.82L412.25 157.66L413.03 158.50L413.82 159.36L414.60 160.22L415.38 161.10L416.17 161.97L416.95 162.86L417.73 163.75L418.52 164.65L419.30 165.54L420.08 166.45L420.87 167.35L421.65 168.26L422.43 169.17L423.22 170.09L424.00 171.00'/><text x='56.0' y='131.0'>v, cm/s</text><text x='432.0' y='165.0' text-anchor='end'></text><path class='g' d='M48.0 252.0V326.0M142.0 252.0V326.0M236.0 252.0V326.0M330.0 252.0V326.0M424.0 252.0V326.0M48.0 326.0H424.0M48.0 313.7H424.0M48.0 301.3H424.0M48.0 289.0H424.0M48.0 276.7H424.0M48.0 264.3H424.0M48.0 252.0H424.0'/><path class='ax' d='M48.0 326.0V244.0M48.0 244.0l-3 6M48.0 244.0l3 6M48.0 289.0H432.0M432.0 289.0l-6 -3M432.0 289.0l-6 3M48.0 289.0v-3M48.0 289.0v3M142.0 289.0v-3M142.0 289.0v3M236.0 289.0v-3M236.0 289.0v3M330.0 289.0v-3M330.0 289.0v3M424.0 289.0v-3M424.0 289.0v3M45.0 326.0h3M45.0 313.7h3M45.0 301.3h3M45.0 289.0h3M45.0 276.7h3M45.0 264.3h3M45.0 252.0h3'/><text x='48.0' y='340.0' text-anchor='middle'>0</text><text x='142.0' y='340.0' text-anchor='middle'>0,5</text><text x='236.0' y='340.0' text-anchor='middle'>1</text><text x='330.0' y='340.0' text-anchor='middle'>1,5</text><text x='424.0' y='340.0' text-anchor='middle'>2</text><text x='42.0' y='330.0' text-anchor='end'>−150</text><text x='42.0' y='317.7' text-anchor='end'>−100</text><text x='42.0' y='305.3' text-anchor='end'>−50</text><text x='42.0' y='293.0' text-anchor='end'>0</text><text x='42.0' y='280.7' text-anchor='end'>50</text><text x='42.0' y='268.3' text-anchor='end'>100</text><text x='42.0' y='256.0' text-anchor='end'>150</text><path class='c' d='M48.00 318.21L48.78 318.20L49.57 318.17L50.35 318.12L51.13 318.05L51.92 317.96L52.70 317.85L53.48 317.72L54.27 317.58L55.05 317.41L55.83 317.22L56.62 317.01L57.40 316.78L58.18 316.54L58.97 316.27L59.75 315.99L60.53 315.69L61.32 315.37L62.10 315.03L62.88 314.67L63.67 314.30L64.45 313.91L65.23 313.50L66.02 313.08L66.80 312.63L67.58 312.18L68.37 311.70L69.15 311.21L69.93 310.71L70.72 310.19L71.50 309.66L72.28 309.11L73.07 308.55L73.85 307.97L74.63 307.38L75.42 306.78L76.20 306.17L76.98 305.55L77.77 304.91L78.55 304.26L79.33 303.61L80.12 302.94L80.90 302.26L81.68 301.58L82.47 300.88L83.25 300.18L84.03 299.47L84.82 298.75L85.60 298.03L86.38 297.30L87.17 296.56L87.95 295.82L88.73 295.07L89.52 294.32L90.30 293.57L91.08 292.81L91.87 292.05L92.65 291.29L93.43 290.53L94.22 289.76L95.00 289.00L95.78 288.24L96.57 287.47L97.35 286.71L98.13 285.95L98.92 285.19L99.70 284.43L100.48 283.68L101.27 282.93L102.05 282.18L102.83 281.44L103.62 280.70L104.40 279.97L105.18 279.25L105.97 278.53L106.75 277.82L107.53 277.12L108.32 276.42L109.10 275.74L109.88 275.06L110.67 274.39L111.45 273.74L112.23 273.09L113.02 272.45L113.80 271.83L114.58 271.22L115.37 270.62L116.15 270.03L116.93 269.45L117.72 268.89L118.50 268.34L119.28 267.81L120.07 267.29L120.85 266.79L121.63 266.30L122.42 265.82L123.20 265.37L123.98 264.92L124.77 264.50L125.55 264.09L126.33 263.70L127.12 263.33L127.90 262.97L128.68 262.63L129.47 262.31L130.25 262.01L131.03 261.73L131.82 261.46L132.60 261.22L133.38 260.99L134.17 260.78L134.95 260.59L135.73 260.42L136.52 260.28L137.30 260.15L138.08 260.04L138.87 259.95L139.65 259.88L140.43 259.83L141.22 259.80L142.00 259.79L142.78 259.80L143.57 259.83L144.35 259.88L145.13 259.95L145.92 260.04L146.70 260.15L147.48 260.28L148.27 260.42L149.05 260.59L149.83 260.78L150.62 260.99L151.40 261.22L152.18 261.46L152.97 261.73L153.75 262.01L154.53 262.31L155.32 262.63L156.10 262.97L156.88 263.33L157.67 263.70L158.45 264.09L159.23 264.50L160.02 264.92L160.80 265.37L161.58 265.82L162.37 266.30L163.15 266.79L163.93 267.29L164.72 267.81L165.50 268.34L166.28 268.89L167.07 269.45L167.85 270.03L168.63 270.62L169.42 271.22L170.20 271.83L170.98 272.45L171.77 273.09L172.55 273.74L173.33 274.39L174.12 275.06L174.90 275.74L175.68 276.42L176.47 277.12L177.25 277.82L178.03 278.53L178.82 279.25L179.60 279.97L180.38 280.70L181.17 281.44L181.95 282.18L182.73 282.93L183.52 283.68L184.30 284.43L185.08 285.19L185.87 285.95L186.65 286.71L187.43 287.47L188.22 288.24L189.00 289.00L189.78 289.76L190.57 290.53L191.35 291.29L192.13 292.05L192.92 292.81L193.70 293.57L194.48 294.32L195.27 295.07L196.05 295.82L196.83 296.56L197.62 297.30L198.40 298.03L199.18 298.75L199.97 299.47L200.75 300.18L201.53 300.88L202.32 301.58L203.10 302.26L203.88 302.94L204.67 303.61L205.45 304.26L206.23 304.91L207.02 305.55L207.80 306.17L208.58 306.78L209.37 307.38L210.15 307.97L210.93 308.55L211.72 309.11L212.50 309.66L213.28 310.19L214.07 310.71L214.85 311.21L215.63 311.70L216.42 312.18L217.20 312.63L217.98 313.08L218.77 313.50L219.55 313.91L220.33 314.30L221.12 314.67L221.90 315.03L222.68 315.37L223.47 315.69L224.25 315.99L225.03 316.27L225.82 316.54L226.60 316.78L227.38 317.01L228.17 317.22L228.95 317.41L229.73 317.58L230.52 317.72L231.30 317.85L232.08 317.96L232.87 318.05L233.65 318.12L234.43 318.17L235.22 318.20L236.00 318.21L236.78 318.20L237.57 318.17L238.35 318.12L239.13 318.05L239.92 317.96L240.70 317.85L241.48 317.72L242.27 317.58L243.05 317.41L243.83 317.22L244.62 317.01L245.40 316.78L246.18 316.54L246.97 316.27L247.75 315.99L248.53 315.69L249.32 315.37L250.10 315.03L250.88 314.67L251.67 314.30L252.45 313.91L253.23 313.50L254.02 313.08L254.80 312.63L255.58 312.18L256.37 311.70L257.15 311.21L257.93 310.71L258.72 310.19L259.50 309.66L260.28 309.11L261.07 308.55L261.85 307.97L262.63 307.38L263.42 306.78L264.20 306.17L264.98 305.55L265.77 304.91L266.55 304.26L267.33 303.61L268.12 302.94L268.90 302.26L269.68 301.58L270.47 300.88L271.25 300.18L272.03 299.47L272.82 298.75L273.60 298.03L274.38 297.30L275.17 296.56L275.95 295.82L276.73 295.07L277.52 294.32L278.30 293.57L279.08 292.81L279.87 292.05L280.65 291.29L281.43 290.53L282.22 289.76L283.00 289.00L283.78 288.24L284.57 287.47L285.35 286.71L286.13 285.95L286.92 285.19L287.70 284.43L288.48 283.68L289.27 282.93L290.05 282.18L290.83 281.44L291.62 280.70L292.40 279.97L293.18 279.25L293.97 278.53L294.75 277.82L295.53 277.12L296.32 276.42L297.10 275.74L297.88 275.06L298.67 274.39L299.45 273.74L300.23 273.09L301.02 272.45L301.80 271.83L302.58 271.22L303.37 270.62L304.15 270.03L304.93 269.45L305.72 268.89L306.50 268.34L307.28 267.81L308.07 267.29L308.85 266.79L309.63 266.30L310.42 265.82L311.20 265.37L311.98 264.92L312.77 264.50L313.55 264.09L314.33 263.70L315.12 263.33L315.90 262.97L316.68 262.63L317.47 262.31L318.25 262.01L319.03 261.73L319.82 261.46L320.60 261.22L321.38 260.99L322.17 260.78L322.95 260.59L323.73 260.42L324.52 260.28L325.30 260.15L326.08 260.04L326.87 259.95L327.65 259.88L328.43 259.83L329.22 259.80L330.00 259.79L330.78 259.80L331.57 259.83L332.35 259.88L333.13 259.95L333.92 260.04L334.70 260.15L335.48 260.28L336.27 260.42L337.05 260.59L337.83 260.78L338.62 260.99L339.40 261.22L340.18 261.46L340.97 261.73L341.75 262.01L342.53 262.31L343.32 262.63L344.10 262.97L344.88 263.33L345.67 263.70L346.45 264.09L347.23 264.50L348.02 264.92L348.80 265.37L349.58 265.82L350.37 266.30L351.15 266.79L351.93 267.29L352.72 267.81L353.50 268.34L354.28 268.89L355.07 269.45L355.85 270.03L356.63 270.62L357.42 271.22L358.20 271.83L358.98 272.45L359.77 273.09L360.55 273.74L361.33 274.39L362.12 275.06L362.90 275.74L363.68 276.42L364.47 277.12L365.25 277.82L366.03 278.53L366.82 279.25L367.60 279.97L368.38 280.70L369.17 281.44L369.95 282.18L370.73 282.93L371.52 283.68L372.30 284.43L373.08 285.19L373.87 285.95L374.65 286.71L375.43 287.47L376.22 288.24L377.00 289.00L377.78 289.76L378.57 290.53L379.35 291.29L380.13 292.05L380.92 292.81L381.70 293.57L382.48 294.32L383.27 295.07L384.05 295.82L384.83 296.56L385.62 297.30L386.40 298.03L387.18 298.75L387.97 299.47L388.75 300.18L389.53 300.88L390.32 301.58L391.10 302.26L391.88 302.94L392.67 303.61L393.45 304.26L394.23 304.91L395.02 305.55L395.80 306.17L396.58 306.78L397.37 307.38L398.15 307.97L398.93 308.55L399.72 309.11L400.50 309.66L401.28 310.19L402.07 310.71L402.85 311.21L403.63 311.70L404.42 312.18L405.20 312.63L405.98 313.08L406.77 313.50L407.55 313.91L408.33 314.30L409.12 314.67L409.90 315.03L410.68 315.37L411.47 315.69L412.25 315.99L413.03 316.27L413.82 316.54L414.60 316.78L415.38 317.01L416.17 317.22L416.95 317.41L417.73 317.58L418.52 317.72L419.30 317.85L420.08 317.96L420.87 318.05L421.65 318.12L422.43 318.17L423.22 318.20L424.00 318.21'/><text x='56.0' y='249.0'>a, cm/s²</text><text x='432.0' y='354.0' text-anchor='end'>t, s</text></svg>"
+        },
+        {
+          "q": "O jaką różnicę faz prędkość wyprzedza wychylenie?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$0$",
+                "$\\frac{\\pi}{2}$",
+                "$\\pi$",
+                "$\\frac{3\\pi}{2}$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$v=A\\omega\\cos(\\omega t+\\varphi_0)=A\\omega\\sin\\!\\left(\\omega t+\\varphi_0+\\frac{\\pi}{2}\\right)$. Prędkość wyprzedza wychylenie o $\\frac{\\pi}{2}$ (ćwierć okresu): gdy $x=0$, $|v|$ jest największe."
+        },
+        {
+          "q": "Jaka jest różnica faz między przyspieszeniem a wychyleniem?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$0$",
+                "$\\frac{\\pi}{2}$",
+                "$\\pi$",
+                "$\\frac{3\\pi}{2}$"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "$a=-\\omega^2x$. Znak minus oznacza przesunięcie o $\\pi$ (drgania w przeciwfazie): gdy $x$ jest maksymalne, $a$ jest minimalne."
+        }
+      ]
+    },
+    {
+      "label": "Siła w ruchu harmonicznym",
+      "cols": 1,
+      "prompt": "Na ciało o masie $m=0{,}5\\,\\mathrm{kg}$ działa siła sprężystości $F=-kx$, gdzie $k=40\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$. Ciało drga wzdłuż osi $x$.",
+      "parts": [
+        {
+          "q": "Oblicz siłę w chwili, gdy $x=0{,}05\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F =$",
+              "unit": "N",
+              "key": "-2"
+            }
+          ],
+          "solution": "$F=-kx=-40\\cdot 0{,}05=-2\\,\\mathrm{N}$."
+        },
+        {
+          "q": "Oblicz siłę w chwili, gdy $x=-0{,}03\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F =$",
+              "unit": "N",
+              "key": "1.2"
+            }
+          ],
+          "solution": "$F=-40\\cdot(-0{,}03)=+1{,}2\\,\\mathrm{N}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie ciała, gdy $x=0{,}05\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "-4"
+            }
+          ],
+          "solution": "$a=\\frac{F}{m}=\\frac{-2}{0{,}5}=-4\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ]
+    },
+    {
+      "label": "Siła w ruchu harmonicznym",
+      "cols": 1,
+      "prompt": "Ciało o masie $m=0{,}25\\,\\mathrm{kg}$ drga z pulsacją $\\omega=8\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$ i amplitudą $A=0{,}1\\,\\mathrm{m}$ pod działaniem siły $F=-kx$.",
+      "parts": [
+        {
+          "q": "Oblicz współczynnik $k$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "16"
+            }
+          ],
+          "solution": "Z $F=ma$ i $a=-\\omega^2x$ mamy $-kx=-m\\omega^2x$, więc $k=m\\omega^2=0{,}25\\cdot 64=16\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz maksymalną wartość siły.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F_{max} =$",
+              "unit": "N",
+              "key": "1.6"
+            }
+          ],
+          "solution": "$F_{max}=kA=16\\cdot 0{,}1=1{,}6\\,\\mathrm{N}$."
+        },
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "pi/4",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{8}=\\frac{\\pi}{4}\\,\\mathrm{s}\\approx 0{,}785\\,\\mathrm{s}$."
+        }
+      ]
+    },
+    {
+      "label": "Siła w ruchu harmonicznym",
+      "cols": 1,
+      "prompt": "Kulka o masie $m=0{,}2\\,\\mathrm{kg}$ porusza się ruchem harmonicznym według równania $x(t)=0{,}05\\,\\sin(6\\pi t)$ (w metrach).",
+      "parts": [
+        {
+          "q": "Oblicz maksymalne przyspieszenie kulki.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "17.7653",
+              "display": "≈ 17,77 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a_{max}=A\\omega^2=0{,}05\\cdot(6\\pi)^2=1{,}8\\pi^2\\approx 17{,}8\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz maksymalną wartość siły wypadkowej.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F_{max} =$",
+              "unit": "N",
+              "key": "3.55306",
+              "display": "≈ 3,553 N",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$F_{max}=m\\,a_{max}=0{,}2\\cdot 17{,}77\\approx 3{,}55\\,\\mathrm{N}$."
+        },
+        {
+          "q": "Oblicz siłę wypadkową w chwili $t=\\frac{1}{36}\\,\\mathrm{s}$ (ze znakiem).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F =$",
+              "unit": "N",
+              "key": "-1.77653",
+              "display": "≈ −1,777 N",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Faza: $6\\pi\\cdot\\frac{1}{36}=\\frac{\\pi}{6}$, więc $x=0{,}05\\sin\\frac{\\pi}{6}=0{,}025\\,\\mathrm{m}$. Stąd $F=-m\\omega^2x=-0{,}2\\cdot(6\\pi)^2\\cdot 0{,}025\\approx -1{,}78\\,\\mathrm{N}$."
+        }
+      ]
+    },
+    {
+      "label": "Siła w ruchu harmonicznym",
+      "cols": 1,
+      "prompt": "Ciało drga harmonicznie z amplitudą $A=4\\,\\mathrm{cm}$. Na wykresie pokazano siłę wypadkową działającą na ciało w funkcji czasu.<svg class='kt-fig' viewBox='0 0 440 200' role='img' aria-label='Wykres F(t)'><path class='g' d='M48.0 18.0V164.0M95.0 18.0V164.0M142.0 18.0V164.0M189.0 18.0V164.0M236.0 18.0V164.0M283.0 18.0V164.0M330.0 18.0V164.0M377.0 18.0V164.0M424.0 18.0V164.0M48.0 164.0H424.0M48.0 139.7H424.0M48.0 115.3H424.0M48.0 91.0H424.0M48.0 66.7H424.0M48.0 42.3H424.0M48.0 18.0H424.0'/><path class='ax' d='M48.0 164.0V10.0M48.0 10.0l-3 6M48.0 10.0l3 6M48.0 91.0H432.0M432.0 91.0l-6 -3M432.0 91.0l-6 3M48.0 91.0v-3M48.0 91.0v3M95.0 91.0v-3M95.0 91.0v3M142.0 91.0v-3M142.0 91.0v3M189.0 91.0v-3M189.0 91.0v3M236.0 91.0v-3M236.0 91.0v3M283.0 91.0v-3M283.0 91.0v3M330.0 91.0v-3M330.0 91.0v3M377.0 91.0v-3M377.0 91.0v3M424.0 91.0v-3M424.0 91.0v3M45.0 164.0h3M45.0 139.7h3M45.0 115.3h3M45.0 91.0h3M45.0 66.7h3M45.0 42.3h3M45.0 18.0h3'/><text x='48.0' y='178.0' text-anchor='middle'>0</text><text x='95.0' y='178.0' text-anchor='middle'>0,2</text><text x='142.0' y='178.0' text-anchor='middle'>0,4</text><text x='189.0' y='178.0' text-anchor='middle'>0,6</text><text x='236.0' y='178.0' text-anchor='middle'>0,8</text><text x='283.0' y='178.0' text-anchor='middle'>1</text><text x='330.0' y='178.0' text-anchor='middle'>1,2</text><text x='377.0' y='178.0' text-anchor='middle'>1,4</text><text x='424.0' y='178.0' text-anchor='middle'>1,6</text><text x='42.0' y='168.0' text-anchor='end'>−1,5</text><text x='42.0' y='143.7' text-anchor='end'>−1</text><text x='42.0' y='119.3' text-anchor='end'>−0,5</text><text x='42.0' y='95.0' text-anchor='end'>0</text><text x='42.0' y='70.7' text-anchor='end'>0,5</text><text x='42.0' y='46.3' text-anchor='end'>1</text><text x='42.0' y='22.0' text-anchor='end'>1,5</text><path class='c' d='M48.00 91.00L48.78 92.53L49.57 94.06L50.35 95.58L51.13 97.10L51.92 98.62L52.70 100.14L53.48 101.64L54.27 103.14L55.05 104.63L55.83 106.12L56.62 107.59L57.40 109.05L58.18 110.49L58.97 111.93L59.75 113.35L60.53 114.75L61.32 116.14L62.10 117.51L62.88 118.87L63.67 120.20L64.45 121.51L65.23 122.81L66.02 124.08L66.80 125.33L67.58 126.55L68.37 127.75L69.15 128.93L69.93 130.08L70.72 131.20L71.50 132.30L72.28 133.36L73.07 134.40L73.85 135.41L74.63 136.39L75.42 137.33L76.20 138.25L76.98 139.13L77.77 139.98L78.55 140.79L79.33 141.58L80.12 142.32L80.90 143.03L81.68 143.71L82.47 144.35L83.25 144.95L84.03 145.52L84.82 146.05L85.60 146.54L86.38 147.00L87.17 147.41L87.95 147.79L88.73 148.12L89.52 148.42L90.30 148.68L91.08 148.90L91.87 149.08L92.65 149.22L93.43 149.32L94.22 149.38L95.00 149.40L95.78 149.38L96.57 149.32L97.35 149.22L98.13 149.08L98.92 148.90L99.70 148.68L100.48 148.42L101.27 148.12L102.05 147.79L102.83 147.41L103.62 147.00L104.40 146.54L105.18 146.05L105.97 145.52L106.75 144.95L107.53 144.35L108.32 143.71L109.10 143.03L109.88 142.32L110.67 141.58L111.45 140.79L112.23 139.98L113.02 139.13L113.80 138.25L114.58 137.33L115.37 136.39L116.15 135.41L116.93 134.40L117.72 133.36L118.50 132.30L119.28 131.20L120.07 130.08L120.85 128.93L121.63 127.75L122.42 126.55L123.20 125.33L123.98 124.08L124.77 122.81L125.55 121.51L126.33 120.20L127.12 118.87L127.90 117.51L128.68 116.14L129.47 114.75L130.25 113.35L131.03 111.93L131.82 110.49L132.60 109.05L133.38 107.59L134.17 106.12L134.95 104.63L135.73 103.14L136.52 101.64L137.30 100.14L138.08 98.62L138.87 97.10L139.65 95.58L140.43 94.06L141.22 92.53L142.00 91.00L142.78 89.47L143.57 87.94L144.35 86.42L145.13 84.90L145.92 83.38L146.70 81.86L147.48 80.36L148.27 78.86L149.05 77.37L149.83 75.88L150.62 74.41L151.40 72.95L152.18 71.51L152.97 70.07L153.75 68.65L154.53 67.25L155.32 65.86L156.10 64.49L156.88 63.13L157.67 61.80L158.45 60.49L159.23 59.19L160.02 57.92L160.80 56.67L161.58 55.45L162.37 54.25L163.15 53.07L163.93 51.92L164.72 50.80L165.50 49.70L166.28 48.64L167.07 47.60L167.85 46.59L168.63 45.61L169.42 44.67L170.20 43.75L170.98 42.87L171.77 42.02L172.55 41.21L173.33 40.42L174.12 39.68L174.90 38.97L175.68 38.29L176.47 37.65L177.25 37.05L178.03 36.48L178.82 35.95L179.60 35.46L180.38 35.00L181.17 34.59L181.95 34.21L182.73 33.88L183.52 33.58L184.30 33.32L185.08 33.10L185.87 32.92L186.65 32.78L187.43 32.68L188.22 32.62L189.00 32.60L189.78 32.62L190.57 32.68L191.35 32.78L192.13 32.92L192.92 33.10L193.70 33.32L194.48 33.58L195.27 33.88L196.05 34.21L196.83 34.59L197.62 35.00L198.40 35.46L199.18 35.95L199.97 36.48L200.75 37.05L201.53 37.65L202.32 38.29L203.10 38.97L203.88 39.68L204.67 40.42L205.45 41.21L206.23 42.02L207.02 42.87L207.80 43.75L208.58 44.67L209.37 45.61L210.15 46.59L210.93 47.60L211.72 48.64L212.50 49.70L213.28 50.80L214.07 51.92L214.85 53.07L215.63 54.25L216.42 55.45L217.20 56.67L217.98 57.92L218.77 59.19L219.55 60.49L220.33 61.80L221.12 63.13L221.90 64.49L222.68 65.86L223.47 67.25L224.25 68.65L225.03 70.07L225.82 71.51L226.60 72.95L227.38 74.41L228.17 75.88L228.95 77.37L229.73 78.86L230.52 80.36L231.30 81.86L232.08 83.38L232.87 84.90L233.65 86.42L234.43 87.94L235.22 89.47L236.00 91.00L236.78 92.53L237.57 94.06L238.35 95.58L239.13 97.10L239.92 98.62L240.70 100.14L241.48 101.64L242.27 103.14L243.05 104.63L243.83 106.12L244.62 107.59L245.40 109.05L246.18 110.49L246.97 111.93L247.75 113.35L248.53 114.75L249.32 116.14L250.10 117.51L250.88 118.87L251.67 120.20L252.45 121.51L253.23 122.81L254.02 124.08L254.80 125.33L255.58 126.55L256.37 127.75L257.15 128.93L257.93 130.08L258.72 131.20L259.50 132.30L260.28 133.36L261.07 134.40L261.85 135.41L262.63 136.39L263.42 137.33L264.20 138.25L264.98 139.13L265.77 139.98L266.55 140.79L267.33 141.58L268.12 142.32L268.90 143.03L269.68 143.71L270.47 144.35L271.25 144.95L272.03 145.52L272.82 146.05L273.60 146.54L274.38 147.00L275.17 147.41L275.95 147.79L276.73 148.12L277.52 148.42L278.30 148.68L279.08 148.90L279.87 149.08L280.65 149.22L281.43 149.32L282.22 149.38L283.00 149.40L283.78 149.38L284.57 149.32L285.35 149.22L286.13 149.08L286.92 148.90L287.70 148.68L288.48 148.42L289.27 148.12L290.05 147.79L290.83 147.41L291.62 147.00L292.40 146.54L293.18 146.05L293.97 145.52L294.75 144.95L295.53 144.35L296.32 143.71L297.10 143.03L297.88 142.32L298.67 141.58L299.45 140.79L300.23 139.98L301.02 139.13L301.80 138.25L302.58 137.33L303.37 136.39L304.15 135.41L304.93 134.40L305.72 133.36L306.50 132.30L307.28 131.20L308.07 130.08L308.85 128.93L309.63 127.75L310.42 126.55L311.20 125.33L311.98 124.08L312.77 122.81L313.55 121.51L314.33 120.20L315.12 118.87L315.90 117.51L316.68 116.14L317.47 114.75L318.25 113.35L319.03 111.93L319.82 110.49L320.60 109.05L321.38 107.59L322.17 106.12L322.95 104.63L323.73 103.14L324.52 101.64L325.30 100.14L326.08 98.62L326.87 97.10L327.65 95.58L328.43 94.06L329.22 92.53L330.00 91.00L330.78 89.47L331.57 87.94L332.35 86.42L333.13 84.90L333.92 83.38L334.70 81.86L335.48 80.36L336.27 78.86L337.05 77.37L337.83 75.88L338.62 74.41L339.40 72.95L340.18 71.51L340.97 70.07L341.75 68.65L342.53 67.25L343.32 65.86L344.10 64.49L344.88 63.13L345.67 61.80L346.45 60.49L347.23 59.19L348.02 57.92L348.80 56.67L349.58 55.45L350.37 54.25L351.15 53.07L351.93 51.92L352.72 50.80L353.50 49.70L354.28 48.64L355.07 47.60L355.85 46.59L356.63 45.61L357.42 44.67L358.20 43.75L358.98 42.87L359.77 42.02L360.55 41.21L361.33 40.42L362.12 39.68L362.90 38.97L363.68 38.29L364.47 37.65L365.25 37.05L366.03 36.48L366.82 35.95L367.60 35.46L368.38 35.00L369.17 34.59L369.95 34.21L370.73 33.88L371.52 33.58L372.30 33.32L373.08 33.10L373.87 32.92L374.65 32.78L375.43 32.68L376.22 32.62L377.00 32.60L377.78 32.62L378.57 32.68L379.35 32.78L380.13 32.92L380.92 33.10L381.70 33.32L382.48 33.58L383.27 33.88L384.05 34.21L384.83 34.59L385.62 35.00L386.40 35.46L387.18 35.95L387.97 36.48L388.75 37.05L389.53 37.65L390.32 38.29L391.10 38.97L391.88 39.68L392.67 40.42L393.45 41.21L394.23 42.02L395.02 42.87L395.80 43.75L396.58 44.67L397.37 45.61L398.15 46.59L398.93 47.60L399.72 48.64L400.50 49.70L401.28 50.80L402.07 51.92L402.85 53.07L403.63 54.25L404.42 55.45L405.20 56.67L405.98 57.92L406.77 59.19L407.55 60.49L408.33 61.80L409.12 63.13L409.90 64.49L410.68 65.86L411.47 67.25L412.25 68.65L413.03 70.07L413.82 71.51L414.60 72.95L415.38 74.41L416.17 75.88L416.95 77.37L417.73 78.86L418.52 80.36L419.30 81.86L420.08 83.38L420.87 84.90L421.65 86.42L422.43 87.94L423.22 89.47L424.00 91.00'/><text x='56.0' y='15.0'>F, N</text><text x='432.0' y='192.0' text-anchor='end'>t, s</text></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj maksymalną wartość siły i okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F_{max} =$",
+              "unit": "N",
+              "key": "1.2"
+            },
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.8"
+            }
+          ],
+          "solution": "Wartość bezwzględna siły sięga $1{,}2\\,\\mathrm{N}$. Wykres powtarza się co $0{,}8\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz współczynnik $k$ w zależności $F=-kx$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "30"
+            }
+          ],
+          "solution": "$F_{max}=kA$, więc $k=\\frac{F_{max}}{A}=\\frac{1{,}2}{0{,}04}=30\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz masę ciała.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m =$",
+              "unit": "kg",
+              "key": "0.486342",
+              "display": "≈ 0,4863 kg",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{0{,}8}\\approx 7{,}85\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, a $k=m\\omega^2$, więc $m=\\frac{k}{\\omega^2}=\\frac{30}{61{,}7}\\approx 0{,}486\\,\\mathrm{kg}$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · ciężarek na sprężynie",
+      "cols": 1,
+      "prompt": "Ciężarek na sprężynie drga harmonicznie z amplitudą $A=12\\,\\mathrm{cm}$ i okresem $T=1{,}2\\,\\mathrm{s}$. Rozważ ruch ciężarka z położenia $x=+\\frac{A}{2}$ do położenia $x=-\\frac{A}{2}$ przez położenie równowagi.",
+      "parts": [
+        {
+          "q": "Oblicz pulsację drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "5.23599",
+              "display": "≈ 5,236 rad/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{1{,}2}=\\frac{5\\pi}{3}\\approx 5{,}24\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "O ile zmienia się faza drgań podczas tego ruchu?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta\\varphi =$",
+              "unit": "rad",
+              "key": "pi/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Faza $\\frac{5\\pi}{6}$ (gdzie $x=+\\frac{A}{2}$ i ciężarek idzie w stronę ujemnych $x$) zmienia się do $\\frac{7\\pi}{6}$ (gdzie $x=-\\frac{A}{2}$). Zmiana: $\\frac{7\\pi}{6}-\\frac{5\\pi}{6}=\\frac{\\pi}{3}$."
+        },
+        {
+          "q": "Oblicz czas tego ruchu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta t =$",
+              "unit": "s",
+              "key": "0.2"
+            }
+          ],
+          "solution": "$\\Delta t=\\frac{\\Delta\\varphi}{\\omega}=\\frac{\\pi/3}{5\\pi/3}=\\frac15=0{,}2\\,\\mathrm{s}$. Inaczej: $\\frac{T}{6}=\\frac{1{,}2}{6}=0{,}2\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz średnią wartość prędkości na tym odcinku (droga podzielona przez czas).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{sr} =$",
+              "unit": "m/s",
+              "key": "0.6"
+            }
+          ],
+          "solution": "Droga: $\\frac{A}{2}+\\frac{A}{2}=A=0{,}12\\,\\mathrm{m}$. $v_{sr}=\\frac{0{,}12}{0{,}2}=0{,}6\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Dla porównania $v_{max}=A\\omega\\approx 0{,}628\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$: ciężarek przez cały ten odcinek porusza się szybko."
+        },
+        {
+          "q": "Ile czasu zajmuje ruch od położenia równowagi do $x=\\frac{A}{2}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "0.1"
+            }
+          ],
+          "solution": "Faza zmienia się od $0$ do $\\frac{\\pi}{6}$: $t=\\frac{\\pi/6}{5\\pi/3}=\\frac{1}{10}=0{,}1\\,\\mathrm{s}$ (czyli $\\frac{T}{12}$). To połowa czasu z punktu c), bo odcinek od $+\\frac{A}{2}$ do $-\\frac{A}{2}$ składa się z dwóch takich kawałków."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · droga i prędkość średnia",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=0{,}08\\,\\sin\\!\\left(\\pi t+\\frac{\\pi}{4}\\right)$ (w metrach). Rozważ przedział czasu od $t=0$ do $t=1\\,\\mathrm{s}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "2"
+            }
+          ],
+          "solution": "$\\omega=\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, więc $T=\\frac{2\\pi}{\\pi}=2\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz wychylenia $x(0)$ i $x(1\\,\\mathrm{s})$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x(0) =$",
+              "unit": "m",
+              "key": "0.0565685",
+              "display": "≈ 0,05657 m",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$x(1\\,\\mathrm{s}) =$",
+              "unit": "m",
+              "key": "-0.0565685",
+              "display": "≈ −0,05657 m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x(0)=0{,}08\\sin\\frac{\\pi}{4}=0{,}08\\cdot\\frac{\\sqrt2}{2}\\approx 0{,}0566\\,\\mathrm{m}$. $x(1)=0{,}08\\sin\\frac{5\\pi}{4}=-0{,}08\\cdot\\frac{\\sqrt2}{2}\\approx -0{,}0566\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Oblicz drogę przebytą przez ciało w tym przedziale czasu (całkowitą długość toru).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$s =$",
+              "unit": "m",
+              "key": "0.16"
+            }
+          ],
+          "solution": "Faza rośnie od $\\frac{\\pi}{4}$ do $\\frac{5\\pi}{4}$ i po drodze przechodzi przez $\\frac{\\pi}{2}$ (skrajne położenie $x=+A$). Najpierw ciało idzie z $x(0)$ do $+A$: $0{,}08-0{,}0566=0{,}0234\\,\\mathrm{m}$. Potem z $+A$ do $x(1)=-0{,}0566$: $0{,}08+0{,}0566=0{,}1366\\,\\mathrm{m}$. Razem $s=0{,}16\\,\\mathrm{m}=2A$."
+        },
+        {
+          "q": "Oblicz średnią wartość prędkości (droga podzielona przez czas).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{sr} =$",
+              "unit": "m/s",
+              "key": "0.16"
+            }
+          ],
+          "solution": "$v_{sr}=\\frac{s}{\\Delta t}=\\frac{0{,}16}{1}=0{,}16\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz średnią prędkość wektorową $\\bar v=\\dfrac{x(1)-x(0)}{\\Delta t}$ (ze znakiem).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\bar v =$",
+              "unit": "m/s",
+              "key": "-0.113137",
+              "display": "≈ −0,1131 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\bar v=\\frac{-0{,}0566-0{,}0566}{1}=-0{,}08\\sqrt2\\approx -0{,}113\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Wartość jest mniejsza niż $v_{sr}$, bo ciało zawracało."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · moneta na płytce",
+      "cols": 1,
+      "prompt": "Moneta leży na poziomej płytce, która drga w pionie ruchem harmonicznym z częstotliwością $f=5\\,\\mathrm{Hz}$ i amplitudą $A=5\\,\\mathrm{mm}$. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Moneta traci kontakt z płytką, gdy przyspieszenie płytki skierowane w dół ma wartość większą niż $g$.",
+      "parts": [
+        {
+          "q": "Oblicz maksymalne przyspieszenie płytki.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "4.9348",
+              "display": "≈ 4,935 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=10\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $a_{max}=A\\omega^2=0{,}005\\cdot(10\\pi)^2=0{,}5\\pi^2\\approx 4{,}93\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Czy moneta oderwie się od płytki?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "tak",
+                "nie"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$a_{max}\\approx 4{,}93\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}<g$. Siła nacisku w najwyższym punkcie $N=m(g-a_{max})=m(9{,}81-4{,}93)>0$, więc moneta nie traci kontaktu."
+        },
+        {
+          "q": "Przy jakiej największej amplitudzie (dla $f=5\\,\\mathrm{Hz}$) moneta jeszcze się nie odrywa? Podaj w milimetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A_{max} =$",
+              "unit": "mm",
+              "key": "9.93961",
+              "display": "≈ 9,94 mm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Warunek: $A\\omega^2\\le g$, więc $A_{max}=\\frac{g}{\\omega^2}=\\frac{9{,}81}{(10\\pi)^2}\\approx 0{,}00994\\,\\mathrm{m}\\approx 9{,}94\\,\\mathrm{mm}$."
+        },
+        {
+          "q": "Przy jakiej największej częstotliwości moneta się nie odrywa, jeśli amplituda wynosi $A=2\\,\\mathrm{cm}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f_{max} =$",
+              "unit": "Hz",
+              "key": "3.52484",
+              "display": "≈ 3,525 Hz",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega_{max}=\\sqrt{\\frac{g}{A}}=\\sqrt{\\frac{9{,}81}{0{,}02}}\\approx 22{,}15\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, więc $f_{max}=\\frac{\\omega_{max}}{2\\pi}\\approx 3{,}52\\,\\mathrm{Hz}$."
+        },
+        {
+          "q": "W którym miejscu ruchu płytki moneta oderwie się najpierw?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "w najniższym punkcie",
+                "w położeniu równowagi",
+                "w najwyższym punkcie"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "Przyspieszenie skierowane w dół ma największą wartość w najwyższym punkcie ($x=+A$): $a=-\\omega^2A$. Tam $N=m(g-\\omega^2A)$ jest najmniejsze. W najniższym punkcie przyspieszenie jest skierowane w górę i nacisk jest większy niż $mg$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · klocek na drgającej platformie",
+      "cols": 1,
+      "prompt": "Klocek o masie $m=0{,}2\\,\\mathrm{kg}$ leży na platformie, która drga poziomo ruchem harmonicznym z częstotliwością $f=1{,}5\\,\\mathrm{Hz}$ i amplitudą $A=4\\,\\mathrm{cm}$. Współczynnik tarcia statycznego klocka o platformę wynosi $\\mu=0{,}4$. Klocek porusza się razem z platformą, dopóki wymagane przyspieszenie nie przekracza $\\mu g$. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz maksymalne przyspieszenie platformy.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "3.55306",
+              "display": "≈ 3,553 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=3\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $a_{max}=A\\omega^2=0{,}04\\cdot(3\\pi)^2\\approx 3{,}55\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Czy klocek zacznie się ślizgać po platformie?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "tak",
+                "nie"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Największe przyspieszenie, jakie tarcie może nadać klockowi: $a_t=\\mu g=0{,}4\\cdot 9{,}81=3{,}92\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Ponieważ $3{,}55<3{,}92$, klocek się nie ślizga."
+        },
+        {
+          "q": "Przy jakiej największej amplitudzie (dla $f=1{,}5\\,\\mathrm{Hz}$) klocek się nie ślizga? Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A_{max} =$",
+              "unit": "cm",
+              "key": "4.4176",
+              "display": "≈ 4,418 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Warunek: $A\\omega^2\\le\\mu g$, więc $A_{max}=\\frac{\\mu g}{\\omega^2}=\\frac{3{,}924}{88{,}83}\\approx 0{,}0442\\,\\mathrm{m}\\approx 4{,}42\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Przy jakiej największej częstotliwości (dla $A=4\\,\\mathrm{cm}$) klocek się nie ślizga?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f_{max} =$",
+              "unit": "Hz",
+              "key": "1.57636",
+              "display": "≈ 1,576 Hz",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega_{max}=\\sqrt{\\frac{\\mu g}{A}}=\\sqrt{\\frac{3{,}924}{0{,}04}}\\approx 9{,}90\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, więc $f_{max}=\\frac{9{,}90}{2\\pi}\\approx 1{,}58\\,\\mathrm{Hz}$."
+        },
+        {
+          "q": "Oblicz siłę tarcia działającą na klocek w chwili, gdy $|x|=2\\,\\mathrm{cm}$ (dla $f=1{,}5\\,\\mathrm{Hz}$).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F =$",
+              "unit": "N",
+              "key": "0.355306",
+              "display": "≈ 0,3553 N",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Jedyną poziomą siłą działającą na klocek jest tarcie, więc $F=ma=m\\omega^2|x|=0{,}2\\cdot 88{,}83\\cdot 0{,}02\\approx 0{,}355\\,\\mathrm{N}$. To połowa wartości maksymalnej, bo $|x|=\\frac{A}{2}$."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · igła maszyny do szycia",
+      "cols": 1,
+      "prompt": "Igła maszyny do szycia wykonuje $2400$ ściegów na minutę. Zakładamy, że porusza się ruchem harmonicznym, a odległość między jej skrajnymi położeniami wynosi $3\\,\\mathrm{cm}$ (to <b>dwie</b> amplitudy). Masa igły z mocowaniem: $m=2\\,\\mathrm{g}$. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz częstotliwość ruchu igły.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "40"
+            }
+          ],
+          "solution": "$f=\\frac{2400}{60\\,\\mathrm{s}}=40\\,\\mathrm{Hz}$."
+        },
+        {
+          "q": "Oblicz pulsację.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "251.327",
+              "display": "≈ 251,3 rad/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=80\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}\\approx 251\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość igły. Pamiętaj, że amplituda to połowa skoku.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "3.76991",
+              "display": "≈ 3,77 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$A=\\frac{3\\,\\mathrm{cm}}{2}=0{,}015\\,\\mathrm{m}$, $v_{max}=A\\omega=0{,}015\\cdot 251{,}3\\approx 3{,}77\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalne przyspieszenie igły.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "947.482",
+              "display": "≈ 947,5 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a_{max}=A\\omega^2=0{,}015\\cdot(251{,}3)^2\\approx 947\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Ile razy maksymalne przyspieszenie jest większe od $g$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\dfrac{a_{max}}{g} =$",
+              "key": "96.5833",
+              "display": "≈ 96,58",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\frac{a_{max}}{g}=\\frac{947}{9{,}81}\\approx 96{,}6$."
+        },
+        {
+          "q": "Oblicz maksymalną wartość siły wypadkowej działającej na igłę.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F_{max} =$",
+              "unit": "N",
+              "key": "1.89496",
+              "display": "≈ 1,895 N",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$F_{max}=m\\,a_{max}=0{,}002\\cdot 947{,}5\\approx 1{,}89\\,\\mathrm{N}$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · pokład statku na fali",
+      "cols": 1,
+      "prompt": "Pokład statku unosi się i opada na fali ruchem harmonicznym. Różnica wysokości między najwyższym a najniższym położeniem pokładu wynosi $1{,}2\\,\\mathrm{m}$ (więc amplituda to $A=0{,}6\\,\\mathrm{m}$), a okres $T=6\\,\\mathrm{s}$. Na pokładzie stoi człowiek o masie $m=70\\,\\mathrm{kg}$. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz pulsację ruchu pokładu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "1.0472",
+              "display": "≈ 1,047 rad/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{6}=\\frac{\\pi}{3}\\approx 1{,}05\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość i maksymalne przyspieszenie pokładu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.628319",
+              "display": "≈ 0,6283 m/s",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "0.657974",
+              "display": "≈ 0,658 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=0{,}6\\cdot\\frac{\\pi}{3}\\approx 0{,}628\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$, $a_{max}=A\\omega^2=0{,}6\\cdot\\left(\\frac{\\pi}{3}\\right)^2\\approx 0{,}658\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz siłę, z jaką pokład działa na człowieka w najwyższym punkcie ruchu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$N =$",
+              "unit": "N",
+              "key": "640.642",
+              "display": "≈ 640,6 N",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "W najwyższym punkcie przyspieszenie ma wartość $a_{max}$ i jest skierowane w dół: $mg-N=ma_{max}$, więc $N=m(g-a_{max})=70\\cdot(9{,}81-0{,}658)\\approx 641\\,\\mathrm{N}$."
+        },
+        {
+          "q": "Oblicz siłę, z jaką pokład działa na człowieka w najniższym punkcie ruchu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$N =$",
+              "unit": "N",
+              "key": "732.758",
+              "display": "≈ 732,8 N",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "W najniższym punkcie przyspieszenie jest skierowane w górę: $N-mg=ma_{max}$, więc $N=m(g+a_{max})=70\\cdot(9{,}81+0{,}658)\\approx 733\\,\\mathrm{N}$."
+        },
+        {
+          "q": "Ile czasu mija od przejścia pokładu przez najniższy punkt do chwili, gdy jest on $0{,}3\\,\\mathrm{m}$ powyżej położenia równowagi?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "2"
+            }
+          ],
+          "solution": "Od $x=-A$ do $x=+\\frac{A}{2}$. Faza zmienia się od $-\\frac{\\pi}{2}$ do $\\frac{\\pi}{6}$, czyli o $\\frac{2\\pi}{3}$. Stąd $t=\\frac{2\\pi/3}{\\pi/3}=2\\,\\mathrm{s}$ (czyli $\\frac{T}{3}$)."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · dwa ciężarki",
+      "cols": 1,
+      "prompt": "Dwa ciężarki drgają na sprężynach wzdłuż tej samej prostej wokół wspólnego położenia równowagi. Ich wychylenia (w metrach): $x_1(t)=0{,}10\\sin(2\\pi t)$ i $x_2(t)=0{,}10\\sin\\!\\left(2\\pi t+\\frac{2\\pi}{3}\\right)$.",
+      "parts": [
+        {
+          "q": "O jaką część okresu drgania ciężarka 2 wyprzedzają drgania ciężarka 1?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\dfrac{\\Delta t}{T} =$",
+              "key": "1/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Różnica faz $\\Delta\\varphi=\\frac{2\\pi}{3}$ to jedna trzecia pełnego obrotu fazy $2\\pi$, więc przesunięcie wynosi $\\frac{T}{3}$."
+        },
+        {
+          "q": "Oblicz największą odległość między ciężarkami w czasie ruchu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$d_{max} =$",
+              "unit": "m",
+              "key": "0.173205",
+              "display": "≈ 0,1732 m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x_2-x_1=0{,}1\\left[\\sin(\\alpha+\\Delta\\varphi)-\\sin\\alpha\\right]=0{,}2\\sin\\frac{\\Delta\\varphi}{2}\\cos\\!\\left(\\alpha+\\frac{\\Delta\\varphi}{2}\\right)$, gdzie $\\alpha=2\\pi t$. Największa odległość to $0{,}2\\sin\\frac{\\pi}{3}=0{,}1\\sqrt3\\approx 0{,}173\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Po jakim czasie (od $t=0$) ciężarki po raz pierwszy znajdą się w tym samym miejscu?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "1/12",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x_1=x_2$, gdy $\\sin\\alpha=\\sin\\!\\left(\\alpha+\\frac{2\\pi}{3}\\right)$. Dla pierwszego $\\alpha>0$ musi być $\\alpha+\\left(\\alpha+\\frac{2\\pi}{3}\\right)=\\pi$, więc $\\alpha=\\frac{\\pi}{6}$. Stąd $2\\pi t=\\frac{\\pi}{6}$, $t=\\frac{1}{12}\\,\\mathrm{s}\\approx 0{,}083\\,\\mathrm{s}$."
+        },
+        {
+          "q": "W jakim wychyleniu od położenia równowagi są wtedy ciężarki?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x =$",
+              "unit": "m",
+              "key": "0.05"
+            }
+          ],
+          "solution": "$x_1=0{,}1\\sin\\frac{\\pi}{6}=0{,}05\\,\\mathrm{m}$. Sprawdzenie: $x_2=0{,}1\\sin\\frac{5\\pi}{6}=0{,}05\\,\\mathrm{m}$."
+        },
+        {
+          "q": "W jakiej chwili po raz pierwszy ($t>0$) odległość między ciężarkami jest największa?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "1/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Największa odległość, gdy $\\cos\\!\\left(\\alpha+\\frac{\\pi}{3}\\right)=\\pm1$. Pierwsza taka chwila: $\\alpha+\\frac{\\pi}{3}=\\pi$, $\\alpha=\\frac{2\\pi}{3}$, więc $t=\\frac13\\,\\mathrm{s}$. Wtedy $x_1=0{,}0866\\,\\mathrm{m}$, $x_2=-0{,}0866\\,\\mathrm{m}$, a odległość to $0{,}173\\,\\mathrm{m}$."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · cień obracającej się cząstki",
+      "cols": 1,
+      "prompt": "Cząstka porusza się ruchem jednostajnym po okręgu o promieniu $R=15\\,\\mathrm{cm}$, wykonując $2$ obroty na sekundę, przeciwnie do ruchu wskazówek zegara. Równoległa wiązka światła rzuca cień cząstki na pionową ścianę. Położenie cienia $y$ mierzymy w metrach od poziomu środka okręgu, w górę. W chwili $t=0$ promień poprowadzony do cząstki tworzy z poziomem kąt $60^\\circ$ (cząstka jest nad środkiem okręgu).",
+      "parts": [
+        {
+          "q": "Oblicz prędkość kątową cząstki.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "12.5664",
+              "display": "≈ 12,57 rad/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=2\\pi\\cdot 2=4\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}\\approx 12{,}6\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz prędkość liniową cząstki i jej przyspieszenie dośrodkowe.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "unit": "m/s",
+              "key": "1.88496",
+              "display": "≈ 1,885 m/s",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$a_{dos} =$",
+              "unit": "m/s²",
+              "key": "23.6871",
+              "display": "≈ 23,69 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v=\\omega R=4\\pi\\cdot 0{,}15=0{,}6\\pi\\approx 1{,}88\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$, $a_{dos}=\\omega^2R=(4\\pi)^2\\cdot 0{,}15\\approx 23{,}7\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Te wartości są równe $v_{max}$ i $a_{max}$ ruchu cienia, bo cień wykonuje ruch harmoniczny z amplitudą $R$ i pulsacją $\\omega$."
+        },
+        {
+          "q": "Podaj $y(t)$ w metrach.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$y(t) =$",
+              "key": "0.15*sin(4*pi*t+pi/3)",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "0.15cos(4pi*t-pi/6)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0.15cos(4pi*t+pi/3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wysokość cząstki nad środkiem to $y=R\\sin\\theta$, gdzie kąt $\\theta=\\omega t+\\frac{\\pi}{3}$ ($60^\\circ=\\frac{\\pi}{3}$). Stąd $y(t)=0{,}15\\sin\\!\\left(4\\pi t+\\frac{\\pi}{3}\\right)$."
+        },
+        {
+          "q": "Oblicz prędkość cienia w chwili $t=0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_y(0) =$",
+              "unit": "m/s",
+              "key": "0.942478",
+              "display": "≈ 0,9425 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v_y(0)=R\\omega\\cos\\frac{\\pi}{3}=0{,}6\\pi\\cdot\\frac12=0{,}3\\pi\\approx 0{,}942\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. To składowa pionowa prędkości cząstki."
+        },
+        {
+          "q": "Po jakim czasie cień po raz pierwszy znajdzie się w najwyższym punkcie?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "1/24",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Cień jest najwyżej, gdy $\\theta=\\frac{\\pi}{2}$: $4\\pi t+\\frac{\\pi}{3}=\\frac{\\pi}{2}$, więc $4\\pi t=\\frac{\\pi}{6}$ i $t=\\frac{1}{24}\\,\\mathrm{s}\\approx 0{,}0417\\,\\mathrm{s}$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · pomiary w dwóch położeniach",
+      "cols": 1,
+      "prompt": "Ciało drga ruchem harmonicznym. Gdy jego wychylenie z położenia równowagi wynosi $3\\,\\mathrm{cm}$, wartość prędkości jest równa $0{,}40\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Gdy wychylenie wynosi $4\\,\\mathrm{cm}$, wartość prędkości jest równa $0{,}30\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Skorzystaj z równania $v^2=\\omega^2(A^2-x^2)$.",
+      "parts": [
+        {
+          "q": "Oblicz pulsację drgań. Odejmij od siebie równania napisane dla obu pomiarów.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "10"
+            }
+          ],
+          "solution": "Dla obu pomiarów: $0{,}16=\\omega^2(A^2-0{,}0009)$ i $0{,}09=\\omega^2(A^2-0{,}0016)$. Odejmujemy: $0{,}07=\\omega^2(0{,}0016-0{,}0009)=\\omega^2\\cdot 0{,}0007$, więc $\\omega^2=100$, $\\omega=10\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz amplitudę drgań. Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "cm",
+              "key": "5"
+            }
+          ],
+          "solution": "$A^2=x^2+\\frac{v^2}{\\omega^2}=0{,}0009+\\frac{0{,}16}{100}=0{,}0025$, więc $A=0{,}05\\,\\mathrm{m}=5\\,\\mathrm{cm}$. Sprawdzenie z drugim pomiarem: $0{,}0016+\\frac{0{,}09}{100}=0{,}0025$."
+        },
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "pi/5",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{10}=\\frac{\\pi}{5}\\,\\mathrm{s}\\approx 0{,}628\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość ciała.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.5"
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=0{,}05\\cdot 10=0{,}5\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz wartość przyspieszenia ciała przy wychyleniu $4\\,\\mathrm{cm}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$|a| =$",
+              "unit": "m/s²",
+              "key": "4"
+            }
+          ],
+          "solution": "$|a|=\\omega^2|x|=100\\cdot 0{,}04=4\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · warunki początkowe",
+      "cols": 1,
+      "prompt": "Ciało drga ruchem harmonicznym według $x(t)=A\\sin(\\omega t+\\varphi_0)$ z pulsacją $\\omega=10\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$. W chwili $t=0$ jego wychylenie wynosi $x_0=3\\,\\mathrm{cm}$, a prędkość $v_0=+0{,}40\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$ (w stronę dodatnich $x$).",
+      "parts": [
+        {
+          "q": "Oblicz amplitudę drgań. Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "cm",
+              "key": "5"
+            }
+          ],
+          "solution": "Z $x(0)=A\\sin\\varphi_0$ i $v(0)=A\\omega\\cos\\varphi_0$ mamy $A\\sin\\varphi_0=0{,}03$ oraz $A\\cos\\varphi_0=\\frac{v_0}{\\omega}=0{,}04$. Sumujemy kwadraty: $A^2=0{,}03^2+0{,}04^2=0{,}0025$, więc $A=0{,}05\\,\\mathrm{m}=5\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Oblicz fazę początkową $\\varphi_0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "0.643501",
+              "display": "≈ 0,6435 rad",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\tan\\varphi_0=\\frac{A\\sin\\varphi_0}{A\\cos\\varphi_0}=\\frac{0{,}03}{0{,}04}=0{,}75$. Ponieważ $\\sin\\varphi_0>0$ i $\\cos\\varphi_0>0$, kąt leży w pierwszej ćwiartce: $\\varphi_0=\\arctan 0{,}75\\approx 0{,}6435\\,\\mathrm{rad}$ (około $36{,}9^{\\circ}$)."
+        },
+        {
+          "q": "Oblicz przyspieszenie ciała w chwili $t=0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a(0) =$",
+              "unit": "m/s²",
+              "key": "-3"
+            }
+          ],
+          "solution": "$a(0)=-\\omega^2x_0=-100\\cdot 0{,}03=-3\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Po jakim czasie od $t=0$ ciało po raz pierwszy osiągnie wychylenie $+A$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "0.0927295",
+              "display": "≈ 0,09273 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x=+A$ dla fazy $\\frac{\\pi}{2}$: $10t+0{,}6435=1{,}5708$, więc $t=\\frac{0{,}9273}{10}\\approx 0{,}0927\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Jaka byłaby faza początkowa przy tym samym $x_0=3\\,\\mathrm{cm}$, ale $v_0=-0{,}40\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\varphi_0 =$",
+              "unit": "rad",
+              "key": "2.49809",
+              "display": "≈ 2,498 rad",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Teraz $A\\cos\\varphi_0=-0{,}04$, a $A\\sin\\varphi_0=+0{,}03$ (druga ćwiartka). $\\varphi_0=\\pi-0{,}6435\\approx 2{,}498\\,\\mathrm{rad}$."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · połowa prędkości maksymalnej",
+      "cols": 1,
+      "prompt": "Ciało drga według równania $x(t)=0{,}06\\,\\sin(5\\pi t)$ (w metrach). Rozważ chwile, w których wartość prędkości jest równa połowie wartości maksymalnej.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.4"
+            }
+          ],
+          "solution": "$T=\\frac{2\\pi}{5\\pi}=0{,}4\\,\\mathrm{s}$."
+        },
+        {
+          "q": "W jakiej chwili po raz pierwszy ($t>0$) prędkość jest równa $+\\frac12 v_{max}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "1/15",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v=A\\omega\\cos(5\\pi t)=\\frac12A\\omega$, więc $\\cos(5\\pi t)=\\frac12$ i $5\\pi t=\\frac{\\pi}{3}$. Stąd $t=\\frac{1}{15}\\,\\mathrm{s}\\approx 0{,}0667\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz wychylenie w tej chwili.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x =$",
+              "unit": "m",
+              "key": "0.0519615",
+              "display": "≈ 0,05196 m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x=0{,}06\\sin\\frac{\\pi}{3}=0{,}03\\sqrt3\\approx 0{,}0520\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie w tej chwili.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "-12.821",
+              "display": "≈ −12,82 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a=-\\omega^2x=-(5\\pi)^2\\cdot 0{,}0520\\approx -12{,}8\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "W jakiej chwili po raz drugi wartość prędkości będzie równa połowie maksymalnej (prędkość $-\\frac12v_{max}$)?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "2/15",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\cos(5\\pi t)=-\\frac12$, więc $5\\pi t=\\frac{2\\pi}{3}$ i $t=\\frac{2}{15}\\,\\mathrm{s}\\approx 0{,}133\\,\\mathrm{s}$. Ciało jest wtedy w tym samym wychyleniu $x=0{,}052\\,\\mathrm{m}$, ale wraca w stronę położenia równowagi."
+        }
+      ]
+    }
+  ]
+}
