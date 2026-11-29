@@ -80,6 +80,37 @@ Optional on any answer:
   physics results that depend on rounding (g = 9,81 vs 10, rounded steps).
 - `tests`: `[{"in": "0,00047", "expect": "form"}]`, extra inputs tested by `check_karty.js`
 
+On `expr`, `rtol` compares against the largest key value at the sample points,
+so `0,094cos(πt)` passes a key `0.03*pi*cos(pi*t)` with `"rtol": 0.01`.
+
+## π, roots, trig functions
+
+`num` and `expr` read `pi` / `π`, `sqrt(3)` / `√3`, `sin(...)`, `cos(...)`,
+`tg(...)` / `tan(...)` (radians). A function takes the next bracket or number:
+write `sin(2πt)`, never `sin 2πt`.
+
+- `num` key `"pi/2"`: `π/2`, `pi/2 rad` are "ok" (exact form is a final answer).
+  Add `"rtol": 0.01` to also accept the decimal `1,57`.
+- `expr` with variable `t`: equations of motion, e.g. key
+  `"0.03*sin(pi*t+pi/6)"`. Any equivalent form passes (`0,03cos(πt−π/3)` too).
+  A leading `x(t) =` typed by the student is ignored.
+
+## Figures
+
+Graphs and diagrams are inline SVG inside `q` (or `prompt`):
+
+```html
+<svg class='kt-fig' viewBox='0 0 440 200' role='img' aria-label='Wykres x(t)'>
+  <path class='g' d='...'/>   <!-- grid -->
+  <path class='ax' d='...'/>  <!-- axes, ticks -->
+  <path class='c' d='...'/>   <!-- the curve -->
+  <text x='..' y='..'>t, s</text>
+</svg>
+```
+
+Use single quotes in attributes (no JSON escaping). No `$` inside SVG text.
+Generate curves with a script, never by hand. They print in black.
+
 ## Rules for authors
 
 - Every key must be verified by hand, not copied blindly. `check_karty.js`

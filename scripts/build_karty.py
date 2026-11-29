@@ -81,6 +81,10 @@ def validate(sheet, path):
             fail(f"{w}: bad level {lv!r}")
     if not sheet["tasks"]:
         fail(f"{w}: no tasks")
+    # "\frac" written with one backslash in JSON becomes a form feed + "rac", etc.
+    bad = re.search(r"[\x07\x08\x0b\x0c]", json.dumps(sheet, ensure_ascii=False))
+    if bad or re.search(r"\\[fb](?![a-z])|\\u000[78bc]", json.dumps(sheet)):
+        fail(f"{w}: control character in text (a LaTeX command with a single backslash, e.g. \\frac -> \\\\frac)")
     for ti, t in enumerate(sheet["tasks"], 1):
         if not t.get("parts"):
             fail(f"{w}: task {ti} has no parts")

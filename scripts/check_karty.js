@@ -43,6 +43,15 @@ const self = [
   ['pow', { key: '2^7' }, '2^7', 'ok'], ['pow', { key: '2^7' }, '128', 'form'], ['pow', { key: '2^7' }, '4^3*2', 'form'], ['pow', { key: '5^3' }, '5^(3)', 'ok'],
   ['sci', { key: '4,7*10^-4' }, '4,7·10^-4', 'ok'], ['sci', { key: '4,7*10^-4' }, '0,00047', 'form'], ['sci', { key: '4,7*10^-4' }, '47*10^-5', 'form'],
   ['sci', { key: '5*10^2' }, '5*10^2 s', 'ok'], ['sci', { key: '4,7*10^-4' }, '4,7*10^4', 'bad'],
+  // π, √, trig
+  ['num', { key: 'pi/2' }, 'π/2', 'ok'], ['num', { key: 'pi/2' }, 'pi/2 rad', 'ok'], ['num', { key: 'pi/2' }, '1,57', 'bad'],
+  ['num', { key: 'pi/2', rtol: 0.01 }, '1,57', 'ok'], ['num', { key: '2*sqrt(3)' }, '2√3', 'ok'], ['num', { key: '2*sqrt(3)' }, '2', 'bad'],
+  ['num', { key: '4*pi' }, '4π s', 'ok'], ['num', { key: '0.5' }, 'sin(π/6)', 'ok'], ['num', { key: '8' }, '2^3', 'form'],
+  ['expr', { key: '0.03*sin(pi*t+pi/6)' }, 'x(t) = 0,03sin(πt+π/6)', 'ok'], ['expr', { key: '0.03*sin(pi*t+pi/6)' }, '0,03cos(πt-π/3)', 'ok'],
+  ['expr', { key: '0.03*sin(pi*t+pi/6)' }, '0,03sin(πt)', 'bad'], ['expr', { key: '-0.4*pi^2*cos(2*pi*t)' }, 'a(t)=-0,4π^2cos(2πt)', 'ok'],
+  ['expr', { key: '2*cos(4*t)' }, '2cos4t', 'bad'],
+  ['expr', { key: '0.03*pi*cos(pi*t)', rtol: 0.01 }, '0,0942cos(πt)', 'ok'], ['expr', { key: '0.03*pi*cos(pi*t)', rtol: 0.01 }, '0,09cos(πt)', 'bad'],
+  ['expr', { key: '0.03*pi*cos(pi*t)', rtol: 0.01 }, '0,03πcos(πt)', 'ok'],
 ];
 for (const [type, ans, input, expect] of self) {
   n++;
