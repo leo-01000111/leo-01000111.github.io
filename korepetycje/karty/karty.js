@@ -212,6 +212,83 @@ function sciParts(raw){
   return null;
 }
 
+/* ───────────────────────── intervals and sets ─────────────────────────
+ * interval: "(-inf; -2) u <3; inf)", "(−∞, −2) ∪ ⟨3, +∞)", "x ∈ [1; 5]", "{2}", "R", "R\{2}", "∅"
+ *   brackets: ( ) open, [ ] ⟨ ⟩ < > closed; ends split by ";" (or one "," when there is no ";")
+ * set: "-2; 3", "x = -2 lub x = 3", "{-2; 3}", "∅" (order-free, repeats ignored)
+ */
+function eqv(a, b){ return a === b || close(a, b); }
+function endVal(s){
+  var m = s.match(/^([+-]?)(inf|∞|oo)$/i);
+  if(m) return {v: m[1] === '-' ? -Infinity : Infinity, s: m[1] === '-' ? '-\\infty' : '+\\infty'};
+  var v = constVal(s);
+  if(v === null) throw new Error('end');
+  return {v: v, s: s};
+}
+function ivNorm(list){
+  list = list.slice().sort(function(a, b){ return a.lo - b.lo || (b.lc ? 1 : 0) - (a.lc ? 1 : 0); });
+  var out = [];
+  list.forEach(function(x){
+    var l = out[out.length - 1];
+    var touch = l && ((x.lo < l.hi && !eqv(x.lo, l.hi)) || (eqv(x.lo, l.hi) && (l.hc || x.lc)));
+    if(!touch){ out.push({lo:x.lo, hi:x.hi, lc:x.lc, hc:x.hc, los:x.los, his:x.his}); return; }
+    if(eqv(x.lo, l.lo)) l.lc = l.lc || x.lc;
+    if(eqv(x.hi, l.hi)) l.hc = l.hc || x.hc;
+    else if(x.hi > l.hi){ l.hi = x.hi; l.hc = x.hc; l.his = x.his; }
+  });
+  return out;
+}
+function ivPoint(s){ var e = endVal(s); return {lo:e.v, hi:e.v, lc:true, hc:true, los:e.s, his:e.s}; }
+function ivParse(raw){
+  var s = String(raw == null ? '' : raw).trim()
+    .replace(/[−‒–—]/g, '-').replace(/[⟨〈]/g, '[').replace(/[⟩〉]/g, ']')
+    .replace(/\\infty/g, 'inf').replace(/\\cup/g, 'u').replace(/\s+/g, '');
+  s = s.replace(/^x(∈|\\in|=)/i, '');
+  if(/^(∅|\{\}|brak|brakrozwiązań|zbiórpusty)$/i.test(s)) return [];
+  if(/^(r|ℝ)$/i.test(s)) return [{lo:-Infinity, hi:Infinity, lc:false, hc:false, los:'-\\infty', his:'+\\infty'}];
+  var mm = s.match(/^(?:r|ℝ)[\\\-]\{(.*)\}$/i);
+  if(mm){
+    var out = [], lo = -Infinity, los = '-\\infty';
+    mm[1].split(';').map(ivPoint).sort(function(a, b){ return a.lo - b.lo; }).forEach(function(p){
+      out.push({lo:lo, hi:p.lo, lc:false, hc:false, los:los, his:p.los}); lo = p.lo; los = p.los;
+    });
+    out.push({lo:lo, hi:Infinity, lc:false, hc:false, los:los, his:'+\\infty'});
+    return out;
+  }
+  var res = [], infClosed = false;
+  s.split(/∪|u|U/).forEach(function(piece){
+    if(!piece) throw new Error('piece');
+    var m = piece.match(/^\{(.*)\}$/);
+    if(m){ m[1].split(';').forEach(function(x){ res.push(ivPoint(x)); }); return; }
+    m = piece.match(/^([(\[<])(.*)([)\]>])$/);
+    if(!m) throw new Error('piece');
+    var inner = m[2], ends = inner.indexOf(';') >= 0 ? inner.split(';') : inner.split(',');
+    if(ends.length !== 2) throw new Error('ends');
+    var a = endVal(ends[0]), b = endVal(ends[1]);
+    if((m[1] !== '(' && !isFinite(a.v)) || (m[3] !== ')' && !isFinite(b.v))) infClosed = true;
+    var lc = m[1] !== '(' && isFinite(a.v), hc = m[3] !== ')' && isFinite(b.v);
+    if(a.v > b.v || (eqv(a.v, b.v) && !(lc && hc))) throw new Error('order');
+    res.push({lo:a.v, hi:b.v, lc:lc, hc:hc, los:a.s, his:b.s});
+  });
+  var out2 = ivNorm(res);
+  out2.infClosed = infClosed;   /* "<-inf; 2)" is wrong notation: checked as a mistake */
+  return out2;
+}
+function setParse(raw){
+  var s = String(raw == null ? '' : raw).trim().replace(/[−‒–—]/g, '-').replace(/^\{([\s\S]*)\}$/, '$1').trim();
+  if(/^(∅|brak( rozwiązań)?|zbiór pusty)$/i.test(s)) return [];
+  var vals = [];
+  s.split(/;|\blub\b|\boraz\b|,\s+/i).forEach(function(x){
+    x = x.trim().replace(/^[a-z][\w₀-₉]*\s*=\s*/i, '');
+    if(!x) return;
+    var v = constVal(x);
+    if(v === null) throw new Error('item');
+    if(!vals.some(function(w){ return eqv(w.v, v); })) vals.push({v:v, s:x});
+  });
+  if(!vals.length) throw new Error('none');
+  return vals;
+}
+
 /* Result: {s:'ok'|'form'|'bad'|'empty'|'error', msg} */
 var Check = {
   num: function(ans, val){
@@ -289,6 +366,32 @@ var Check = {
     if(seq.length < ans.items.length) return {s:'empty'};
     return {s: seq.join(',') === ans.key.join(',') ? 'ok' : 'bad'};
   },
+  interval: function(ans, val){
+    if(String(val).trim() === '') return {s:'empty'};
+    var a, k = ivParse(ans.key);
+    try{ a = ivParse(val); }catch(e){ return {s:'error', msg:'Zapisz zbiór jako przedziały, np. (-inf; 2) u <5; inf). Końce oddziel średnikiem.'}; }
+    if(a.length !== k.length) return {s:'bad'};
+    var ends = true, br = true;
+    for(var i = 0; i < k.length; i++){
+      if(!eqv(a[i].lo, k[i].lo) || !eqv(a[i].hi, k[i].hi)) ends = false;
+      else if(a[i].lc !== k[i].lc || a[i].hc !== k[i].hc) br = false;
+    }
+    if(!ends) return {s:'bad'};
+    if(!br) return {s:'bad', msg:'Końce przedziałów są dobre. Sprawdź nawiasy: domknięty czy otwarty?'};
+    if(a.infClosed) return {s:'bad', msg:'Przy nieskończoności nawias jest zawsze otwarty: (-inf; 2), nie <-inf; 2).'};
+    return {s:'ok'};
+  },
+  set: function(ans, val){
+    if(String(val).trim() === '') return {s:'empty'};
+    var a, k = [].concat(ans.key).map(function(x){ return constVal(x); });
+    try{ a = setParse(val); }catch(e){ return {s:'error', msg:'Wpisz liczby oddzielone średnikiem, np. -2; 3. Brak rozwiązań: ∅.'}; }
+    var rtol = ans.rtol || 0;
+    function hit(x, y){ return rtol ? Math.abs(x - y) <= rtol * Math.abs(y) : close(x, y); }
+    var allIn = a.every(function(x){ return k.some(function(y){ return hit(x.v, y); }); });
+    if(allIn && a.length === k.length) return {s:'ok'};
+    if(allIn && a.length && a.length < k.length) return {s:'bad', msg:'To nie wszystkie rozwiązania.'};
+    return {s:'bad'};
+  },
   self: function(ans, val){
     if(val === 'ok') return {s:'ok'};
     if(val === 'bad') return {s:'bad'};
@@ -318,7 +421,29 @@ function texOfInput(raw){
   try{ return texOf(parse(raw)); }catch(e){ return null; }
 }
 
-var API = {Check:Check, parse:parse, parseNum:parseNum, constVal:constVal, sciParts:sciParts, texOfInput:texOfInput};
+function endTex(s){ return /infty/.test(s) ? s : (texOfInput(s) || s); }
+function ivTex(list){
+  if(!list.length) return '\\varnothing';
+  if(list.length === 1 && list[0].lo === -Infinity && list[0].hi === Infinity) return '\\mathbb{R}';
+  return list.map(function(x){
+    if(eqv(x.lo, x.hi)) return '\\{' + endTex(x.los) + '\\}';
+    return (x.lc ? '\\langle ' : '(') + endTex(x.los) + ',\\, ' + endTex(x.his) + (x.hc ? '\\rangle' : ')');
+  }).join(' \\cup ');
+}
+function setTex(vals){
+  if(!vals.length) return '\\varnothing';
+  return '\\{' + vals.map(function(x){ return texOfInput(x.s) || x.s; }).join(';\\ ') + '\\}';
+}
+/* preview / key text for any typed answer */
+function texFor(type, raw){
+  try{
+    if(type === 'interval') return ivTex(ivParse(raw));
+    if(type === 'set') return setTex(Array.isArray(raw) && !raw.length ? [] : setParse(Array.isArray(raw) ? raw.join(';') : raw));
+  }catch(e){ return null; }
+  return texOfInput(raw);
+}
+
+var API = {Check:Check, parse:parse, parseNum:parseNum, constVal:constVal, sciParts:sciParts, texOfInput:texOfInput, ivParse:ivParse, setParse:setParse, texFor:texFor};
 if(typeof module !== 'undefined' && module.exports){ module.exports = API; return; }
 root.Karty = API;
 
@@ -330,12 +455,14 @@ var sheet = JSON.parse(dataEl.textContent);
 var app = document.getElementById('sheet');
 var STORE = 'karty:' + sheet.id;
 var LETTERS = 'abcdefghijklmnopqrstuvwxyz';
-var TYPED = {num:1, expr:1, pow:1, sci:1};
+var TYPED = {num:1, expr:1, pow:1, sci:1, interval:1, set:1};
 var HINTS = {
   num: 'liczba',
   expr: 'wyrażenie',
   pow: 'np. 2^7',
-  sci: 'np. 4,7*10^-4'
+  sci: 'np. 4,7*10^-4',
+  interval: 'np. (-inf; 2) u <5; inf)',
+  set: 'np. -2; 3'
 };
 
 var saved = {};
@@ -393,6 +520,10 @@ function keyText(ans){
       }).join(' lub ');
       return k + (ans.unit ? ' ' + ans.unit : '');
     }
+    case 'interval': case 'set': {
+      var ti = texFor(ans.type, ans.key);
+      return ti ? '$' + ti + '$' : esc(String(ans.key));
+    }
     default: {
       var t = texOfInput(ans.key);
       return t ? '$' + t + '$' : esc(ans.key);
@@ -432,7 +563,7 @@ function buildAnswer(ans, pid, ai, partEl){
     }
     var updPrev = function(){
       if(!prev) return;
-      var t = inp.value.trim() ? texOfInput(inp.value) : null;
+      var t = inp.value.trim() ? texFor(ans.type, inp.value) : null;
       prev.hidden = !t;
       if(t) texInline(t, prev);
     };
@@ -550,6 +681,7 @@ function checkPart(p, quiet){
 function updateScore(){
   var done = 0, ok = 0;
   parts.forEach(function(p){ if(p.status && p.status !== 'empty') done++; if(p.status === 'ok') ok++; });
+  try{ localStorage.setItem('karty-score:' + sheet.id, JSON.stringify({ok:ok, n:parts.length})); }catch(e){}
   scoreEl.innerHTML = '<b>' + ok + '</b> / ' + parts.length + ' <span>dobrze</span>' +
     (done ? '<span class="ks-sep">·</span><span>sprawdzone: ' + done + '</span>' : '');
 }
@@ -589,6 +721,8 @@ function render(){
     '<li>Ułamek: <code>3/4</code>, liczba mieszana: <code>1 1/2</code>, dziesiętna: <code>0,25</code> lub <code>0.25</code></li>' +
     '<li>Potęga: <code>2^7</code>, wykładnik ujemny: <code>10^-4</code>, złożony wykładnik w nawiasie: <code>2^(n+2)</code></li>' +
     '<li>Mnożenie: <code>4,7*10^-4</code> albo bez znaku: <code>2xy</code></li>' +
+    (sheet.tasks.some(function(t){ return t.parts.some(function(p){ return (p.answers || []).some(function(x){ return x.type === 'interval' || x.type === 'set'; }); }); })
+      ? '<li>Przedziały: <code>(-inf; 2) u &lt;5; inf)</code>. <code>&lt; &gt;</code> lub <code>[ ]</code> to nawias domknięty, <code>inf</code> to ∞, <code>u</code> to ∪. Końce oddziel średnikiem. Kilka liczb: <code>-2; 3</code>. Zbiór pusty: <code>brak</code>.</li>' : '') +
     (/sin|cos|pi|sqrt/.test(JSON.stringify(sheet.tasks.map(function(t){ return t.parts.map(function(p){ return (p.answers || []).map(function(x){ return x.key; }); }); })))
       ? '<li>π: <code>pi</code> lub <code>π</code>, pierwiastek: <code>sqrt(3)</code> lub <code>√3</code>, funkcje z nawiasem: <code>0,03sin(2πt+π/2)</code></li>' : '') +
     '<li>Jednostkę możesz pominąć. Pod polem widać, jak program odczytał Twój zapis.</li>' +

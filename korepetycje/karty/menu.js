@@ -72,7 +72,7 @@
   }
 
   sec.addEventListener('contextmenu', function(e){
-    var link = e.target.closest('.karta');
+    var link = e.target.closest('.karta, .karty-series-head');
     if(!link) return;
     e.preventDefault();
     openMenu(link, e.clientX, e.clientY);
@@ -83,7 +83,7 @@
     if(!b || !current) return;
     var url = current.getAttribute('data-url') || current.href;
     if(b.getAttribute('data-act') === 'copy') copy(url);
-    else window.open(current.href, '_blank', 'noopener');
+    else window.open(current.href || url, '_blank', 'noopener');
     hide();
   });
   menu.addEventListener('keydown', function(e){
@@ -100,10 +100,35 @@
   window.addEventListener('resize', hide);
   window.addEventListener('blur', hide);
 
-  /* deep link: /korepetycje/#karty-pracy opens the section; #karty-e8 etc. picks a tab */
-  var m = location.hash.match(/^#karty-(\w+)$/);
-  if(m){
-    var t = document.getElementById('ktab-' + m[1]);
-    if(t) select(t);
+  /* progress saved by each sheet: "12/87" next to the sheet in the menu */
+  Array.prototype.forEach.call(sec.querySelectorAll('.karta-prog'), function(el){
+    var sc = null;
+    try{ sc = JSON.parse(localStorage.getItem('karty-score:' + el.getAttribute('data-id')) || 'null'); }catch(e){}
+    if(!sc || !sc.ok) return;
+    el.textContent = sc.ok + '/' + sc.n;
+    el.title = isEn() ? 'Your correct answers' : 'Twoje dobre odpowiedzi';
+    if(sc.ok === sc.n) el.classList.add('is-done');
+    el.hidden = false;
+  });
+
+  /* deep links: #karty-e8 etc. picks a tab; #seria-<id> picks its tab and opens the series */
+  function route(){
+    var h = location.hash, m = h.match(/^#karty-(\w+)$/);
+    if(m){
+      var t = document.getElementById('ktab-' + m[1]);
+      if(t) select(t);
+      return;
+    }
+    if(/^#seria-[\w-]+$/.test(h)){
+      var g = document.getElementById(h.slice(1));
+      if(!g) return;
+      var panel = g.closest('.karty-panel');
+      var tab = panel && document.getElementById(panel.getAttribute('aria-labelledby'));
+      if(tab) select(tab);
+      g.open = true;
+      setTimeout(function(){ g.scrollIntoView({block:'start'}); }, 30);
+    }
   }
+  route();
+  window.addEventListener('hashchange', route);
 })();

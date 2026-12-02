@@ -424,3 +424,21 @@
   .kt-fig .c{ stroke:#000; }
   .kt-fig .g{ stroke:#bbb; }
 }
+
+/* ── Series nav (above and below a sheet that is part of a series) ── */
+.ks-series{
+  max-width:var(--maxw);
+  margin:14px auto;
+  padding:0 20px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 16px;
+  font-family:var(--font-mono);
+  font-size:0.78rem;
+}
+.ks-series a{ color:var(--accent); text-decoration:none; }
+.ks-series a:hover{ text-decoration:underline; }
+.ksn-up{ margin-right:auto; font-weight:600; }
+.ksn-prev.is-off, .ksn-next.is-off{ display:none; }
+@media print{ .ks-series{ display:none; } }

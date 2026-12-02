@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KDIR = ROOT / "korepetycje" / "karty"
 SHEETS = KDIR / "sheets"
+SERIES_FILE = KDIR / "series.json"
 PAGE = ROOT / "korepetycje" / "index.html"
 SITE = "https://www.leongorecki.eu"
 
@@ -42,7 +43,7 @@ TRACKS = {
     "fizyka": ("Fizyka", "Physics", "Fizyka"),
 }
 LEVELS = {"PP", "PR"}
-TYPES = {"num", "expr", "pow", "sci", "choice", "order", "self"}
+TYPES = {"num", "expr", "pow", "sci", "choice", "order", "self", "interval", "set"}
 
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
 
@@ -76,6 +77,14 @@ def validate(sheet, path):
         fail(f"{w}: id must be lowercase-with-dashes")
     if sheet["track"] not in TRACKS:
         fail(f"{w}: track must be one of {sorted(TRACKS)}")
+    if "series" in sheet:
+        ser = SERIES.get(sheet["series"])
+        if not ser:
+            fail(f"{w}: series {sheet['series']!r} is not in korepetycje/karty/series.json")
+        if ser["track"] != sheet["track"]:
+            fail(f"{w}: series {sheet['series']!r} belongs to track {ser['track']!r}")
+        if not isinstance(sheet.get("order"), int):
+            fail(f"{w}: a sheet in a series needs an integer 'order' (its part number)")
     for lv in sheet.get("levels", []):
         if lv not in LEVELS:
             fail(f"{w}: bad level {lv!r}")
@@ -107,6 +116,10 @@ def validate(sheet, path):
                     items = a.get("items")
                     if not isinstance(items, list) or sorted(a["key"]) != list(range(len(items))):
                         fail(f"{where}: order key must be a permutation of item indices")
+                if ty == "set" and not isinstance(a.get("key"), list):
+                    fail(f"{where}: set key must be a list of numbers ([] = no solutions)")
+                if ty == "interval" and not isinstance(a.get("key"), str):
+                    fail(f"{where}: interval key must be a string, e.g. '(-inf;-2)u<3;inf)'")
                 if ty == "self" and not p.get("solution"):
                     fail(f"{where}: self answer needs a solution")
 
@@ -125,6 +138,41 @@ def plural(n, one, few, many):
     return f"{n} " + (one if n == 1 else few if 2 <= t <= 4 and not 12 <= h <= 14 else many)
 
 
+SERIES = json.loads(SERIES_FILE.read_text(encoding="utf-8")) if SERIES_FILE.exists() else {}
+
+
+def series_parts(sheets, sid):
+    return sorted((s for s in sheets if s.get("series") == sid), key=lambda s: s["order"])
+
+
+def series_url(sid):
+    return f"{SITE}/korepetycje/#seria-{sid}"
+
+
+def series_nav(s, sheets):
+    """Static nav above and below a sheet in a series: series name, part, prev / next."""
+    sid = s.get("series")
+    if not sid:
+        return ""
+    ser = SERIES[sid]
+    parts = series_parts(sheets, sid)
+    i = parts.index(s)
+    prev = parts[i - 1] if i > 0 else None
+    nxt = parts[i + 1] if i + 1 < len(parts) else None
+    total = ser.get("parts", len(parts))
+
+    def link(x, cls, arrow_left):
+        if not x:
+            return f'<span class="ksn-{cls} is-off"></span>'
+        t = f'{x["order"]}. {e(x["title"])}'
+        inner = f'← {t}' if arrow_left else f'{t} →'
+        return f'<a class="ksn-{cls}" href="/korepetycje/karty/{e(x["id"])}/">{inner}</a>'
+
+    return (f'<nav class="ks-series" aria-label="Seria: {e(ser["title"])}">'
+            f'<a class="ksn-up" href="/korepetycje/#seria-{e(sid)}">Seria: {e(ser["title"])} · część {s["order"]}/{total}</a>'
+            f'{link(prev, "prev", True)}{link(nxt, "next", False)}</nav>')
+
+
 def counts(s):
     return len(s["tasks"]), sum(len(t["parts"]) for t in s["tasks"])
 
@@ -133,11 +181,12 @@ def sheet_url(s):
     return f"{SITE}/korepetycje/karty/{s['id']}/"
 
 
-def render_sheet(s):
+def render_sheet(s, sheets):
     short = TRACKS[s["track"]][2]
     data = json.dumps(s, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     url = sheet_url(s)
     title = f"{s['title']} · Karta pracy · Leon Górecki"
+    nav = series_nav(s, sheets)
     return f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -170,9 +219,11 @@ def render_sheet(s):
   <div class="k-wordmark">Karta pracy <span class="k-sep">|</span> {e(short)}</div>
 </header>
 
+{nav}
 <main class="ks-main" id="sheet">
   <noscript><p>Ta karta działa w przeglądarce z włączonym JavaScriptem.</p></noscript>
 </main>
+{nav}
 
 <footer class="ks-foot">
   <span>Leon Górecki · <a href="/korepetycje/">Korepetycje z fizyki, matematyki i informatyki</a></span>
@@ -184,6 +235,54 @@ def render_sheet(s):
 </body>
 </html>
 """
+
+
+def card_meta(s):
+    nt, np_ = counts(s)
+    lv = "".join(f'<span class="karta-lv">{e(x)}</span>' for x in s.get("levels", []))
+    return (f'{lv}{plural(nt, "zadanie", "zadania", "zadań")} · '
+            f'{plural(np_, "podpunkt", "podpunkty", "podpunktów")}'
+            f'<span class="karta-prog" data-id="{e(s["id"])}" hidden></span>')
+
+
+def render_card(s):
+    return (f'    <li><a class="karta" href="/korepetycje/karty/{e(s["id"])}/" data-url="{e(sheet_url(s))}">\n'
+            f'      <span class="karta-title">{e(s["title"])}</span>\n'
+            f'      <span class="karta-desc">{e(s["description"])}</span>\n'
+            f'      <span class="karta-meta">{card_meta(s)}</span>\n'
+            f'    </a></li>')
+
+
+def render_group(sid, ser, parts):
+    """A series: one collapsible row that opens to its numbered sheets."""
+    total = ser.get("parts", len(parts))
+    levels = []
+    for s in parts:
+        for x in s.get("levels", []):
+            if x not in levels:
+                levels.append(x)
+    lv = "".join(f'<span class="karta-lv">{e(x)}</span>' for x in levels)
+    nt = sum(counts(s)[0] for s in parts)
+    ready = f"{len(parts)} z {total} kart" if len(parts) < total else plural(total, "karta", "karty", "kart")
+    items = []
+    for s in parts:
+        items.append(
+            f'        <li><a class="karta karta-part" href="/korepetycje/karty/{e(s["id"])}/" data-url="{e(sheet_url(s))}">\n'
+            f'          <span class="karta-num">{s["order"]}</span>\n'
+            f'          <span class="karta-title">{e(s["title"])}</span>\n'
+            f'          <span class="karta-meta">{card_meta(s)}</span>\n'
+            f'        </a></li>')
+    return (f'    <li class="karty-series-item">\n'
+            f'      <details class="karty-series" id="seria-{e(sid)}">\n'
+            f'        <summary class="karty-series-head" data-url="{e(series_url(sid))}">\n'
+            f'          <span class="karta-title">{e(ser["title"])}</span>\n'
+            f'          <span class="karta-desc">{e(ser["description"])}</span>\n'
+            f'          <span class="karta-meta">{lv}Seria · {ready} · '
+            f'{plural(nt, "zadanie", "zadania", "zadań")}</span>\n'
+            f'        </summary>\n'
+            f'        <ol class="karty-series-list">\n' + "\n".join(items) + '\n        </ol>\n'
+            f'      </details>\n'
+            f'    </li>')
 
 
 def render_menu(sheets):
@@ -198,19 +297,14 @@ def render_menu(sheets):
             f'aria-selected="{sel}"><span data-pl>{e(pl)}</span><span data-en>{e(en)}</span></button>'
         )
         if mine:
-            items = []
-            for s in mine:
-                nt, np_ = counts(s)
-                lv = "".join(f'<span class="karta-lv">{e(x)}</span>' for x in s.get("levels", []))
-                items.append(
-                    f'    <li><a class="karta" href="/korepetycje/karty/{e(s["id"])}/" data-url="{e(sheet_url(s))}">\n'
-                    f'      <span class="karta-title">{e(s["title"])}</span>\n'
-                    f'      <span class="karta-desc">{e(s["description"])}</span>\n'
-                    f'      <span class="karta-meta">{lv}{plural(nt, "zadanie", "zadania", "zadań")} · '
-                    f'{plural(np_, "podpunkt", "podpunkty", "podpunktów")}</span>\n'
-                    f'    </a></li>'
-                )
-            body = '  <ul class="karty-list">\n' + "\n".join(items) + "\n  </ul>"
+            # standalone sheets and series groups, in one list sorted by order
+            entries = [(s.get("order", 999), 0, s["id"], render_card(s)) for s in mine if "series" not in s]
+            for sid, ser in SERIES.items():
+                parts = [s for s in mine if s.get("series") == sid]
+                if parts:
+                    entries.append((ser.get("order", 999), 1, sid, render_group(sid, ser, sorted(parts, key=lambda s: s["order"]))))
+            entries.sort(key=lambda x: x[:3])
+            body = '  <ul class="karty-list">\n' + "\n".join(x[3] for x in entries) + "\n  </ul>"
         else:
             body = ('  <p class="karty-empty"><span data-pl>Wkrótce.</span>'
                     '<span data-en>Coming soon.</span></p>')
@@ -247,7 +341,7 @@ def main():
     for s in sheets:
         out = KDIR / s["id"] / "index.html"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(render_sheet(s), encoding="utf-8", newline=LF)
+        out.write_text(render_sheet(s, sheets), encoding="utf-8", newline=LF)
     # drop pages of sheets that no longer exist
     for d in KDIR.iterdir():
         if d.is_dir() and d.name != "sheets" and (d / "index.html").exists() and d.name not in ids:
