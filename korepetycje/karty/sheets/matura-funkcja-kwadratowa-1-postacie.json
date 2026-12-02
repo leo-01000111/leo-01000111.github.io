@@ -1,0 +1,2189 @@
+{
+  "id": "matura-funkcja-kwadratowa-1-postacie",
+  "track": "matura",
+  "series": "funkcja-kwadratowa",
+  "levels": [
+    "PP",
+    "PR"
+  ],
+  "order": 1,
+  "kicker": "Matematyka · Funkcja kwadratowa · część 1/9",
+  "title": "Postacie i wykres",
+  "subtitle": "Postać ogólna, kanoniczna, iloczynowa · wierzchołek, miejsca zerowe, odczyt z wykresu",
+  "description": "Trzy postacie funkcji kwadratowej, wierzchołek, miejsca zerowe, zbiór wartości, monotoniczność, odczytywanie własności z wykresu i przesunięcia paraboli.",
+  "date": "2026-12-02",
+  "intro": "Oznaczenia: $f(x)=ax^2+bx+c$, $\\Delta=b^2-4ac$, wierzchołek $W=(p,q)$, $p=\\frac{-b}{2a}$, $q=\\frac{-\\Delta}{4a}$; postać kanoniczna $f(x)=a(x-p)^2+q$, iloczynowa $f(x)=a(x-x_1)(x-x_2)$. Przedziały wpisuj np. <code>(-inf; 3&gt;</code> albo <code>&lt;2; inf)</code> lub <code>(-inf; -1&gt; u &lt;3; inf)</code>. Przedział, w którym funkcja jest rosnąca lub malejąca, zapisujemy z końcem przy wierzchołku domkniętym, np. $\\langle 2,+\\infty)$. Gdy równanie nie ma rozwiązań, wpisz <i>brak</i>.",
+  "tasks": [
+    {
+      "label": "Postać ogólna · wyróżnik",
+      "prompt": "Dla funkcji $f(x)=ax^2+bx+c$ oblicz wyróżnik $\\Delta=b^2-4ac$ i wskaż liczbę miejsc zerowych.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$f(x)=x^{2} - 6 x + 5$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta =$",
+              "key": "16"
+            },
+            {
+              "type": "choice",
+              "options": [
+                "brak",
+                "jedno",
+                "dwa"
+              ],
+              "key": 2,
+              "label": "liczba miejsc zerowych:"
+            }
+          ],
+          "solution": "$\\Delta=b^2-4ac=(-6)^2-4\\cdot1\\cdot5=16$. $\\Delta>0$, więc są dwa miejsca zerowe."
+        },
+        {
+          "q": "$f(x)=- x^{2} + 4 x - 4$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta =$",
+              "key": "0"
+            },
+            {
+              "type": "choice",
+              "options": [
+                "brak",
+                "jedno",
+                "dwa"
+              ],
+              "key": 1,
+              "label": "liczba miejsc zerowych:"
+            }
+          ],
+          "solution": "$\\Delta=b^2-4ac=4^2-4\\cdot(-1)\\cdot(-4)=0$. $\\Delta=0$, więc jest jedno miejsce zerowe."
+        },
+        {
+          "q": "$f(x)=3 x^{2} + x + 2$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta =$",
+              "key": "-23"
+            },
+            {
+              "type": "choice",
+              "options": [
+                "brak",
+                "jedno",
+                "dwa"
+              ],
+              "key": 0,
+              "label": "liczba miejsc zerowych:"
+            }
+          ],
+          "solution": "$\\Delta=b^2-4ac=1^2-4\\cdot3\\cdot2=-23$. $\\Delta<0$, więc nie ma miejsc zerowych."
+        }
+      ]
+    },
+    {
+      "label": "Postać ogólna · wierzchołek",
+      "prompt": "Podaj współrzędne wierzchołka $W=(p,q)$ paraboli $y=f(x)$, gdzie $p=\\frac{-b}{2a}$, $q=\\frac{-\\Delta}{4a}$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$f(x)=x^{2} - 4 x + 1$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-3"
+            }
+          ],
+          "solution": "$p=\\frac{-b}{2a}=\\frac{4}{2}=2$, $q=f(p)=-3$."
+        },
+        {
+          "q": "$f(x)=- 2 x^{2} + 8 x - 3$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "5"
+            }
+          ],
+          "solution": "$p=\\frac{-b}{2a}=\\frac{-8}{-4}=2$, $q=f(p)=5$."
+        },
+        {
+          "q": "$f(x)=x^{2} + 6 x + 4$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-3"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-5"
+            }
+          ],
+          "solution": "$p=\\frac{-b}{2a}=\\frac{-6}{2}=-3$, $q=f(p)=-5$."
+        }
+      ]
+    },
+    {
+      "label": "Postać kanoniczna",
+      "prompt": "Doprowadź funkcję do postaci kanonicznej $f(x)=a(x-p)^2+q$ (dopełnienie do kwadratu) i podaj $a$, $p$, $q$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$f(x)=x^{2} - 6 x + 5$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-4"
+            }
+          ],
+          "solution": "$x^2-6x+5=(x-3)^2-9+5=(x-3)^2-4$. Stąd $a=1$, $p=3$, $q=-4$."
+        },
+        {
+          "q": "$f(x)=2 x^{2} + 8 x + 3$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-5"
+            }
+          ],
+          "solution": "$2x^2+8x+3=2(x^2+4x)+3=2\\big[(x+2)^2-4\\big]+3=2(x+2)^2-5$. Stąd $a=2$, $p=-2$, $q=-5$."
+        },
+        {
+          "q": "$f(x)=- x^{2} + 2 x + 4$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "5"
+            }
+          ],
+          "solution": "$-x^2+2x+4=-(x^2-2x)+4=-\\big[(x-1)^2-1\\big]+4=-(x-1)^2+5$. Stąd $a=-1$, $p=1$, $q=5$."
+        }
+      ]
+    },
+    {
+      "label": "Postać iloczynowa",
+      "prompt": "Zapisz funkcję w postaci iloczynowej $f(x)=a(x-x_1)(x-x_2)$, gdzie $x_1<x_2$, i podaj $a$, $x_1$, $x_2$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$f(x)=2 x^{2} - 2 x - 4$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$x_1 =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$x_2 =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$\\Delta=4+32=36$, $x_1=\\frac{2-6}{4}=-1$, $x_2=\\frac{2+6}{4}=2$, więc $f(x)=2(x+1)(x-2)$."
+        },
+        {
+          "q": "$f(x)=3 x^{2} - 7 x + 2$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$x_1 =$",
+              "key": "1/3"
+            },
+            {
+              "type": "num",
+              "label": "$x_2 =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$\\Delta=49-24=25$, $x_1=\\frac{7-5}{6}=\\frac13$, $x_2=\\frac{7+5}{6}=2$, więc $f(x)=3\\left(x-\\frac13\\right)(x-2)$."
+        },
+        {
+          "q": "$f(x)=2 x^{2} - x - 6$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$x_1 =$",
+              "key": "-3/2"
+            },
+            {
+              "type": "num",
+              "label": "$x_2 =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$\\Delta=1+48=49$, $x_1=\\frac{1-7}{4}=-\\frac32$, $x_2=\\frac{1+7}{4}=2$, więc $f(x)=2\\left(x+\\frac32\\right)(x-2)$."
+        }
+      ]
+    },
+    {
+      "label": "Z postaci kanonicznej lub iloczynowej do ogólnej",
+      "prompt": "Zapisz funkcję w postaci ogólnej $f(x)=ax^2+bx+c$ i podaj $a$, $b$, $c$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$f(x)=2(x-1)^2-3$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-4"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "-1"
+            }
+          ],
+          "solution": "$2(x-1)^2-3=2(x^2-2x+1)-3=2x^2-4x-1$."
+        },
+        {
+          "q": "$f(x)=-(x+2)(x-4)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "8"
+            }
+          ],
+          "solution": "$-(x+2)(x-4)=-(x^2-2x-8)=-x^2+2x+8$."
+        },
+        {
+          "q": "$f(x)=3(x-1)(x+2)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "-6"
+            }
+          ],
+          "solution": "$3(x-1)(x+2)=3(x^2+x-2)=3x^2+3x-6$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania zamknięte",
+      "prompt": "Zaznacz poprawną odpowiedź.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Funkcja kwadratowa jest określona wzorem $f(x)=-2(x-3)^2+5$. Wierzchołek paraboli $y=f(x)$ ma współrzędne:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$(-3,\\,5)$",
+                "$(3,\\,5)$",
+                "$(3,\\,-5)$",
+                "$(-3,\\,-5)$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Postać kanoniczna $a(x-p)^2+q$ daje od razu $p=3$, $q=5$. Uwaga na znak: $(x-3)$ oznacza $p=+3$."
+        },
+        {
+          "q": "Postać kanoniczna funkcji $f(x)=x^2-4x+7$ to:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$f(x)=(x+2)^2+3$",
+                "$f(x)=(x-2)^2+7$",
+                "$f(x)=(x-2)^2+3$",
+                "$f(x)=(x-4)^2-9$"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "$p=\\frac{4}{2}=2$, $q=f(2)=4-8+7=3$. Sprawdzenie: $(x-2)^2+3=x^2-4x+7$."
+        },
+        {
+          "q": "Zbiór wartości funkcji $f(x)=-2(x-1)(x+3)$ jest równy:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$\\langle 8,+\\infty)$",
+                "$(-\\infty,8\\rangle$",
+                "$(-\\infty,-1\\rangle$",
+                "$\\langle -1,+\\infty)$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Miejsca zerowe $1$ i $-3$, więc $p=\\frac{1+(-3)}{2}=-1$. $q=f(-1)=-2\\cdot(-2)\\cdot2=8$. Ramiona skierowane w dół ($a=-2<0$), więc zbiór wartości to $(-\\infty,8\\rangle$."
+        },
+        {
+          "q": "Funkcja $f(x)=(x+1)^2-4$ jest rosnąca w przedziale:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$(-\\infty,-1\\rangle$",
+                "$\\langle 1,+\\infty)$",
+                "$\\langle -4,+\\infty)$",
+                "$\\langle -1,+\\infty)$"
+              ],
+              "key": 3
+            }
+          ],
+          "solution": "$a=1>0$, wierzchołek ma $p=-1$. Funkcja rośnie na prawo od wierzchołka: $\\langle -1,+\\infty)$."
+        },
+        {
+          "q": "Osią symetrii wykresu funkcji $f(x)=x^2-6x+1$ jest prosta o równaniu:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$x=-3$",
+                "$x=3$",
+                "$x=-6$",
+                "$x=1$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Oś symetrii to $x=p=\\frac{-b}{2a}=\\frac{6}{2}=3$."
+        }
+      ]
+    },
+    {
+      "label": "Miejsca zerowe",
+      "prompt": "Rozwiąż równanie. Gdy nie ma rozwiązań, wpisz <i>brak</i>.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^2-x-12=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-3",
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "x1 = 4 lub x2 = -3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "4",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=1+48=49$, $x=\\frac{1\\mp7}{2}$, czyli $x=-3$ lub $x=4$."
+        },
+        {
+          "q": "$x^2-6x+9=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "x = 3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3; 9",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x-3)^2=0$ (albo $\\Delta=0$), więc jedno rozwiązanie $x=3$."
+        },
+        {
+          "q": "$x^2+x+3=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [],
+              "tests": [
+                {
+                  "in": "brak",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=1-12=-11<0$, więc nie ma rozwiązań. Wpisz <i>brak</i>."
+        },
+        {
+          "q": "$2x^2-5x-3=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-1/2",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "3; -0,5",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=25+24=49$, $x=\\frac{5\\mp7}{4}$, czyli $x=-\\frac12$ lub $x=3$."
+        }
+      ]
+    },
+    {
+      "label": "Oś symetrii i punkt przecięcia z osią $Oy$",
+      "prompt": "Podaj równanie osi symetrii paraboli $y=f(x)$ oraz rzędną punktu, w którym wykres przecina oś $Oy$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$f(x)=x^2-8x+11$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "oś symetrii: $x =$",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$f(0) =$",
+              "key": "11"
+            }
+          ],
+          "solution": "$p=\\frac{8}{2}=4$, $f(0)=c=11$."
+        },
+        {
+          "q": "$f(x)=-2(x-1)(x+3)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "oś symetrii: $x =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$f(0) =$",
+              "key": "6"
+            }
+          ],
+          "solution": "Miejsca zerowe $1$ i $-3$, więc $p=\\frac{1+(-3)}{2}=-1$. $f(0)=-2\\cdot(-1)\\cdot3=6$."
+        },
+        {
+          "q": "$f(x)=2(x+1)^2-5$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "oś symetrii: $x =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$f(0) =$",
+              "key": "-3"
+            }
+          ],
+          "solution": "Z postaci kanonicznej $p=-1$. $f(0)=2\\cdot1-5=-3$."
+        }
+      ]
+    },
+    {
+      "label": "Symetria wykresu",
+      "prompt": "Jeśli $f(x_1)=f(x_2)$ i $x_1\\neq x_2$, to oś symetrii paraboli ma równanie $x=\\frac{x_1+x_2}{2}$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Funkcja kwadratowa $f$ spełnia warunek $f(-1)=f(5)$. Oś symetrii wykresu ma równanie $x=p$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            }
+          ],
+          "solution": "Punkty o tej samej wartości funkcji leżą symetrycznie względem osi: $p=\\frac{x_1+x_2}{2}=\\frac{-1+5}{2}=2$."
+        },
+        {
+          "q": "Funkcja kwadratowa $f$ spełnia warunek $f(-4)=f(2)$. Oś symetrii wykresu ma równanie $x=p$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-1"
+            }
+          ],
+          "solution": "$p=\\frac{-4+2}{2}=-1$."
+        },
+        {
+          "q": "Dla funkcji $f(x)=x^2+bx+c$ zachodzi $f(1)=f(7)$. Oblicz $b$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-8"
+            }
+          ],
+          "solution": "$p=\\frac{1+7}{2}=4$. Jednocześnie $p=\\frac{-b}{2a}=\\frac{-b}{2}$, więc $-\\frac b2=4$ i $b=-8$."
+        },
+        {
+          "q": "Dla funkcji $f(x)=-x^2+bx+c$ zachodzi $f(2)=f(8)$. Oblicz $b$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "10"
+            }
+          ],
+          "solution": "$p=\\frac{2+8}{2}=5$. Z drugiej strony $p=\\frac{-b}{2\\cdot(-1)}=\\frac b2$, więc $b=10$."
+        },
+        {
+          "q": "Parabola $y=f(x)$ przecina oś $Ox$ w punktach $(-3,0)$ i $(7,0)$. Podaj równanie osi symetrii $x=p$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            }
+          ],
+          "solution": "Miejsca zerowe leżą symetrycznie względem osi: $p=\\frac{-3+7}{2}=2$."
+        }
+      ]
+    },
+    {
+      "label": "Wyróżnik a liczba zer",
+      "prompt": "Wyznacz wartość parametru $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Funkcja $f(x)=x^2-6x+m$ ma dokładnie jedno miejsce zerowe. Oblicz $m$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m =$",
+              "key": "9"
+            }
+          ],
+          "solution": "$\\Delta=36-4m=0$, więc $m=9$. (Wtedy $f(x)=(x-3)^2$.)"
+        },
+        {
+          "q": "Funkcja $f(x)=x^2+mx+4$ ma dokładnie jedno miejsce zerowe. Podaj wszystkie takie $m$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m \\in$",
+              "key": [
+                "-4",
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "m = 4 lub m = -4",
+                  "expect": "ok"
+                },
+                {
+                  "in": "4",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=m^2-16=0$, więc $m=-4$ lub $m=4$."
+        },
+        {
+          "q": "Wierzchołek paraboli $y=x^2-2x+m$ leży w punkcie o rzędnej $-5$. Oblicz $m$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m =$",
+              "key": "-4"
+            }
+          ],
+          "solution": "$p=1$, $q=f(1)=1-2+m=m-1$. Warunek $m-1=-5$ daje $m=-4$."
+        }
+      ]
+    },
+    {
+      "label": "Zbiór wartości",
+      "prompt": "Podaj zbiór wartości funkcji. Przedziały wpisuj np. <code>(-inf; 5&gt;</code> albo <code>&lt;3; inf)</code>; koniec przy wierzchołku jest domknięty.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$f(x)=(x-2)^2+3$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "<3;inf)",
+              "tests": [
+                {
+                  "in": "<3, +inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wierzchołek $(2,3)$, ramiona w górę, więc $f(x)\\geq3$."
+        },
+        {
+          "q": "$f(x)=-2(x+1)^2+5$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "(-inf;5>",
+              "tests": [
+                {
+                  "in": "(-inf; 5]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;5)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wierzchołek $(-1,5)$, ramiona w dół, więc $f(x)\\leq5$."
+        },
+        {
+          "q": "$f(x)=x^2-6x+4$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "<-5;inf)",
+              "tests": [
+                {
+                  "in": "[-5; inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-5;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$p=3$, $q=9-18+4=-5$, ramiona w górę."
+        },
+        {
+          "q": "$f(x)=-x^2+4x$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "(-inf;4>",
+              "tests": [
+                {
+                  "in": "(-inf, 4>",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$p=2$, $q=-4+8=4$, ramiona w dół."
+        }
+      ]
+    },
+    {
+      "label": "Monotoniczność",
+      "prompt": "Podaj przedział, w którym funkcja jest rosnąca (malejąca), jak w poleceniu. Koniec przy wierzchołku zapisujemy jako domknięty, np. $\\langle 2,+\\infty)$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$f(x)=2(x-1)^2-4$, funkcja rosnąca",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "<1;inf)",
+              "tests": [
+                {
+                  "in": "[1, inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$p=1$, $a=2>0$: rośnie dla $x\\geq1$."
+        },
+        {
+          "q": "$f(x)=x^2+6x+1$, funkcja malejąca",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;-3>",
+              "tests": [
+                {
+                  "in": "(-inf; -3]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$p=-3$, $a=1>0$: maleje dla $x\\leq-3$."
+        },
+        {
+          "q": "$f(x)=-2x^2+8x-1$, funkcja rosnąca",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;2>",
+              "tests": [
+                {
+                  "in": "(-inf, 2]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$p=\\frac{-8}{-4}=2$, $a<0$: rośnie dla $x\\leq2$."
+        },
+        {
+          "q": "$f(x)=3(x-2)(x+4)$, funkcja malejąca",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;-1>",
+              "tests": [
+                {
+                  "in": "(-inf, -1]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;1>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Miejsca zerowe $2$ i $-4$, $p=-1$, $a=3>0$: maleje dla $x\\leq-1$."
+        }
+      ]
+    },
+    {
+      "label": "Odczytywanie z wykresu · wykres 1",
+      "prompt": "Na rysunku przedstawiono wykres funkcji kwadratowej $f$. Wszystkie potrzebne punkty leżą w węzłach siatki.<br><svg class='kt-fig' viewBox='0 0 307 336' role='img' aria-label='Wykres funkcji kwadratowej f'><path class='g' d='M18.0 18.0V318.0M51.3 18.0V318.0M84.7 18.0V318.0M118.0 18.0V318.0M151.3 18.0V318.0M184.7 18.0V318.0M218.0 18.0V318.0M251.3 18.0V318.0M284.7 18.0V318.0M18.0 318.0H284.7M18.0 284.7H284.7M18.0 251.3H284.7M18.0 218.0H284.7M18.0 184.7H284.7M18.0 151.3H284.7M18.0 118.0H284.7M18.0 84.7H284.7M18.0 51.3H284.7M18.0 18.0H284.7'/><path class='ax' d='M18.0 151.3H296.7M296.7 151.3l-7 -3.5M296.7 151.3l-7 3.5M118.0 318.0V6.0M118.0 6.0l-3.5 7M118.0 6.0l3.5 7'/><text x='18.0' y='164.3' text-anchor='middle'>−3</text><text x='51.3' y='164.3' text-anchor='middle'>−2</text><text x='84.7' y='164.3' text-anchor='middle'>−1</text><text x='151.3' y='164.3' text-anchor='middle'>1</text><text x='184.7' y='164.3' text-anchor='middle'>2</text><text x='218.0' y='164.3' text-anchor='middle'>3</text><text x='251.3' y='164.3' text-anchor='middle'>4</text><text x='284.7' y='164.3' text-anchor='middle'>5</text><text x='114.0' y='322.0' text-anchor='end'>−5</text><text x='114.0' y='288.7' text-anchor='end'>−4</text><text x='114.0' y='255.3' text-anchor='end'>−3</text><text x='114.0' y='222.0' text-anchor='end'>−2</text><text x='114.0' y='188.7' text-anchor='end'>−1</text><text x='114.0' y='122.0' text-anchor='end'>1</text><text x='114.0' y='88.7' text-anchor='end'>2</text><text x='114.0' y='55.3' text-anchor='end'>3</text><text x='114.0' y='22.0' text-anchor='end'>4</text><text x='114.0' y='164.3' text-anchor='end'>0</text><text x='296.7' y='144.3' text-anchor='end'>x</text><text x='125.0' y='12.0'>y</text><path class='c' d='M56.22 13.28L56.67 15.81L57.11 18.33L57.56 20.84L58.00 23.33L58.44 25.82L58.89 28.29L59.33 30.75L59.78 33.19L60.22 35.63L60.67 38.05L61.11 40.47L61.56 42.87L62.00 45.25L62.44 47.63L62.89 49.99L63.33 52.35L63.78 54.69L64.22 57.02L64.67 59.33L65.11 61.64L65.56 63.93L66.00 66.21L66.44 68.48L66.89 70.74L67.33 72.99L67.78 75.22L68.22 77.44L68.67 79.65L69.11 81.85L69.56 84.04L70.00 86.21L70.44 88.38L70.89 90.53L71.33 92.67L71.78 94.79L72.22 96.91L72.67 99.01L73.11 101.11L73.56 103.19L74.00 105.25L74.44 107.31L74.89 109.35L75.33 111.39L75.78 113.41L76.22 115.42L76.67 117.41L77.11 119.40L77.56 121.37L78.00 123.33L78.44 125.28L78.89 127.22L79.33 129.15L79.78 131.06L80.22 132.96L80.67 134.85L81.11 136.73L81.56 138.60L82.00 140.45L82.44 142.30L82.89 144.13L83.33 145.95L83.78 147.75L84.22 149.55L84.67 151.33L85.11 153.11L85.56 154.87L86.00 156.61L86.44 158.35L86.89 160.07L87.33 161.79L87.78 163.49L88.22 165.18L88.67 166.85L89.11 168.52L89.56 170.17L90.00 171.81L90.44 173.44L90.89 175.06L91.33 176.67L91.78 178.26L92.22 179.84L92.67 181.41L93.11 182.97L93.56 184.52L94.00 186.05L94.44 187.58L94.89 189.09L95.33 190.59L95.78 192.07L96.22 193.55L96.67 195.01L97.11 196.47L97.56 197.91L98.00 199.33L98.44 200.75L98.89 202.15L99.33 203.55L99.78 204.93L100.22 206.30L100.67 207.65L101.11 209.00L101.56 210.33L102.00 211.65L102.44 212.96L102.89 214.26L103.33 215.55L103.78 216.82L104.22 218.08L104.67 219.33L105.11 220.57L105.56 221.80L106.00 223.01L106.44 224.22L106.89 225.41L107.33 226.59L107.78 227.75L108.22 228.91L108.67 230.05L109.11 231.19L109.56 232.31L110.00 233.41L110.44 234.51L110.89 235.59L111.33 236.67L111.78 237.73L112.22 238.78L112.67 239.81L113.11 240.84L113.56 241.85L114.00 242.85L114.44 243.84L114.89 244.82L115.33 245.79L115.78 246.74L116.22 247.68L116.67 248.61L117.11 249.53L117.56 250.44L118.00 251.33L118.44 252.22L118.89 253.09L119.33 253.95L119.78 254.79L120.22 255.63L120.67 256.45L121.11 257.27L121.56 258.07L122.00 258.85L122.44 259.63L122.89 260.39L123.33 261.15L123.78 261.89L124.22 262.62L124.67 263.33L125.11 264.04L125.56 264.73L126.00 265.41L126.44 266.08L126.89 266.74L127.33 267.39L127.78 268.02L128.22 268.64L128.67 269.25L129.11 269.85L129.56 270.44L130.00 271.01L130.44 271.58L130.89 272.13L131.33 272.67L131.78 273.19L132.22 273.71L132.67 274.21L133.11 274.71L133.56 275.19L134.00 275.65L134.44 276.11L134.89 276.55L135.33 276.99L135.78 277.41L136.22 277.82L136.67 278.21L137.11 278.60L137.56 278.97L138.00 279.33L138.44 279.68L138.89 280.02L139.33 280.35L139.78 280.66L140.22 280.96L140.67 281.25L141.11 281.53L141.56 281.80L142.00 282.05L142.44 282.30L142.89 282.53L143.33 282.75L143.78 282.95L144.22 283.15L144.67 283.33L145.11 283.51L145.56 283.67L146.00 283.81L146.44 283.95L146.89 284.07L147.33 284.19L147.78 284.29L148.22 284.38L148.67 284.45L149.11 284.52L149.56 284.57L150.00 284.61L150.44 284.64L150.89 284.66L151.33 284.67L151.78 284.66L152.22 284.64L152.67 284.61L153.11 284.57L153.56 284.52L154.00 284.45L154.44 284.38L154.89 284.29L155.33 284.19L155.78 284.07L156.22 283.95L156.67 283.81L157.11 283.67L157.56 283.51L158.00 283.33L158.44 283.15L158.89 282.95L159.33 282.75L159.78 282.53L160.22 282.30L160.67 282.05L161.11 281.80L161.56 281.53L162.00 281.25L162.44 280.96L162.89 280.66L163.33 280.35L163.78 280.02L164.22 279.68L164.67 279.33L165.11 278.97L165.56 278.60L166.00 278.21L166.44 277.82L166.89 277.41L167.33 276.99L167.78 276.55L168.22 276.11L168.67 275.65L169.11 275.19L169.56 274.71L170.00 274.21L170.44 273.71L170.89 273.19L171.33 272.67L171.78 272.13L172.22 271.58L172.67 271.01L173.11 270.44L173.56 269.85L174.00 269.25L174.44 268.64L174.89 268.02L175.33 267.39L175.78 266.74L176.22 266.08L176.67 265.41L177.11 264.73L177.56 264.04L178.00 263.33L178.44 262.62L178.89 261.89L179.33 261.15L179.78 260.39L180.22 259.63L180.67 258.85L181.11 258.07L181.56 257.27L182.00 256.45L182.44 255.63L182.89 254.79L183.33 253.95L183.78 253.09L184.22 252.22L184.67 251.33L185.11 250.44L185.56 249.53L186.00 248.61L186.44 247.68L186.89 246.74L187.33 245.79L187.78 244.82L188.22 243.84L188.67 242.85L189.11 241.85L189.56 240.84L190.00 239.81L190.44 238.78L190.89 237.73L191.33 236.67L191.78 235.59L192.22 234.51L192.67 233.41L193.11 232.31L193.56 231.19L194.00 230.05L194.44 228.91L194.89 227.75L195.33 226.59L195.78 225.41L196.22 224.22L196.67 223.01L197.11 221.80L197.56 220.57L198.00 219.33L198.44 218.08L198.89 216.82L199.33 215.55L199.78 214.26L200.22 212.96L200.67 211.65L201.11 210.33L201.56 209.00L202.00 207.65L202.44 206.30L202.89 204.93L203.33 203.55L203.78 202.15L204.22 200.75L204.67 199.33L205.11 197.91L205.56 196.47L206.00 195.01L206.44 193.55L206.89 192.07L207.33 190.59L207.78 189.09L208.22 187.58L208.67 186.05L209.11 184.52L209.56 182.97L210.00 181.41L210.44 179.84L210.89 178.26L211.33 176.67L211.78 175.06L212.22 173.44L212.67 171.81L213.11 170.17L213.56 168.52L214.00 166.85L214.44 165.18L214.89 163.49L215.33 161.79L215.78 160.07L216.22 158.35L216.67 156.61L217.11 154.87L217.56 153.11L218.00 151.33L218.44 149.55L218.89 147.75L219.33 145.95L219.78 144.13L220.22 142.30L220.67 140.45L221.11 138.60L221.56 136.73L222.00 134.85L222.44 132.96L222.89 131.06L223.33 129.15L223.78 127.22L224.22 125.28L224.67 123.33L225.11 121.37L225.56 119.40L226.00 117.41L226.44 115.42L226.89 113.41L227.33 111.39L227.78 109.35L228.22 107.31L228.67 105.25L229.11 103.19L229.56 101.11L230.00 99.01L230.44 96.91L230.89 94.79L231.33 92.67L231.78 90.53L232.22 88.38L232.67 86.21L233.11 84.04L233.56 81.85L234.00 79.65L234.44 77.44L234.89 75.22L235.33 72.99L235.78 70.74L236.22 68.48L236.67 66.21L237.11 63.93L237.56 61.64L238.00 59.33L238.44 57.02L238.89 54.69L239.33 52.35L239.78 49.99L240.22 47.63L240.67 45.25L241.11 42.87L241.56 40.47L242.00 38.05L242.44 35.63L242.89 33.19L243.33 30.75L243.78 28.29L244.22 25.82L244.67 23.33L245.11 20.84L245.56 18.33L246.00 15.81L246.44 13.28'/><circle cx='84.7' cy='151.3' r='3.2' fill='currentColor'/><circle cx='218.0' cy='151.3' r='3.2' fill='currentColor'/><circle cx='151.3' cy='284.7' r='3.2' fill='currentColor'/><circle cx='118.0' cy='251.3' r='3.2' fill='currentColor'/></svg>",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "Podaj miejsca zerowe funkcji $f$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-1",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "x1 = 3; x2 = -1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres przecina oś $Ox$ w punktach $(-1,0)$ i $(3,0)$."
+        },
+        {
+          "q": "Podaj współrzędne wierzchołka paraboli.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-4"
+            }
+          ],
+          "solution": "Najniższy punkt wykresu to $(1,-4)$. Sprawdzenie: $p=\\frac{-1+3}{2}=1$."
+        },
+        {
+          "q": "Podaj $f(0)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f(0) =$",
+              "key": "-3"
+            }
+          ],
+          "solution": "Wykres przecina oś $Oy$ w punkcie $(0,-3)$."
+        },
+        {
+          "q": "Podaj przedział, w którym funkcja $f$ jest malejąca.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;1>",
+              "tests": [
+                {
+                  "in": "(-inf, 1]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;1)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Funkcja maleje na lewo od wierzchołka, dla $x\\leq1$."
+        },
+        {
+          "q": "Podaj zbiór argumentów, dla których $f(x)<0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-1;3)",
+              "tests": [
+                {
+                  "in": "(-1, 3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres leży poniżej osi $Ox$ między miejscami zerowymi."
+        },
+        {
+          "q": "Podaj zbiór argumentów, dla których $f(x)\\geq0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;-1> u <3;inf)",
+              "tests": [
+                {
+                  "in": "(-inf, -1] u [3, inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1) u (3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres leży na osi $Ox$ lub nad nią dla $x\\leq-1$ lub $x\\geq3$. Miejsca zerowe należą do zbioru, bo nierówność jest nieostra."
+        }
+      ]
+    },
+    {
+      "label": "Odczytywanie z wykresu · wykres 2",
+      "prompt": "Na rysunku przedstawiono wykres funkcji kwadratowej $f$.<br><svg class='kt-fig' viewBox='0 0 312 308' role='img' aria-label='Wykres funkcji kwadratowej f'><path class='g' d='M18.0 18.0V290.0M52.0 18.0V290.0M86.0 18.0V290.0M120.0 18.0V290.0M154.0 18.0V290.0M188.0 18.0V290.0M222.0 18.0V290.0M256.0 18.0V290.0M290.0 18.0V290.0M18.0 290.0H290.0M18.0 256.0H290.0M18.0 222.0H290.0M18.0 188.0H290.0M18.0 154.0H290.0M18.0 120.0H290.0M18.0 86.0H290.0M18.0 52.0H290.0M18.0 18.0H290.0'/><path class='ax' d='M18.0 188.0H302.0M302.0 188.0l-7 -3.5M302.0 188.0l-7 3.5M222.0 290.0V6.0M222.0 6.0l-3.5 7M222.0 6.0l3.5 7'/><text x='18.0' y='201.0' text-anchor='middle'>−6</text><text x='52.0' y='201.0' text-anchor='middle'>−5</text><text x='86.0' y='201.0' text-anchor='middle'>−4</text><text x='120.0' y='201.0' text-anchor='middle'>−3</text><text x='154.0' y='201.0' text-anchor='middle'>−2</text><text x='188.0' y='201.0' text-anchor='middle'>−1</text><text x='256.0' y='201.0' text-anchor='middle'>1</text><text x='290.0' y='201.0' text-anchor='middle'>2</text><text x='218.0' y='294.0' text-anchor='end'>−3</text><text x='218.0' y='260.0' text-anchor='end'>−2</text><text x='218.0' y='226.0' text-anchor='end'>−1</text><text x='218.0' y='158.0' text-anchor='end'>1</text><text x='218.0' y='124.0' text-anchor='end'>2</text><text x='218.0' y='90.0' text-anchor='end'>3</text><text x='218.0' y='56.0' text-anchor='end'>4</text><text x='218.0' y='22.0' text-anchor='end'>5</text><text x='218.0' y='201.0' text-anchor='end'>0</text><text x='302.0' y='181.0' text-anchor='end'>x</text><text x='229.0' y='12.0'>y</text><path class='c' d='M63.33 293.78L63.79 291.37L64.24 288.97L64.69 286.58L65.15 284.20L65.60 281.84L66.05 279.49L66.51 277.15L66.96 274.82L67.41 272.51L67.87 270.20L68.32 267.91L68.77 265.63L69.23 263.37L69.68 261.11L70.13 258.87L70.59 256.64L71.04 254.42L71.49 252.22L71.95 250.02L72.40 247.84L72.85 245.67L73.31 243.51L73.76 241.37L74.21 239.23L74.67 237.11L75.12 235.00L75.57 232.90L76.03 230.82L76.48 228.75L76.93 226.68L77.39 224.64L77.84 222.60L78.29 220.57L78.75 218.56L79.20 216.56L79.65 214.57L80.11 212.59L80.56 210.63L81.01 208.68L81.47 206.74L81.92 204.81L82.37 202.89L82.83 200.99L83.28 199.10L83.73 197.22L84.19 195.35L84.64 193.49L85.09 191.65L85.55 189.82L86.00 188.00L86.45 186.19L86.91 184.40L87.36 182.61L87.81 180.84L88.27 179.08L88.72 177.34L89.17 175.60L89.63 173.88L90.08 172.17L90.53 170.47L90.99 168.78L91.44 167.11L91.89 165.45L92.35 163.80L92.80 162.16L93.25 160.53L93.71 158.92L94.16 157.32L94.61 155.73L95.07 154.15L95.52 152.59L95.97 151.03L96.43 149.49L96.88 147.96L97.33 146.44L97.79 144.94L98.24 143.45L98.69 141.97L99.15 140.50L99.60 139.04L100.05 137.60L100.51 136.16L100.96 134.74L101.41 133.33L101.87 131.94L102.32 130.55L102.77 129.18L103.23 127.82L103.68 126.47L104.13 125.14L104.59 123.81L105.04 122.50L105.49 121.20L105.95 119.92L106.40 118.64L106.85 117.38L107.31 116.13L107.76 114.89L108.21 113.66L108.67 112.44L109.12 111.24L109.57 110.05L110.03 108.87L110.48 107.71L110.93 106.55L111.39 105.41L111.84 104.28L112.29 103.16L112.75 102.05L113.20 100.96L113.65 99.88L114.11 98.81L114.56 97.75L115.01 96.70L115.47 95.67L115.92 94.65L116.37 93.64L116.83 92.64L117.28 91.66L117.73 90.68L118.19 89.72L118.64 88.77L119.09 87.84L119.55 86.91L120.00 86.00L120.45 85.10L120.91 84.21L121.36 83.33L121.81 82.47L122.27 81.62L122.72 80.78L123.17 79.95L123.63 79.13L124.08 78.33L124.53 77.54L124.99 76.76L125.44 75.99L125.89 75.23L126.35 74.49L126.80 73.76L127.25 73.04L127.71 72.33L128.16 71.64L128.61 70.96L129.07 70.28L129.52 69.63L129.97 68.98L130.43 68.34L130.88 67.72L131.33 67.11L131.79 66.51L132.24 65.93L132.69 65.35L133.15 64.79L133.60 64.24L134.05 63.70L134.51 63.18L134.96 62.66L135.41 62.16L135.87 61.67L136.32 61.19L136.77 60.73L137.23 60.27L137.68 59.83L138.13 59.40L138.59 58.99L139.04 58.58L139.49 58.19L139.95 57.81L140.40 57.44L140.85 57.08L141.31 56.74L141.76 56.41L142.21 56.09L142.67 55.78L143.12 55.48L143.57 55.20L144.03 54.93L144.48 54.67L144.93 54.42L145.39 54.18L145.84 53.96L146.29 53.75L146.75 53.55L147.20 53.36L147.65 53.18L148.11 53.02L148.56 52.87L149.01 52.73L149.47 52.60L149.92 52.49L150.37 52.39L150.83 52.30L151.28 52.22L151.73 52.15L152.19 52.10L152.64 52.05L153.09 52.02L153.55 52.01L154.00 52.00L154.45 52.01L154.91 52.02L155.36 52.05L155.81 52.10L156.27 52.15L156.72 52.22L157.17 52.30L157.63 52.39L158.08 52.49L158.53 52.60L158.99 52.73L159.44 52.87L159.89 53.02L160.35 53.18L160.80 53.36L161.25 53.55L161.71 53.75L162.16 53.96L162.61 54.18L163.07 54.42L163.52 54.67L163.97 54.93L164.43 55.20L164.88 55.48L165.33 55.78L165.79 56.09L166.24 56.41L166.69 56.74L167.15 57.08L167.60 57.44L168.05 57.81L168.51 58.19L168.96 58.58L169.41 58.99L169.87 59.40L170.32 59.83L170.77 60.27L171.23 60.73L171.68 61.19L172.13 61.67L172.59 62.16L173.04 62.66L173.49 63.18L173.95 63.70L174.40 64.24L174.85 64.79L175.31 65.35L175.76 65.93L176.21 66.51L176.67 67.11L177.12 67.72L177.57 68.34L178.03 68.98L178.48 69.63L178.93 70.28L179.39 70.96L179.84 71.64L180.29 72.33L180.75 73.04L181.20 73.76L181.65 74.49L182.11 75.23L182.56 75.99L183.01 76.76L183.47 77.54L183.92 78.33L184.37 79.13L184.83 79.95L185.28 80.78L185.73 81.62L186.19 82.47L186.64 83.33L187.09 84.21L187.55 85.10L188.00 86.00L188.45 86.91L188.91 87.84L189.36 88.77L189.81 89.72L190.27 90.68L190.72 91.66L191.17 92.64L191.63 93.64L192.08 94.65L192.53 95.67L192.99 96.70L193.44 97.75L193.89 98.81L194.35 99.88L194.80 100.96L195.25 102.05L195.71 103.16L196.16 104.28L196.61 105.41L197.07 106.55L197.52 107.71L197.97 108.87L198.43 110.05L198.88 111.24L199.33 112.44L199.79 113.66L200.24 114.89L200.69 116.13L201.15 117.38L201.60 118.64L202.05 119.92L202.51 121.20L202.96 122.50L203.41 123.81L203.87 125.14L204.32 126.47L204.77 127.82L205.23 129.18L205.68 130.55L206.13 131.94L206.59 133.33L207.04 134.74L207.49 136.16L207.95 137.60L208.40 139.04L208.85 140.50L209.31 141.97L209.76 143.45L210.21 144.94L210.67 146.44L211.12 147.96L211.57 149.49L212.03 151.03L212.48 152.59L212.93 154.15L213.39 155.73L213.84 157.32L214.29 158.92L214.75 160.53L215.20 162.16L215.65 163.80L216.11 165.45L216.56 167.11L217.01 168.78L217.47 170.47L217.92 172.17L218.37 173.88L218.83 175.60L219.28 177.34L219.73 179.08L220.19 180.84L220.64 182.61L221.09 184.40L221.55 186.19L222.00 188.00L222.45 189.82L222.91 191.65L223.36 193.49L223.81 195.35L224.27 197.22L224.72 199.10L225.17 200.99L225.63 202.89L226.08 204.81L226.53 206.74L226.99 208.68L227.44 210.63L227.89 212.59L228.35 214.57L228.80 216.56L229.25 218.56L229.71 220.57L230.16 222.60L230.61 224.64L231.07 226.68L231.52 228.75L231.97 230.82L232.43 232.90L232.88 235.00L233.33 237.11L233.79 239.23L234.24 241.37L234.69 243.51L235.15 245.67L235.60 247.84L236.05 250.02L236.51 252.22L236.96 254.42L237.41 256.64L237.87 258.87L238.32 261.11L238.77 263.37L239.23 265.63L239.68 267.91L240.13 270.20L240.59 272.51L241.04 274.82L241.49 277.15L241.95 279.49L242.40 281.84L242.85 284.20L243.31 286.58L243.76 288.97L244.21 291.37L244.67 293.78'/><circle cx='86.0' cy='188.0' r='3.2' fill='currentColor'/><circle cx='222.0' cy='188.0' r='3.2' fill='currentColor'/><circle cx='154.0' cy='52.0' r='3.2' fill='currentColor'/><circle cx='120.0' cy='86.0' r='3.2' fill='currentColor'/><circle cx='188.0' cy='86.0' r='3.2' fill='currentColor'/></svg>",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "Podaj równanie osi symetrii wykresu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x =$",
+              "key": "-2"
+            }
+          ],
+          "solution": "Oś symetrii przechodzi przez wierzchołek: $x=-2$. (Środek między miejscami zerowymi: $\\frac{-4+0}{2}=-2$.)"
+        },
+        {
+          "q": "Podaj miejsca zerowe funkcji $f$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-4",
+                "0"
+              ],
+              "tests": [
+                {
+                  "in": "0; -4",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres przecina oś $Ox$ w $(-4,0)$ i $(0,0)$."
+        },
+        {
+          "q": "Podaj zbiór argumentów, dla których $f(x)>0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-4;0)",
+              "tests": [
+                {
+                  "in": "(-4, 0)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-4;0>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres leży nad osią $Ox$ między miejscami zerowymi."
+        },
+        {
+          "q": "Dla jakich argumentów $f(x)=3$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-3",
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "-1; -3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Na wysokości $y=3$ wykres ma punkty $(-3,3)$ i $(-1,3)$."
+        },
+        {
+          "q": "Podaj przedział, w którym funkcja $f$ jest rosnąca.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;-2>",
+              "tests": [
+                {
+                  "in": "(-inf, -2]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Funkcja rośnie na lewo od wierzchołka."
+        },
+        {
+          "q": "Podaj zbiór argumentów, dla których $f(x)\\leq0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;-4> u <0;inf)",
+              "tests": [
+                {
+                  "in": "(-inf,-4] u [0,inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-4) u (0;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres leży na osi $Ox$ lub pod nią dla $x\\leq-4$ lub $x\\geq0$."
+        }
+      ]
+    },
+    {
+      "label": "Znaki współczynników · wykres 1",
+      "prompt": "Na rysunku przedstawiono wykres funkcji $f(x)=ax^2+bx+c$. Określ znaki współczynników $a$, $b$, $c$ oraz wyróżnika $\\Delta$.<br><svg class='kt-fig' viewBox='0 0 312 308' role='img' aria-label='Wykres funkcji f'><path class='g' d='M18.0 18.0V290.0M52.0 18.0V290.0M86.0 18.0V290.0M120.0 18.0V290.0M154.0 18.0V290.0M188.0 18.0V290.0M222.0 18.0V290.0M256.0 18.0V290.0M290.0 18.0V290.0M18.0 290.0H290.0M18.0 256.0H290.0M18.0 222.0H290.0M18.0 188.0H290.0M18.0 154.0H290.0M18.0 120.0H290.0M18.0 86.0H290.0M18.0 52.0H290.0M18.0 18.0H290.0'/><path class='ax' d='M18.0 188.0H302.0M302.0 188.0l-7 -3.5M302.0 188.0l-7 3.5M120.0 290.0V6.0M120.0 6.0l-3.5 7M120.0 6.0l3.5 7'/><text x='18.0' y='201.0' text-anchor='middle'>−3</text><text x='52.0' y='201.0' text-anchor='middle'>−2</text><text x='86.0' y='201.0' text-anchor='middle'>−1</text><text x='154.0' y='201.0' text-anchor='middle'>1</text><text x='188.0' y='201.0' text-anchor='middle'>2</text><text x='222.0' y='201.0' text-anchor='middle'>3</text><text x='256.0' y='201.0' text-anchor='middle'>4</text><text x='290.0' y='201.0' text-anchor='middle'>5</text><text x='116.0' y='294.0' text-anchor='end'>−3</text><text x='116.0' y='260.0' text-anchor='end'>−2</text><text x='116.0' y='226.0' text-anchor='end'>−1</text><text x='116.0' y='158.0' text-anchor='end'>1</text><text x='116.0' y='124.0' text-anchor='end'>2</text><text x='116.0' y='90.0' text-anchor='end'>3</text><text x='116.0' y='56.0' text-anchor='end'>4</text><text x='116.0' y='22.0' text-anchor='end'>5</text><text x='116.0' y='201.0' text-anchor='end'>0</text><text x='302.0' y='181.0' text-anchor='end'>x</text><text x='127.0' y='12.0'>y</text><path class='c' d='M63.33 293.78L63.79 291.37L64.24 288.97L64.69 286.58L65.15 284.20L65.60 281.84L66.05 279.49L66.51 277.15L66.96 274.82L67.41 272.51L67.87 270.20L68.32 267.91L68.77 265.63L69.23 263.37L69.68 261.11L70.13 258.87L70.59 256.64L71.04 254.42L71.49 252.22L71.95 250.02L72.40 247.84L72.85 245.67L73.31 243.51L73.76 241.37L74.21 239.23L74.67 237.11L75.12 235.00L75.57 232.90L76.03 230.82L76.48 228.75L76.93 226.68L77.39 224.64L77.84 222.60L78.29 220.57L78.75 218.56L79.20 216.56L79.65 214.57L80.11 212.59L80.56 210.63L81.01 208.68L81.47 206.74L81.92 204.81L82.37 202.89L82.83 200.99L83.28 199.10L83.73 197.22L84.19 195.35L84.64 193.49L85.09 191.65L85.55 189.82L86.00 188.00L86.45 186.19L86.91 184.40L87.36 182.61L87.81 180.84L88.27 179.08L88.72 177.34L89.17 175.60L89.63 173.88L90.08 172.17L90.53 170.47L90.99 168.78L91.44 167.11L91.89 165.45L92.35 163.80L92.80 162.16L93.25 160.53L93.71 158.92L94.16 157.32L94.61 155.73L95.07 154.15L95.52 152.59L95.97 151.03L96.43 149.49L96.88 147.96L97.33 146.44L97.79 144.94L98.24 143.45L98.69 141.97L99.15 140.50L99.60 139.04L100.05 137.60L100.51 136.16L100.96 134.74L101.41 133.33L101.87 131.94L102.32 130.55L102.77 129.18L103.23 127.82L103.68 126.47L104.13 125.14L104.59 123.81L105.04 122.50L105.49 121.20L105.95 119.92L106.40 118.64L106.85 117.38L107.31 116.13L107.76 114.89L108.21 113.66L108.67 112.44L109.12 111.24L109.57 110.05L110.03 108.87L110.48 107.71L110.93 106.55L111.39 105.41L111.84 104.28L112.29 103.16L112.75 102.05L113.20 100.96L113.65 99.88L114.11 98.81L114.56 97.75L115.01 96.70L115.47 95.67L115.92 94.65L116.37 93.64L116.83 92.64L117.28 91.66L117.73 90.68L118.19 89.72L118.64 88.77L119.09 87.84L119.55 86.91L120.00 86.00L120.45 85.10L120.91 84.21L121.36 83.33L121.81 82.47L122.27 81.62L122.72 80.78L123.17 79.95L123.63 79.13L124.08 78.33L124.53 77.54L124.99 76.76L125.44 75.99L125.89 75.23L126.35 74.49L126.80 73.76L127.25 73.04L127.71 72.33L128.16 71.64L128.61 70.96L129.07 70.28L129.52 69.63L129.97 68.98L130.43 68.34L130.88 67.72L131.33 67.11L131.79 66.51L132.24 65.93L132.69 65.35L133.15 64.79L133.60 64.24L134.05 63.70L134.51 63.18L134.96 62.66L135.41 62.16L135.87 61.67L136.32 61.19L136.77 60.73L137.23 60.27L137.68 59.83L138.13 59.40L138.59 58.99L139.04 58.58L139.49 58.19L139.95 57.81L140.40 57.44L140.85 57.08L141.31 56.74L141.76 56.41L142.21 56.09L142.67 55.78L143.12 55.48L143.57 55.20L144.03 54.93L144.48 54.67L144.93 54.42L145.39 54.18L145.84 53.96L146.29 53.75L146.75 53.55L147.20 53.36L147.65 53.18L148.11 53.02L148.56 52.87L149.01 52.73L149.47 52.60L149.92 52.49L150.37 52.39L150.83 52.30L151.28 52.22L151.73 52.15L152.19 52.10L152.64 52.05L153.09 52.02L153.55 52.01L154.00 52.00L154.45 52.01L154.91 52.02L155.36 52.05L155.81 52.10L156.27 52.15L156.72 52.22L157.17 52.30L157.63 52.39L158.08 52.49L158.53 52.60L158.99 52.73L159.44 52.87L159.89 53.02L160.35 53.18L160.80 53.36L161.25 53.55L161.71 53.75L162.16 53.96L162.61 54.18L163.07 54.42L163.52 54.67L163.97 54.93L164.43 55.20L164.88 55.48L165.33 55.78L165.79 56.09L166.24 56.41L166.69 56.74L167.15 57.08L167.60 57.44L168.05 57.81L168.51 58.19L168.96 58.58L169.41 58.99L169.87 59.40L170.32 59.83L170.77 60.27L171.23 60.73L171.68 61.19L172.13 61.67L172.59 62.16L173.04 62.66L173.49 63.18L173.95 63.70L174.40 64.24L174.85 64.79L175.31 65.35L175.76 65.93L176.21 66.51L176.67 67.11L177.12 67.72L177.57 68.34L178.03 68.98L178.48 69.63L178.93 70.28L179.39 70.96L179.84 71.64L180.29 72.33L180.75 73.04L181.20 73.76L181.65 74.49L182.11 75.23L182.56 75.99L183.01 76.76L183.47 77.54L183.92 78.33L184.37 79.13L184.83 79.95L185.28 80.78L185.73 81.62L186.19 82.47L186.64 83.33L187.09 84.21L187.55 85.10L188.00 86.00L188.45 86.91L188.91 87.84L189.36 88.77L189.81 89.72L190.27 90.68L190.72 91.66L191.17 92.64L191.63 93.64L192.08 94.65L192.53 95.67L192.99 96.70L193.44 97.75L193.89 98.81L194.35 99.88L194.80 100.96L195.25 102.05L195.71 103.16L196.16 104.28L196.61 105.41L197.07 106.55L197.52 107.71L197.97 108.87L198.43 110.05L198.88 111.24L199.33 112.44L199.79 113.66L200.24 114.89L200.69 116.13L201.15 117.38L201.60 118.64L202.05 119.92L202.51 121.20L202.96 122.50L203.41 123.81L203.87 125.14L204.32 126.47L204.77 127.82L205.23 129.18L205.68 130.55L206.13 131.94L206.59 133.33L207.04 134.74L207.49 136.16L207.95 137.60L208.40 139.04L208.85 140.50L209.31 141.97L209.76 143.45L210.21 144.94L210.67 146.44L211.12 147.96L211.57 149.49L212.03 151.03L212.48 152.59L212.93 154.15L213.39 155.73L213.84 157.32L214.29 158.92L214.75 160.53L215.20 162.16L215.65 163.80L216.11 165.45L216.56 167.11L217.01 168.78L217.47 170.47L217.92 172.17L218.37 173.88L218.83 175.60L219.28 177.34L219.73 179.08L220.19 180.84L220.64 182.61L221.09 184.40L221.55 186.19L222.00 188.00L222.45 189.82L222.91 191.65L223.36 193.49L223.81 195.35L224.27 197.22L224.72 199.10L225.17 200.99L225.63 202.89L226.08 204.81L226.53 206.74L226.99 208.68L227.44 210.63L227.89 212.59L228.35 214.57L228.80 216.56L229.25 218.56L229.71 220.57L230.16 222.60L230.61 224.64L231.07 226.68L231.52 228.75L231.97 230.82L232.43 232.90L232.88 235.00L233.33 237.11L233.79 239.23L234.24 241.37L234.69 243.51L235.15 245.67L235.60 247.84L236.05 250.02L236.51 252.22L236.96 254.42L237.41 256.64L237.87 258.87L238.32 261.11L238.77 263.37L239.23 265.63L239.68 267.91L240.13 270.20L240.59 272.51L241.04 274.82L241.49 277.15L241.95 279.49L242.40 281.84L242.85 284.20L243.31 286.58L243.76 288.97L244.21 291.37L244.67 293.78'/><circle cx='86.0' cy='188.0' r='3.2' fill='currentColor'/><circle cx='222.0' cy='188.0' r='3.2' fill='currentColor'/><circle cx='154.0' cy='52.0' r='3.2' fill='currentColor'/><circle cx='120.0' cy='86.0' r='3.2' fill='currentColor'/></svg>",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "Znak $a$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 0,
+              "label": "$a$:"
+            }
+          ],
+          "solution": "Ramiona w dół, więc $a<0$."
+        },
+        {
+          "q": "Znak $b$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 2,
+              "label": "$b$:"
+            }
+          ],
+          "solution": "$p=1>0$ i $p=\\frac{-b}{2a}$. Skoro $a<0$ i $p>0$, to $b=-2ap>0$."
+        },
+        {
+          "q": "Znak $c$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 2,
+              "label": "$c$:"
+            }
+          ],
+          "solution": "$c=f(0)$ to rzędna punktu przecięcia z osią $Oy$: $c=3>0$."
+        },
+        {
+          "q": "Znak $\\Delta$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 2,
+              "label": "$\\Delta$:"
+            }
+          ],
+          "solution": "Wykres przecina oś $Ox$ w dwóch punktach, więc $\\Delta>0$."
+        }
+      ]
+    },
+    {
+      "label": "Znaki współczynników · wykres 2",
+      "prompt": "Na rysunku przedstawiono wykres funkcji $f(x)=ax^2+bx+c$. Określ znaki współczynników $a$, $b$, $c$ oraz wyróżnika $\\Delta$.<br><svg class='kt-fig' viewBox='0 0 312 308' role='img' aria-label='Wykres funkcji f'><path class='g' d='M18.0 18.0V290.0M52.0 18.0V290.0M86.0 18.0V290.0M120.0 18.0V290.0M154.0 18.0V290.0M188.0 18.0V290.0M222.0 18.0V290.0M256.0 18.0V290.0M290.0 18.0V290.0M18.0 290.0H290.0M18.0 256.0H290.0M18.0 222.0H290.0M18.0 188.0H290.0M18.0 154.0H290.0M18.0 120.0H290.0M18.0 86.0H290.0M18.0 52.0H290.0M18.0 18.0H290.0'/><path class='ax' d='M18.0 222.0H302.0M302.0 222.0l-7 -3.5M302.0 222.0l-7 3.5M86.0 290.0V6.0M86.0 6.0l-3.5 7M86.0 6.0l3.5 7'/><text x='18.0' y='235.0' text-anchor='middle'>−2</text><text x='52.0' y='235.0' text-anchor='middle'>−1</text><text x='120.0' y='235.0' text-anchor='middle'>1</text><text x='154.0' y='235.0' text-anchor='middle'>2</text><text x='188.0' y='235.0' text-anchor='middle'>3</text><text x='222.0' y='235.0' text-anchor='middle'>4</text><text x='256.0' y='235.0' text-anchor='middle'>5</text><text x='290.0' y='235.0' text-anchor='middle'>6</text><text x='82.0' y='294.0' text-anchor='end'>−2</text><text x='82.0' y='260.0' text-anchor='end'>−1</text><text x='82.0' y='192.0' text-anchor='end'>1</text><text x='82.0' y='158.0' text-anchor='end'>2</text><text x='82.0' y='124.0' text-anchor='end'>3</text><text x='82.0' y='90.0' text-anchor='end'>4</text><text x='82.0' y='56.0' text-anchor='end'>5</text><text x='82.0' y='22.0' text-anchor='end'>6</text><text x='82.0' y='235.0' text-anchor='end'>0</text><text x='302.0' y='215.0' text-anchor='end'>x</text><text x='93.0' y='12.0'>y</text><path class='c' d='M69.68 12.89L70.13 15.13L70.59 17.36L71.04 19.58L71.49 21.78L71.95 23.98L72.40 26.16L72.85 28.33L73.31 30.49L73.76 32.63L74.21 34.77L74.67 36.89L75.12 39.00L75.57 41.10L76.03 43.18L76.48 45.25L76.93 47.32L77.39 49.36L77.84 51.40L78.29 53.43L78.75 55.44L79.20 57.44L79.65 59.43L80.11 61.41L80.56 63.37L81.01 65.32L81.47 67.26L81.92 69.19L82.37 71.11L82.83 73.01L83.28 74.90L83.73 76.78L84.19 78.65L84.64 80.51L85.09 82.35L85.55 84.18L86.00 86.00L86.45 87.81L86.91 89.60L87.36 91.39L87.81 93.16L88.27 94.92L88.72 96.66L89.17 98.40L89.63 100.12L90.08 101.83L90.53 103.53L90.99 105.22L91.44 106.89L91.89 108.55L92.35 110.20L92.80 111.84L93.25 113.47L93.71 115.08L94.16 116.68L94.61 118.27L95.07 119.85L95.52 121.41L95.97 122.97L96.43 124.51L96.88 126.04L97.33 127.56L97.79 129.06L98.24 130.55L98.69 132.03L99.15 133.50L99.60 134.96L100.05 136.40L100.51 137.84L100.96 139.26L101.41 140.67L101.87 142.06L102.32 143.45L102.77 144.82L103.23 146.18L103.68 147.53L104.13 148.86L104.59 150.19L105.04 151.50L105.49 152.80L105.95 154.08L106.40 155.36L106.85 156.62L107.31 157.87L107.76 159.11L108.21 160.34L108.67 161.56L109.12 162.76L109.57 163.95L110.03 165.13L110.48 166.29L110.93 167.45L111.39 168.59L111.84 169.72L112.29 170.84L112.75 171.95L113.20 173.04L113.65 174.12L114.11 175.19L114.56 176.25L115.01 177.30L115.47 178.33L115.92 179.35L116.37 180.36L116.83 181.36L117.28 182.34L117.73 183.32L118.19 184.28L118.64 185.23L119.09 186.16L119.55 187.09L120.00 188.00L120.45 188.90L120.91 189.79L121.36 190.67L121.81 191.53L122.27 192.38L122.72 193.22L123.17 194.05L123.63 194.87L124.08 195.67L124.53 196.46L124.99 197.24L125.44 198.01L125.89 198.77L126.35 199.51L126.80 200.24L127.25 200.96L127.71 201.67L128.16 202.36L128.61 203.04L129.07 203.72L129.52 204.37L129.97 205.02L130.43 205.66L130.88 206.28L131.33 206.89L131.79 207.49L132.24 208.07L132.69 208.65L133.15 209.21L133.60 209.76L134.05 210.30L134.51 210.82L134.96 211.34L135.41 211.84L135.87 212.33L136.32 212.81L136.77 213.27L137.23 213.73L137.68 214.17L138.13 214.60L138.59 215.01L139.04 215.42L139.49 215.81L139.95 216.19L140.40 216.56L140.85 216.92L141.31 217.26L141.76 217.59L142.21 217.91L142.67 218.22L143.12 218.52L143.57 218.80L144.03 219.07L144.48 219.33L144.93 219.58L145.39 219.82L145.84 220.04L146.29 220.25L146.75 220.45L147.20 220.64L147.65 220.82L148.11 220.98L148.56 221.13L149.01 221.27L149.47 221.40L149.92 221.51L150.37 221.61L150.83 221.70L151.28 221.78L151.73 221.85L152.19 221.90L152.64 221.95L153.09 221.98L153.55 221.99L154.00 222.00L154.45 221.99L154.91 221.98L155.36 221.95L155.81 221.90L156.27 221.85L156.72 221.78L157.17 221.70L157.63 221.61L158.08 221.51L158.53 221.40L158.99 221.27L159.44 221.13L159.89 220.98L160.35 220.82L160.80 220.64L161.25 220.45L161.71 220.25L162.16 220.04L162.61 219.82L163.07 219.58L163.52 219.33L163.97 219.07L164.43 218.80L164.88 218.52L165.33 218.22L165.79 217.91L166.24 217.59L166.69 217.26L167.15 216.92L167.60 216.56L168.05 216.19L168.51 215.81L168.96 215.42L169.41 215.01L169.87 214.60L170.32 214.17L170.77 213.73L171.23 213.27L171.68 212.81L172.13 212.33L172.59 211.84L173.04 211.34L173.49 210.82L173.95 210.30L174.40 209.76L174.85 209.21L175.31 208.65L175.76 208.07L176.21 207.49L176.67 206.89L177.12 206.28L177.57 205.66L178.03 205.02L178.48 204.37L178.93 203.72L179.39 203.04L179.84 202.36L180.29 201.67L180.75 200.96L181.20 200.24L181.65 199.51L182.11 198.77L182.56 198.01L183.01 197.24L183.47 196.46L183.92 195.67L184.37 194.87L184.83 194.05L185.28 193.22L185.73 192.38L186.19 191.53L186.64 190.67L187.09 189.79L187.55 188.90L188.00 188.00L188.45 187.09L188.91 186.16L189.36 185.23L189.81 184.28L190.27 183.32L190.72 182.34L191.17 181.36L191.63 180.36L192.08 179.35L192.53 178.33L192.99 177.30L193.44 176.25L193.89 175.19L194.35 174.12L194.80 173.04L195.25 171.95L195.71 170.84L196.16 169.72L196.61 168.59L197.07 167.45L197.52 166.29L197.97 165.13L198.43 163.95L198.88 162.76L199.33 161.56L199.79 160.34L200.24 159.11L200.69 157.87L201.15 156.62L201.60 155.36L202.05 154.08L202.51 152.80L202.96 151.50L203.41 150.19L203.87 148.86L204.32 147.53L204.77 146.18L205.23 144.82L205.68 143.45L206.13 142.06L206.59 140.67L207.04 139.26L207.49 137.84L207.95 136.40L208.40 134.96L208.85 133.50L209.31 132.03L209.76 130.55L210.21 129.06L210.67 127.56L211.12 126.04L211.57 124.51L212.03 122.97L212.48 121.41L212.93 119.85L213.39 118.27L213.84 116.68L214.29 115.08L214.75 113.47L215.20 111.84L215.65 110.20L216.11 108.55L216.56 106.89L217.01 105.22L217.47 103.53L217.92 101.83L218.37 100.12L218.83 98.40L219.28 96.66L219.73 94.92L220.19 93.16L220.64 91.39L221.09 89.60L221.55 87.81L222.00 86.00L222.45 84.18L222.91 82.35L223.36 80.51L223.81 78.65L224.27 76.78L224.72 74.90L225.17 73.01L225.63 71.11L226.08 69.19L226.53 67.26L226.99 65.32L227.44 63.37L227.89 61.41L228.35 59.43L228.80 57.44L229.25 55.44L229.71 53.43L230.16 51.40L230.61 49.36L231.07 47.32L231.52 45.25L231.97 43.18L232.43 41.10L232.88 39.00L233.33 36.89L233.79 34.77L234.24 32.63L234.69 30.49L235.15 28.33L235.60 26.16L236.05 23.98L236.51 21.78L236.96 19.58L237.41 17.36L237.87 15.13L238.32 12.89'/><circle cx='154.0' cy='222.0' r='3.2' fill='currentColor'/><circle cx='86.0' cy='86.0' r='3.2' fill='currentColor'/><circle cx='222.0' cy='86.0' r='3.2' fill='currentColor'/></svg>",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "Znak $a$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 2,
+              "label": "$a$:"
+            }
+          ],
+          "solution": "Ramiona w górę, więc $a>0$."
+        },
+        {
+          "q": "Znak $b$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 0,
+              "label": "$b$:"
+            }
+          ],
+          "solution": "$p=2>0$, $a>0$, więc $b=-2ap<0$."
+        },
+        {
+          "q": "Znak $c$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 2,
+              "label": "$c$:"
+            }
+          ],
+          "solution": "Wykres przecina oś $Oy$ w punkcie $(0,4)$, więc $c=4>0$."
+        },
+        {
+          "q": "Znak $\\Delta$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$<0$",
+                "$=0$",
+                "$>0$"
+              ],
+              "key": 1,
+              "label": "$\\Delta$:"
+            }
+          ],
+          "solution": "Wierzchołek leży na osi $Ox$, czyli jest jedno miejsce zerowe: $\\Delta=0$."
+        }
+      ]
+    },
+    {
+      "label": "Przesunięcie wykresu o wektor $[p,q]$",
+      "prompt": "Wykres $y=a(x-p)^2+q$ powstaje z wykresu $y=ax^2$ przez przesunięcie o wektor $[p,q]$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wykres funkcji $y=2x^2$ przesunięto o wektor $[3,-1]$. Podaj współrzędne wierzchołka otrzymanej paraboli.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-1"
+            }
+          ],
+          "solution": "Wierzchołek $(0,0)$ przesuwa się o wektor $[3,-1]$ do punktu $(3,-1)$. Wzór: $y=2(x-3)^2-1$."
+        },
+        {
+          "q": "Wykres funkcji $y=-x^2$ przesunięto o pewien wektor $[p,q]$ i otrzymano wykres funkcji $y=-(x+2)^2+5$. Podaj współrzędne wektora.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "5"
+            }
+          ],
+          "solution": "Wzór $y=-(x-p)^2+q$, a $-(x+2)^2=-(x-(-2))^2$, więc $p=-2$, $q=5$: przesunięcie o $2$ w lewo i o $5$ w górę."
+        },
+        {
+          "q": "Wierzchołkiem paraboli $y=(x-1)^2+2$ jest punkt $(1,2)$. Parabolę przesunięto o wektor $[3,-4]$. Podaj współrzędne nowego wierzchołka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-2"
+            }
+          ],
+          "solution": "$(1+3,\\;2+(-4))=(4,-2)$. Nowy wzór: $y=(x-4)^2-2$."
+        },
+        {
+          "q": "Wykres funkcji $y=x^2$ przesunięto o 2 jednostki w lewo i o 3 jednostki w górę. Wzór otrzymanej funkcji to:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$y=(x-2)^2+3$",
+                "$y=(x+2)^2-3$",
+                "$y=(x+2)^2+3$",
+                "$y=(x-2)^2-3$"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "Przesunięcie w lewo o $2$ to $p=-2$, więc $(x-(-2))^2=(x+2)^2$; w górę o $3$ to $q=3$. Wzór: $y=(x+2)^2+3$."
+        }
+      ]
+    },
+    {
+      "label": "Przesunięcie · odczyt z rysunku",
+      "prompt": "Na rysunku linią przerywaną narysowano wykres $y=x^2$, a linią ciągłą wykres funkcji $g$, otrzymany przez przesunięcie.<br><svg class='kt-fig' viewBox='0 0 373 336' role='img' aria-label='Wykresy y=x^2 (linia przerywana) i funkcji g'><path class='g' d='M18.0 18.0V318.0M51.3 18.0V318.0M84.7 18.0V318.0M118.0 18.0V318.0M151.3 18.0V318.0M184.7 18.0V318.0M218.0 18.0V318.0M251.3 18.0V318.0M284.7 18.0V318.0M318.0 18.0V318.0M351.3 18.0V318.0M18.0 318.0H351.3M18.0 284.7H351.3M18.0 251.3H351.3M18.0 218.0H351.3M18.0 184.7H351.3M18.0 151.3H351.3M18.0 118.0H351.3M18.0 84.7H351.3M18.0 51.3H351.3M18.0 18.0H351.3'/><path class='ax' d='M18.0 218.0H363.3M363.3 218.0l-7 -3.5M363.3 218.0l-7 3.5M251.3 318.0V6.0M251.3 6.0l-3.5 7M251.3 6.0l3.5 7'/><text x='18.0' y='231.0' text-anchor='middle'>−7</text><text x='51.3' y='231.0' text-anchor='middle'>−6</text><text x='84.7' y='231.0' text-anchor='middle'>−5</text><text x='118.0' y='231.0' text-anchor='middle'>−4</text><text x='151.3' y='231.0' text-anchor='middle'>−3</text><text x='184.7' y='231.0' text-anchor='middle'>−2</text><text x='218.0' y='231.0' text-anchor='middle'>−1</text><text x='284.7' y='231.0' text-anchor='middle'>1</text><text x='318.0' y='231.0' text-anchor='middle'>2</text><text x='351.3' y='231.0' text-anchor='middle'>3</text><text x='247.3' y='322.0' text-anchor='end'>−3</text><text x='247.3' y='288.7' text-anchor='end'>−2</text><text x='247.3' y='255.3' text-anchor='end'>−1</text><text x='247.3' y='188.7' text-anchor='end'>1</text><text x='247.3' y='155.3' text-anchor='end'>2</text><text x='247.3' y='122.0' text-anchor='end'>3</text><text x='247.3' y='88.7' text-anchor='end'>4</text><text x='247.3' y='55.3' text-anchor='end'>5</text><text x='247.3' y='22.0' text-anchor='end'>6</text><text x='247.3' y='231.0' text-anchor='end'>0</text><text x='363.3' y='211.0' text-anchor='end'>x</text><text x='258.3' y='12.0'>y</text><path class='c' stroke-dasharray='6 4' d='M168.56 12.44L169.11 15.19L169.67 17.92L170.22 20.63L170.78 23.32L171.33 26.00L171.89 28.66L172.44 31.30L173.00 33.92L173.56 36.52L174.11 39.10L174.67 41.67L175.22 44.21L175.78 46.74L176.33 49.25L176.89 51.74L177.44 54.21L178.00 56.67L178.56 59.10L179.11 61.52L179.67 63.92L180.22 66.30L180.78 68.66L181.33 71.00L181.89 73.32L182.44 75.63L183.00 77.92L183.56 80.19L184.11 82.44L184.67 84.67L185.22 86.88L185.78 89.07L186.33 91.25L186.89 93.41L187.44 95.55L188.00 97.67L188.56 99.77L189.11 101.85L189.67 103.92L190.22 105.96L190.78 107.99L191.33 110.00L191.89 111.99L192.44 113.96L193.00 115.92L193.56 117.85L194.11 119.77L194.67 121.67L195.22 123.55L195.78 125.41L196.33 127.25L196.89 129.07L197.44 130.88L198.00 132.67L198.56 134.44L199.11 136.19L199.67 137.92L200.22 139.63L200.78 141.32L201.33 143.00L201.89 144.66L202.44 146.30L203.00 147.92L203.56 149.52L204.11 151.10L204.67 152.67L205.22 154.21L205.78 155.74L206.33 157.25L206.89 158.74L207.44 160.21L208.00 161.67L208.56 163.10L209.11 164.52L209.67 165.92L210.22 167.30L210.78 168.66L211.33 170.00L211.89 171.32L212.44 172.63L213.00 173.92L213.56 175.19L214.11 176.44L214.67 177.67L215.22 178.88L215.78 180.07L216.33 181.25L216.89 182.41L217.44 183.55L218.00 184.67L218.56 185.77L219.11 186.85L219.67 187.92L220.22 188.96L220.78 189.99L221.33 191.00L221.89 191.99L222.44 192.96L223.00 193.92L223.56 194.85L224.11 195.77L224.67 196.67L225.22 197.55L225.78 198.41L226.33 199.25L226.89 200.07L227.44 200.88L228.00 201.67L228.56 202.44L229.11 203.19L229.67 203.92L230.22 204.63L230.78 205.32L231.33 206.00L231.89 206.66L232.44 207.30L233.00 207.92L233.56 208.52L234.11 209.10L234.67 209.67L235.22 210.21L235.78 210.74L236.33 211.25L236.89 211.74L237.44 212.21L238.00 212.67L238.56 213.10L239.11 213.52L239.67 213.92L240.22 214.30L240.78 214.66L241.33 215.00L241.89 215.32L242.44 215.63L243.00 215.92L243.56 216.19L244.11 216.44L244.67 216.67L245.22 216.88L245.78 217.07L246.33 217.25L246.89 217.41L247.44 217.55L248.00 217.67L248.56 217.77L249.11 217.85L249.67 217.92L250.22 217.96L250.78 217.99L251.33 218.00L251.89 217.99L252.44 217.96L253.00 217.92L253.56 217.85L254.11 217.77L254.67 217.67L255.22 217.55L255.78 217.41L256.33 217.25L256.89 217.07L257.44 216.88L258.00 216.67L258.56 216.44L259.11 216.19L259.67 215.92L260.22 215.63L260.78 215.32L261.33 215.00L261.89 214.66L262.44 214.30L263.00 213.92L263.56 213.52L264.11 213.10L264.67 212.67L265.22 212.21L265.78 211.74L266.33 211.25L266.89 210.74L267.44 210.21L268.00 209.67L268.56 209.10L269.11 208.52L269.67 207.92L270.22 207.30L270.78 206.66L271.33 206.00L271.89 205.32L272.44 204.63L273.00 203.92L273.56 203.19L274.11 202.44L274.67 201.67L275.22 200.88L275.78 200.07L276.33 199.25L276.89 198.41L277.44 197.55L278.00 196.67L278.56 195.77L279.11 194.85L279.67 193.92L280.22 192.96L280.78 191.99L281.33 191.00L281.89 189.99L282.44 188.96L283.00 187.92L283.56 186.85L284.11 185.77L284.67 184.67L285.22 183.55L285.78 182.41L286.33 181.25L286.89 180.07L287.44 178.88L288.00 177.67L288.56 176.44L289.11 175.19L289.67 173.92L290.22 172.63L290.78 171.32L291.33 170.00L291.89 168.66L292.44 167.30L293.00 165.92L293.56 164.52L294.11 163.10L294.67 161.67L295.22 160.21L295.78 158.74L296.33 157.25L296.89 155.74L297.44 154.21L298.00 152.67L298.56 151.10L299.11 149.52L299.67 147.92L300.22 146.30L300.78 144.66L301.33 143.00L301.89 141.32L302.44 139.63L303.00 137.92L303.56 136.19L304.11 134.44L304.67 132.67L305.22 130.88L305.78 129.07L306.33 127.25L306.89 125.41L307.44 123.55L308.00 121.67L308.56 119.77L309.11 117.85L309.67 115.92L310.22 113.96L310.78 111.99L311.33 110.00L311.89 107.99L312.44 105.96L313.00 103.92L313.56 101.85L314.11 99.77L314.67 97.67L315.22 95.55L315.78 93.41L316.33 91.25L316.89 89.07L317.44 86.88L318.00 84.67L318.56 82.44L319.11 80.19L319.67 77.92L320.22 75.63L320.78 73.32L321.33 71.00L321.89 68.66L322.44 66.30L323.00 63.92L323.56 61.52L324.11 59.10L324.67 56.67L325.22 54.21L325.78 51.74L326.33 49.25L326.89 46.74L327.44 44.21L328.00 41.67L328.56 39.10L329.11 36.52L329.67 33.92L330.22 31.30L330.78 28.66L331.33 26.00L331.89 23.32L332.44 20.63L333.00 17.92L333.56 15.19L334.11 12.44'/><path class='c' d='M56.33 13.92L56.89 17.07L57.44 20.21L58.00 23.33L58.56 26.44L59.11 29.52L59.67 32.58L60.22 35.63L60.78 38.66L61.33 41.67L61.89 44.66L62.44 47.63L63.00 50.58L63.56 53.52L64.11 56.44L64.67 59.33L65.22 62.21L65.78 65.07L66.33 67.92L66.89 70.74L67.44 73.55L68.00 76.33L68.56 79.10L69.11 81.85L69.67 84.58L70.22 87.30L70.78 89.99L71.33 92.67L71.89 95.32L72.44 97.96L73.00 100.58L73.56 103.19L74.11 105.77L74.67 108.33L75.22 110.88L75.78 113.41L76.33 115.92L76.89 118.41L77.44 120.88L78.00 123.33L78.56 125.77L79.11 128.19L79.67 130.58L80.22 132.96L80.78 135.32L81.33 137.67L81.89 139.99L82.44 142.30L83.00 144.58L83.56 146.85L84.11 149.10L84.67 151.33L85.22 153.55L85.78 155.74L86.33 157.92L86.89 160.07L87.44 162.21L88.00 164.33L88.56 166.44L89.11 168.52L89.67 170.58L90.22 172.63L90.78 174.66L91.33 176.67L91.89 178.66L92.44 180.63L93.00 182.58L93.56 184.52L94.11 186.44L94.67 188.33L95.22 190.21L95.78 192.07L96.33 193.92L96.89 195.74L97.44 197.55L98.00 199.33L98.56 201.10L99.11 202.85L99.67 204.58L100.22 206.30L100.78 207.99L101.33 209.67L101.89 211.32L102.44 212.96L103.00 214.58L103.56 216.19L104.11 217.77L104.67 219.33L105.22 220.88L105.78 222.41L106.33 223.92L106.89 225.41L107.44 226.88L108.00 228.33L108.56 229.77L109.11 231.19L109.67 232.58L110.22 233.96L110.78 235.32L111.33 236.67L111.89 237.99L112.44 239.30L113.00 240.58L113.56 241.85L114.11 243.10L114.67 244.33L115.22 245.55L115.78 246.74L116.33 247.92L116.89 249.07L117.44 250.21L118.00 251.33L118.56 252.44L119.11 253.52L119.67 254.58L120.22 255.63L120.78 256.66L121.33 257.67L121.89 258.66L122.44 259.63L123.00 260.58L123.56 261.52L124.11 262.44L124.67 263.33L125.22 264.21L125.78 265.07L126.33 265.92L126.89 266.74L127.44 267.55L128.00 268.33L128.56 269.10L129.11 269.85L129.67 270.58L130.22 271.30L130.78 271.99L131.33 272.67L131.89 273.32L132.44 273.96L133.00 274.58L133.56 275.19L134.11 275.77L134.67 276.33L135.22 276.88L135.78 277.41L136.33 277.92L136.89 278.41L137.44 278.88L138.00 279.33L138.56 279.77L139.11 280.19L139.67 280.58L140.22 280.96L140.78 281.32L141.33 281.67L141.89 281.99L142.44 282.30L143.00 282.58L143.56 282.85L144.11 283.10L144.67 283.33L145.22 283.55L145.78 283.74L146.33 283.92L146.89 284.07L147.44 284.21L148.00 284.33L148.56 284.44L149.11 284.52L149.67 284.58L150.22 284.63L150.78 284.66L151.33 284.67L151.89 284.66L152.44 284.63L153.00 284.58L153.56 284.52L154.11 284.44L154.67 284.33L155.22 284.21L155.78 284.07L156.33 283.92L156.89 283.74L157.44 283.55L158.00 283.33L158.56 283.10L159.11 282.85L159.67 282.58L160.22 282.30L160.78 281.99L161.33 281.67L161.89 281.32L162.44 280.96L163.00 280.58L163.56 280.19L164.11 279.77L164.67 279.33L165.22 278.88L165.78 278.41L166.33 277.92L166.89 277.41L167.44 276.88L168.00 276.33L168.56 275.77L169.11 275.19L169.67 274.58L170.22 273.96L170.78 273.32L171.33 272.67L171.89 271.99L172.44 271.30L173.00 270.58L173.56 269.85L174.11 269.10L174.67 268.33L175.22 267.55L175.78 266.74L176.33 265.92L176.89 265.07L177.44 264.21L178.00 263.33L178.56 262.44L179.11 261.52L179.67 260.58L180.22 259.63L180.78 258.66L181.33 257.67L181.89 256.66L182.44 255.63L183.00 254.58L183.56 253.52L184.11 252.44L184.67 251.33L185.22 250.21L185.78 249.07L186.33 247.92L186.89 246.74L187.44 245.55L188.00 244.33L188.56 243.10L189.11 241.85L189.67 240.58L190.22 239.30L190.78 237.99L191.33 236.67L191.89 235.32L192.44 233.96L193.00 232.58L193.56 231.19L194.11 229.77L194.67 228.33L195.22 226.88L195.78 225.41L196.33 223.92L196.89 222.41L197.44 220.88L198.00 219.33L198.56 217.77L199.11 216.19L199.67 214.58L200.22 212.96L200.78 211.32L201.33 209.67L201.89 207.99L202.44 206.30L203.00 204.58L203.56 202.85L204.11 201.10L204.67 199.33L205.22 197.55L205.78 195.74L206.33 193.92L206.89 192.07L207.44 190.21L208.00 188.33L208.56 186.44L209.11 184.52L209.67 182.58L210.22 180.63L210.78 178.66L211.33 176.67L211.89 174.66L212.44 172.63L213.00 170.58L213.56 168.52L214.11 166.44L214.67 164.33L215.22 162.21L215.78 160.07L216.33 157.92L216.89 155.74L217.44 153.55L218.00 151.33L218.56 149.10L219.11 146.85L219.67 144.58L220.22 142.30L220.78 139.99L221.33 137.67L221.89 135.32L222.44 132.96L223.00 130.58L223.56 128.19L224.11 125.77L224.67 123.33L225.22 120.88L225.78 118.41L226.33 115.92L226.89 113.41L227.44 110.88L228.00 108.33L228.56 105.77L229.11 103.19L229.67 100.58L230.22 97.96L230.78 95.32L231.33 92.67L231.89 89.99L232.44 87.30L233.00 84.58L233.56 81.85L234.11 79.10L234.67 76.33L235.22 73.55L235.78 70.74L236.33 67.92L236.89 65.07L237.44 62.21L238.00 59.33L238.56 56.44L239.11 53.52L239.67 50.58L240.22 47.63L240.78 44.66L241.33 41.67L241.89 38.66L242.44 35.63L243.00 32.58L243.56 29.52L244.11 26.44L244.67 23.33L245.22 20.21L245.78 17.07L246.33 13.92'/><circle cx='251.3' cy='218.0' r='3.2' fill='currentColor'/><circle cx='151.3' cy='284.7' r='3.2' fill='currentColor'/></svg>",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj wektor $[p,q]$, o który przesunięto wykres $y=x^2$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-3"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-2"
+            }
+          ],
+          "solution": "Wierzchołek przeszedł z $(0,0)$ do $(-3,-2)$, więc wektor to $[-3,-2]$."
+        },
+        {
+          "q": "Podaj wzór funkcji $g$ w postaci kanonicznej (wpisz wzór z $x$).",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$g(x) =$",
+              "key": "(x+3)^2-2",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "x^2+6x+7",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(x-3)^2-2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$g(x)=(x-(-3))^2+(-2)=(x+3)^2-2$."
+        },
+        {
+          "q": "Wykres $g$ przesunięto o wektor $[5,1]$. Podaj wzór otrzymanej funkcji $h$.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$h(x) =$",
+              "key": "(x-2)^2-1",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "x^2-4x+3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(x+2)^2-1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wierzchołek $(-3,-2)$ przechodzi do $(-3+5,\\,-2+1)=(2,-1)$, więc $h(x)=(x-2)^2-1$."
+        }
+      ]
+    },
+    {
+      "label": "Przesunięcie · wzór $g(x)=f(x-a)+b$",
+      "prompt": "Dana jest funkcja $f(x)=x^2-2x$ oraz $g(x)=f(x-2)+3$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj współrzędne wierzchołka paraboli $y=f(x)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-1"
+            }
+          ],
+          "solution": "$p=\\frac{2}{2}=1$, $q=f(1)=1-2=-1$."
+        },
+        {
+          "q": "Wykres funkcji $g(x)=f(x-2)+3$ powstaje z wykresu $f$ przez przesunięcie o wektor $[2,3]$. Podaj współrzędne wierzchołka paraboli $y=g(x)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$(1+2,\\,-1+3)=(3,2)$."
+        },
+        {
+          "q": "Zapisz wzór funkcji $g$ w postaci ogólnej.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$g(x) =$",
+              "key": "x^2-6*x+11",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "(x-3)^2+2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "x^2-6x+10",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$g(x)=(x-2)^2-2(x-2)+3=x^2-4x+4-2x+4+3=x^2-6x+11$. Zgodnie z poprzednim punktem $g(x)=(x-3)^2+2$."
+        },
+        {
+          "q": "Podaj miejsca zerowe funkcji $g$ (wpisz <i>brak</i>, jeśli ich nie ma).",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [],
+              "tests": [
+                {
+                  "in": "brak",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$q=2>0$ i ramiona w górę, więc wykres leży nad osią $Ox$. (Albo: $\\Delta=36-44=-8<0$.)"
+        }
+      ]
+    },
+    {
+      "label": "Zadanie złożone · funkcja w postaci ogólnej",
+      "prompt": "Dana jest funkcja $f(x)=2x^2-4x-6$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Oblicz wyróżnik $\\Delta$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta =$",
+              "key": "64"
+            }
+          ],
+          "solution": "$\\Delta=(-4)^2-4\\cdot2\\cdot(-6)=16+48=64$."
+        },
+        {
+          "q": "Podaj miejsca zerowe funkcji $f$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-1",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "3; -1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x=\\frac{4\\mp8}{4}$, czyli $x=-1$ lub $x=3$."
+        },
+        {
+          "q": "Podaj współrzędne wierzchołka $W=(p,q)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-8"
+            }
+          ],
+          "solution": "$p=\\frac{-b}{2a}=1$ (też $\\frac{-1+3}{2}$), $q=\\frac{-\\Delta}{4a}=\\frac{-64}{8}=-8$."
+        },
+        {
+          "q": "Podaj zbiór wartości funkcji $f$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "<-8;inf)",
+              "tests": [
+                {
+                  "in": "[-8, inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-8;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a>0$, więc $ZW_f=\\langle q,+\\infty)=\\langle -8,+\\infty)$."
+        },
+        {
+          "q": "Podaj przedział, w którym $f$ jest malejąca.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-inf;1>",
+              "tests": [
+                {
+                  "in": "(-inf, 1]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;1)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $a>0$ funkcja maleje na lewo od wierzchołka: $x\\leq1$."
+        },
+        {
+          "q": "Podaj zbiór argumentów, dla których $f(x)\\leq0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "<-1;3>",
+              "tests": [
+                {
+                  "in": "[-1, 3]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-1;3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ramiona w górę, więc $f\\leq0$ między miejscami zerowymi, razem z nimi: $\\langle -1,3\\rangle$."
+        }
+      ]
+    },
+    {
+      "label": "Zadanie złożone · funkcja w postaci iloczynowej",
+      "prompt": "Dana jest funkcja $f(x)=-(x+2)(x-4)$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj miejsca zerowe funkcji $f$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-2",
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "4; -2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "4",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Z postaci iloczynowej: $x=-2$ lub $x=4$."
+        },
+        {
+          "q": "Oblicz pierwszą współrzędną $p$ wierzchołka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "1"
+            }
+          ],
+          "solution": "$p=\\frac{-2+4}{2}=1$."
+        },
+        {
+          "q": "Oblicz drugą współrzędną $q$ wierzchołka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "9"
+            }
+          ],
+          "solution": "$q=f(1)=-(3)(-3)=9$."
+        },
+        {
+          "q": "Zapisz $f$ w postaci ogólnej: podaj $a$, $b$, $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "8"
+            }
+          ],
+          "solution": "$-(x+2)(x-4)=-(x^2-2x-8)=-x^2+2x+8$. Sprawdzenie: $c=f(0)=-(2)(-4)=8$, $p=\\frac{-2}{-2}=1$."
+        },
+        {
+          "q": "Podaj zbiór wartości funkcji $f$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "(-inf;9>",
+              "tests": [
+                {
+                  "in": "(-inf, 9]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;9)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a<0$, więc $ZW_f=(-\\infty,q\\rangle=(-\\infty,9\\rangle$."
+        },
+        {
+          "q": "Podaj zbiór argumentów, dla których $f(x)>0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(-2;4)",
+              "tests": [
+                {
+                  "in": "(-2, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;4>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ramiona w dół, więc $f>0$ między miejscami zerowymi (bez nich): $(-2,4)$."
+        }
+      ]
+    },
+    {
+      "label": "Zadanie złożone · funkcja w postaci kanonicznej",
+      "prompt": "Dana jest funkcja $f(x)=\\frac12(x-3)^2-2$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Zapisz $f$ w postaci ogólnej: podaj $a$, $b$, $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1/2"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-3"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "5/2"
+            }
+          ],
+          "solution": "$\\frac12(x^2-6x+9)-2=\\frac12x^2-3x+\\frac92-2=\\frac12x^2-3x+\\frac52$."
+        },
+        {
+          "q": "Oblicz wyróżnik $\\Delta$ (z postaci ogólnej).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta =$",
+              "key": "4"
+            }
+          ],
+          "solution": "$\\Delta=(-3)^2-4\\cdot\\frac12\\cdot\\frac52=9-5=4$. Sprawdzenie: $q=\\frac{-\\Delta}{4a}=\\frac{-4}{2}=-2$."
+        },
+        {
+          "q": "Podaj miejsca zerowe funkcji $f$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "1",
+                "5"
+              ],
+              "tests": [
+                {
+                  "in": "5; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "5",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\frac12(x-3)^2=2$, $(x-3)^2=4$, więc $x-3=\\mp2$, czyli $x=1$ lub $x=5$."
+        },
+        {
+          "q": "Zapisz $f$ w postaci iloczynowej $a(x-x_1)(x-x_2)$ ($x_1<x_2$): podaj $a$, $x_1$, $x_2$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1/2"
+            },
+            {
+              "type": "num",
+              "label": "$x_1 =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$x_2 =$",
+              "key": "5"
+            }
+          ],
+          "solution": "$f(x)=\\frac12(x-1)(x-5)$."
+        },
+        {
+          "q": "Podaj zbiór wartości funkcji $f$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "<-2;inf)",
+              "tests": [
+                {
+                  "in": "[-2, inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a>0$, $q=-2$, więc $\\langle -2,+\\infty)$."
+        },
+        {
+          "q": "Podaj zbiór argumentów, dla których $f(x)<0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x \\in$",
+              "key": "(1;5)",
+              "tests": [
+                {
+                  "in": "(1, 5)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<1;5>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ramiona w górę, więc $f<0$ między miejscami zerowymi: $(1,5)$."
+        }
+      ]
+    },
+    {
+      "label": "Zadanie złożone · dobór wykresu",
+      "prompt": "Poniżej narysowano cztery parabole, każda z zaznaczonym wierzchołkiem (punkty leżą w węzłach siatki).<br><p><b>A</b><br><svg class='kt-fig' viewBox='0 0 216 212' role='img' aria-label='Wykres A'><path class='g' d='M18.0 18.0V194.0M40.0 18.0V194.0M62.0 18.0V194.0M84.0 18.0V194.0M106.0 18.0V194.0M128.0 18.0V194.0M150.0 18.0V194.0M172.0 18.0V194.0M194.0 18.0V194.0M18.0 194.0H194.0M18.0 172.0H194.0M18.0 150.0H194.0M18.0 128.0H194.0M18.0 106.0H194.0M18.0 84.0H194.0M18.0 62.0H194.0M18.0 40.0H194.0M18.0 18.0H194.0'/><path class='ax' d='M18.0 84.0H206.0M206.0 84.0l-7 -3.5M206.0 84.0l-7 3.5M84.0 194.0V6.0M84.0 6.0l-3.5 7M84.0 6.0l3.5 7'/><text x='18.0' y='97.0' text-anchor='middle'>−3</text><text x='40.0' y='97.0' text-anchor='middle'>−2</text><text x='62.0' y='97.0' text-anchor='middle'>−1</text><text x='106.0' y='97.0' text-anchor='middle'>1</text><text x='128.0' y='97.0' text-anchor='middle'>2</text><text x='150.0' y='97.0' text-anchor='middle'>3</text><text x='172.0' y='97.0' text-anchor='middle'>4</text><text x='194.0' y='97.0' text-anchor='middle'>5</text><text x='80.0' y='198.0' text-anchor='end'>−5</text><text x='80.0' y='176.0' text-anchor='end'>−4</text><text x='80.0' y='154.0' text-anchor='end'>−3</text><text x='80.0' y='132.0' text-anchor='end'>−2</text><text x='80.0' y='110.0' text-anchor='end'>−1</text><text x='80.0' y='66.0' text-anchor='end'>1</text><text x='80.0' y='44.0' text-anchor='end'>2</text><text x='80.0' y='22.0' text-anchor='end'>3</text><text x='80.0' y='97.0' text-anchor='end'>0</text><text x='206.0' y='77.0' text-anchor='end'>x</text><text x='91.0' y='12.0'>y</text><path class='c' d='M47.33 15.56L47.63 17.12L47.92 18.67L48.21 20.21L48.51 21.75L48.80 23.28L49.09 24.80L49.39 26.32L49.68 27.82L49.97 29.32L50.27 30.81L50.56 32.29L50.85 33.77L51.15 35.23L51.44 36.69L51.73 38.14L52.03 39.59L52.32 41.02L52.61 42.45L52.91 43.87L53.20 45.28L53.49 46.68L53.79 48.08L54.08 49.47L54.37 50.85L54.67 52.22L54.96 53.59L55.25 54.94L55.55 56.29L55.84 57.64L56.13 58.97L56.43 60.29L56.72 61.61L57.01 62.92L57.31 64.23L57.60 65.52L57.89 66.81L58.19 68.09L58.48 69.36L58.77 70.62L59.07 71.88L59.36 73.12L59.65 74.36L59.95 75.60L60.24 76.82L60.53 78.04L60.83 79.24L61.12 80.44L61.41 81.64L61.71 82.82L62.00 84.00L62.29 85.17L62.59 86.33L62.88 87.48L63.17 88.63L63.47 89.77L63.76 90.90L64.05 92.02L64.35 93.14L64.64 94.24L64.93 95.34L65.23 96.43L65.52 97.52L65.81 98.59L66.11 99.66L66.40 100.72L66.69 101.77L66.99 102.82L67.28 103.85L67.57 104.88L67.87 105.90L68.16 106.92L68.45 107.92L68.75 108.92L69.04 109.91L69.33 110.89L69.63 111.86L69.92 112.83L70.21 113.79L70.51 114.74L70.80 115.68L71.09 116.61L71.39 117.54L71.68 118.46L71.97 119.37L72.27 120.28L72.56 121.17L72.85 122.06L73.15 122.94L73.44 123.81L73.73 124.68L74.03 125.53L74.32 126.38L74.61 127.22L74.91 128.05L75.20 128.88L75.49 129.70L75.79 130.51L76.08 131.31L76.37 132.10L76.67 132.89L76.96 133.67L77.25 134.44L77.55 135.20L77.84 135.96L78.13 136.70L78.43 137.44L78.72 138.17L79.01 138.90L79.31 139.61L79.60 140.32L79.89 141.02L80.19 141.71L80.48 142.40L80.77 143.07L81.07 143.74L81.36 144.40L81.65 145.06L81.95 145.70L82.24 146.34L82.53 146.97L82.83 147.59L83.12 148.20L83.41 148.81L83.71 149.41L84.00 150.00L84.29 150.58L84.59 151.16L84.88 151.72L85.17 152.28L85.47 152.84L85.76 153.38L86.05 153.92L86.35 154.44L86.64 154.96L86.93 155.48L87.23 155.98L87.52 156.48L87.81 156.97L88.11 157.45L88.40 157.92L88.69 158.39L88.99 158.84L89.28 159.29L89.57 159.73L89.87 160.17L90.16 160.60L90.45 161.01L90.75 161.42L91.04 161.83L91.33 162.22L91.63 162.61L91.92 162.99L92.21 163.36L92.51 163.72L92.80 164.08L93.09 164.43L93.39 164.77L93.68 165.10L93.97 165.43L94.27 165.74L94.56 166.05L94.85 166.35L95.15 166.65L95.44 166.93L95.73 167.21L96.03 167.48L96.32 167.74L96.61 168.00L96.91 168.24L97.20 168.48L97.49 168.71L97.79 168.93L98.08 169.15L98.37 169.36L98.67 169.56L98.96 169.75L99.25 169.93L99.55 170.11L99.84 170.28L100.13 170.44L100.43 170.59L100.72 170.73L101.01 170.87L101.31 171.00L101.60 171.12L101.89 171.23L102.19 171.34L102.48 171.44L102.77 171.53L103.07 171.61L103.36 171.68L103.65 171.75L103.95 171.81L104.24 171.86L104.53 171.90L104.83 171.94L105.12 171.96L105.41 171.98L105.71 172.00L106.00 172.00L106.29 172.00L106.59 171.98L106.88 171.96L107.17 171.94L107.47 171.90L107.76 171.86L108.05 171.81L108.35 171.75L108.64 171.68L108.93 171.61L109.23 171.53L109.52 171.44L109.81 171.34L110.11 171.23L110.40 171.12L110.69 171.00L110.99 170.87L111.28 170.73L111.57 170.59L111.87 170.44L112.16 170.28L112.45 170.11L112.75 169.93L113.04 169.75L113.33 169.56L113.63 169.36L113.92 169.15L114.21 168.93L114.51 168.71L114.80 168.48L115.09 168.24L115.39 168.00L115.68 167.74L115.97 167.48L116.27 167.21L116.56 166.93L116.85 166.65L117.15 166.35L117.44 166.05L117.73 165.74L118.03 165.43L118.32 165.10L118.61 164.77L118.91 164.43L119.20 164.08L119.49 163.72L119.79 163.36L120.08 162.99L120.37 162.61L120.67 162.22L120.96 161.83L121.25 161.42L121.55 161.01L121.84 160.60L122.13 160.17L122.43 159.73L122.72 159.29L123.01 158.84L123.31 158.39L123.60 157.92L123.89 157.45L124.19 156.97L124.48 156.48L124.77 155.98L125.07 155.48L125.36 154.96L125.65 154.44L125.95 153.92L126.24 153.38L126.53 152.84L126.83 152.28L127.12 151.72L127.41 151.16L127.71 150.58L128.00 150.00L128.29 149.41L128.59 148.81L128.88 148.20L129.17 147.59L129.47 146.97L129.76 146.34L130.05 145.70L130.35 145.06L130.64 144.40L130.93 143.74L131.23 143.07L131.52 142.40L131.81 141.71L132.11 141.02L132.40 140.32L132.69 139.61L132.99 138.90L133.28 138.17L133.57 137.44L133.87 136.70L134.16 135.96L134.45 135.20L134.75 134.44L135.04 133.67L135.33 132.89L135.63 132.10L135.92 131.31L136.21 130.51L136.51 129.70L136.80 128.88L137.09 128.05L137.39 127.22L137.68 126.38L137.97 125.53L138.27 124.68L138.56 123.81L138.85 122.94L139.15 122.06L139.44 121.17L139.73 120.28L140.03 119.37L140.32 118.46L140.61 117.54L140.91 116.61L141.20 115.68L141.49 114.74L141.79 113.79L142.08 112.83L142.37 111.86L142.67 110.89L142.96 109.91L143.25 108.92L143.55 107.92L143.84 106.92L144.13 105.90L144.43 104.88L144.72 103.85L145.01 102.82L145.31 101.77L145.60 100.72L145.89 99.66L146.19 98.59L146.48 97.52L146.77 96.43L147.07 95.34L147.36 94.24L147.65 93.14L147.95 92.02L148.24 90.90L148.53 89.77L148.83 88.63L149.12 87.48L149.41 86.33L149.71 85.17L150.00 84.00L150.29 82.82L150.59 81.64L150.88 80.44L151.17 79.24L151.47 78.04L151.76 76.82L152.05 75.60L152.35 74.36L152.64 73.12L152.93 71.88L153.23 70.62L153.52 69.36L153.81 68.09L154.11 66.81L154.40 65.52L154.69 64.23L154.99 62.92L155.28 61.61L155.57 60.29L155.87 58.97L156.16 57.64L156.45 56.29L156.75 54.94L157.04 53.59L157.33 52.22L157.63 50.85L157.92 49.47L158.21 48.08L158.51 46.68L158.80 45.28L159.09 43.87L159.39 42.45L159.68 41.02L159.97 39.59L160.27 38.14L160.56 36.69L160.85 35.23L161.15 33.77L161.44 32.29L161.73 30.81L162.03 29.32L162.32 27.82L162.61 26.32L162.91 24.80L163.20 23.28L163.49 21.75L163.79 20.21L164.08 18.67L164.37 17.12L164.67 15.56'/><circle cx='106.0' cy='172.0' r='3.2' fill='currentColor'/></svg></p><p><b>B</b><br><svg class='kt-fig' viewBox='0 0 194 190' role='img' aria-label='Wykres B'><path class='g' d='M18.0 18.0V172.0M40.0 18.0V172.0M62.0 18.0V172.0M84.0 18.0V172.0M106.0 18.0V172.0M128.0 18.0V172.0M150.0 18.0V172.0M172.0 18.0V172.0M18.0 172.0H172.0M18.0 150.0H172.0M18.0 128.0H172.0M18.0 106.0H172.0M18.0 84.0H172.0M18.0 62.0H172.0M18.0 40.0H172.0M18.0 18.0H172.0'/><path class='ax' d='M18.0 128.0H184.0M184.0 128.0l-7 -3.5M184.0 128.0l-7 3.5M106.0 172.0V6.0M106.0 6.0l-3.5 7M106.0 6.0l3.5 7'/><text x='18.0' y='141.0' text-anchor='middle'>−4</text><text x='40.0' y='141.0' text-anchor='middle'>−3</text><text x='62.0' y='141.0' text-anchor='middle'>−2</text><text x='84.0' y='141.0' text-anchor='middle'>−1</text><text x='128.0' y='141.0' text-anchor='middle'>1</text><text x='150.0' y='141.0' text-anchor='middle'>2</text><text x='172.0' y='141.0' text-anchor='middle'>3</text><text x='102.0' y='176.0' text-anchor='end'>−2</text><text x='102.0' y='154.0' text-anchor='end'>−1</text><text x='102.0' y='110.0' text-anchor='end'>1</text><text x='102.0' y='88.0' text-anchor='end'>2</text><text x='102.0' y='66.0' text-anchor='end'>3</text><text x='102.0' y='44.0' text-anchor='end'>4</text><text x='102.0' y='22.0' text-anchor='end'>5</text><text x='102.0' y='141.0' text-anchor='end'>0</text><text x='184.0' y='121.0' text-anchor='end'>x</text><text x='113.0' y='12.0'>y</text><path class='c' d='M29.55 174.76L29.81 173.50L30.06 172.23L30.32 170.98L30.58 169.73L30.83 168.49L31.09 167.25L31.35 166.02L31.60 164.79L31.86 163.57L32.12 162.36L32.37 161.15L32.63 159.95L32.89 158.75L33.14 157.56L33.40 156.38L33.66 155.20L33.91 154.03L34.17 152.86L34.43 151.71L34.68 150.55L34.94 149.40L35.20 148.26L35.45 147.13L35.71 146.00L35.97 144.87L36.22 143.75L36.48 142.64L36.74 141.54L36.99 140.44L37.25 139.34L37.51 138.26L37.76 137.17L38.02 136.10L38.28 135.03L38.53 133.96L38.79 132.91L39.05 131.85L39.30 130.81L39.56 129.77L39.82 128.73L40.07 127.71L40.33 126.68L40.59 125.67L40.84 124.66L41.10 123.66L41.36 122.66L41.61 121.66L41.87 120.68L42.13 119.70L42.38 118.72L42.64 117.76L42.90 116.79L43.15 115.84L43.41 114.89L43.67 113.94L43.92 113.01L44.18 112.07L44.44 111.15L44.69 110.23L44.95 109.31L45.21 108.41L45.46 107.50L45.72 106.61L45.98 105.72L46.23 104.83L46.49 103.95L46.75 103.08L47.00 102.22L47.26 101.36L47.52 100.50L47.77 99.65L48.03 98.81L48.29 97.97L48.54 97.14L48.80 96.32L49.06 95.50L49.31 94.69L49.57 93.88L49.83 93.08L50.08 92.29L50.34 91.50L50.60 90.72L50.85 89.94L51.11 89.17L51.37 88.41L51.62 87.65L51.88 86.90L52.14 86.15L52.39 85.41L52.65 84.67L52.91 83.95L53.16 83.22L53.42 82.51L53.68 81.80L53.93 81.09L54.19 80.39L54.45 79.70L54.70 79.01L54.96 78.33L55.22 77.66L55.47 76.99L55.73 76.33L55.99 75.67L56.24 75.02L56.50 74.38L56.76 73.74L57.01 73.10L57.27 72.48L57.53 71.86L57.78 71.24L58.04 70.63L58.30 70.03L58.55 69.43L58.81 68.84L59.07 68.26L59.32 67.68L59.58 67.11L59.84 66.54L60.09 65.98L60.35 65.42L60.61 64.87L60.86 64.33L61.12 63.80L61.38 63.26L61.63 62.74L61.89 62.22L62.15 61.71L62.40 61.20L62.66 60.70L62.92 60.20L63.17 59.72L63.43 59.23L63.69 58.76L63.94 58.28L64.20 57.82L64.46 57.36L64.71 56.91L64.97 56.46L65.23 56.02L65.48 55.58L65.74 55.16L66.00 54.73L66.25 54.32L66.51 53.90L66.77 53.50L67.02 53.10L67.28 52.71L67.54 52.32L67.79 51.94L68.05 51.56L68.31 51.19L68.56 50.83L68.82 50.47L69.08 50.12L69.33 49.78L69.59 49.44L69.85 49.11L70.10 48.78L70.36 48.46L70.62 48.14L70.87 47.83L71.13 47.53L71.39 47.23L71.64 46.94L71.90 46.65L72.16 46.38L72.41 46.10L72.67 45.83L72.93 45.57L73.18 45.32L73.44 45.07L73.70 44.83L73.95 44.59L74.21 44.36L74.47 44.13L74.72 43.91L74.98 43.70L75.24 43.49L75.49 43.29L75.75 43.09L76.01 42.90L76.26 42.72L76.52 42.54L76.78 42.37L77.03 42.21L77.29 42.05L77.55 41.89L77.80 41.75L78.06 41.60L78.32 41.47L78.57 41.34L78.83 41.21L79.09 41.10L79.34 40.99L79.60 40.88L79.86 40.78L80.11 40.69L80.37 40.60L80.63 40.52L80.88 40.44L81.14 40.37L81.40 40.31L81.65 40.25L81.91 40.20L82.17 40.15L82.42 40.11L82.68 40.08L82.94 40.05L83.19 40.03L83.45 40.01L83.71 40.00L83.96 40.00L84.22 40.00L84.48 40.01L84.73 40.02L84.99 40.04L85.25 40.07L85.50 40.10L85.76 40.14L86.02 40.18L86.27 40.23L86.53 40.29L86.79 40.35L87.04 40.42L87.30 40.49L87.56 40.57L87.81 40.66L88.07 40.75L88.33 40.85L88.58 40.95L88.84 41.06L89.10 41.18L89.35 41.30L89.61 41.43L89.87 41.56L90.12 41.70L90.38 41.85L90.64 42.00L90.89 42.16L91.15 42.32L91.41 42.49L91.66 42.67L91.92 42.85L92.18 43.04L92.43 43.23L92.69 43.43L92.95 43.64L93.20 43.85L93.46 44.07L93.72 44.29L93.97 44.52L94.23 44.76L94.49 45.00L94.74 45.25L95.00 45.50L95.26 45.76L95.51 46.03L95.77 46.30L96.03 46.57L96.28 46.86L96.54 47.15L96.80 47.44L97.05 47.74L97.31 48.05L97.57 48.37L97.82 48.69L98.08 49.01L98.34 49.34L98.59 49.68L98.85 50.02L99.11 50.37L99.36 50.73L99.62 51.09L99.88 51.46L100.13 51.83L100.39 52.21L100.65 52.60L100.90 52.99L101.16 53.38L101.42 53.79L101.67 54.20L101.93 54.61L102.19 55.03L102.44 55.46L102.70 55.90L102.96 56.33L103.21 56.78L103.47 57.23L103.73 57.69L103.98 58.15L104.24 58.62L104.50 59.10L104.75 59.58L105.01 60.06L105.27 60.56L105.52 61.06L105.78 61.56L106.04 62.07L106.29 62.59L106.55 63.11L106.81 63.64L107.06 64.18L107.32 64.72L107.58 65.27L107.83 65.82L108.09 66.38L108.35 66.94L108.60 67.51L108.86 68.09L109.12 68.67L109.37 69.26L109.63 69.86L109.89 70.46L110.14 71.07L110.40 71.68L110.66 72.30L110.91 72.92L111.17 73.55L111.43 74.19L111.68 74.83L111.94 75.48L112.20 76.14L112.45 76.80L112.71 77.47L112.97 78.14L113.22 78.82L113.48 79.50L113.74 80.19L113.99 80.89L114.25 81.59L114.51 82.30L114.76 83.02L115.02 83.74L115.28 84.46L115.53 85.20L115.79 85.94L116.05 86.68L116.30 87.43L116.56 88.19L116.82 88.95L117.07 89.72L117.33 90.49L117.59 91.28L117.84 92.06L118.10 92.85L118.36 93.65L118.61 94.46L118.87 95.27L119.13 96.09L119.38 96.91L119.64 97.74L119.90 98.57L120.15 99.41L120.41 100.26L120.67 101.11L120.92 101.97L121.18 102.83L121.44 103.70L121.69 104.58L121.95 105.46L122.21 106.35L122.46 107.25L122.72 108.15L122.98 109.05L123.23 109.97L123.49 110.88L123.75 111.81L124.00 112.74L124.26 113.68L124.52 114.62L124.77 115.57L125.03 116.52L125.29 117.48L125.54 118.45L125.80 119.42L126.06 120.40L126.31 121.38L126.57 122.37L126.83 123.37L127.08 124.37L127.34 125.38L127.60 126.39L127.85 127.41L128.11 128.44L128.37 129.47L128.62 130.51L128.88 131.56L129.14 132.61L129.39 133.66L129.65 134.72L129.91 135.79L130.16 136.87L130.42 137.95L130.68 139.03L130.93 140.12L131.19 141.22L131.45 142.33L131.70 143.44L131.96 144.55L132.22 145.67L132.47 146.80L132.73 147.94L132.99 149.08L133.24 150.22L133.50 151.38L133.76 152.53L134.01 153.70L134.27 154.87L134.53 156.04L134.78 157.22L135.04 158.41L135.30 159.61L135.55 160.81L135.81 162.01L136.07 163.22L136.32 164.44L136.58 165.67L136.84 166.90L137.09 168.13L137.35 169.37L137.61 170.62L137.86 171.88L138.12 173.14L138.38 174.40'/><circle cx='84.0' cy='40.0' r='3.2' fill='currentColor'/></svg></p><p><b>C</b><br><svg class='kt-fig' viewBox='0 0 172 190' role='img' aria-label='Wykres C'><path class='g' d='M18.0 18.0V172.0M40.0 18.0V172.0M62.0 18.0V172.0M84.0 18.0V172.0M106.0 18.0V172.0M128.0 18.0V172.0M150.0 18.0V172.0M18.0 172.0H150.0M18.0 150.0H150.0M18.0 128.0H150.0M18.0 106.0H150.0M18.0 84.0H150.0M18.0 62.0H150.0M18.0 40.0H150.0M18.0 18.0H150.0'/><path class='ax' d='M18.0 62.0H162.0M162.0 62.0l-7 -3.5M162.0 62.0l-7 3.5M40.0 172.0V6.0M40.0 6.0l-3.5 7M40.0 6.0l3.5 7'/><text x='18.0' y='75.0' text-anchor='middle'>−1</text><text x='62.0' y='75.0' text-anchor='middle'>1</text><text x='84.0' y='75.0' text-anchor='middle'>2</text><text x='106.0' y='75.0' text-anchor='middle'>3</text><text x='128.0' y='75.0' text-anchor='middle'>4</text><text x='150.0' y='75.0' text-anchor='middle'>5</text><text x='36.0' y='176.0' text-anchor='end'>−5</text><text x='36.0' y='154.0' text-anchor='end'>−4</text><text x='36.0' y='132.0' text-anchor='end'>−3</text><text x='36.0' y='110.0' text-anchor='end'>−2</text><text x='36.0' y='88.0' text-anchor='end'>−1</text><text x='36.0' y='44.0' text-anchor='end'>1</text><text x='36.0' y='22.0' text-anchor='end'>2</text><text x='36.0' y='75.0' text-anchor='end'>0</text><text x='162.0' y='55.0' text-anchor='end'>x</text><text x='47.0' y='12.0'>y</text><path class='c' d='M39.34 174.66L39.56 173.77L39.78 172.88L40.00 172.00L40.22 171.12L40.44 170.25L40.66 169.38L40.88 168.52L41.10 167.66L41.32 166.80L41.54 165.95L41.76 165.10L41.98 164.26L42.20 163.42L42.42 162.59L42.64 161.76L42.86 160.93L43.08 160.11L43.30 159.30L43.52 158.48L43.74 157.68L43.96 156.87L44.18 156.07L44.40 155.28L44.62 154.49L44.84 153.70L45.06 152.92L45.28 152.15L45.50 151.38L45.72 150.61L45.94 149.84L46.16 149.08L46.38 148.33L46.60 147.58L46.82 146.83L47.04 146.09L47.26 145.36L47.48 144.62L47.70 143.90L47.92 143.17L48.14 142.45L48.36 141.74L48.58 141.03L48.80 140.32L49.02 139.62L49.24 138.92L49.46 138.23L49.68 137.54L49.90 136.85L50.12 136.18L50.34 135.50L50.56 134.83L50.78 134.16L51.00 133.50L51.22 132.84L51.44 132.19L51.66 131.54L51.88 130.90L52.10 130.25L52.32 129.62L52.54 128.99L52.76 128.36L52.98 127.74L53.20 127.12L53.42 126.51L53.64 125.90L53.86 125.29L54.08 124.69L54.30 124.09L54.52 123.50L54.74 122.92L54.96 122.33L55.18 121.75L55.40 121.18L55.62 120.61L55.84 120.04L56.06 119.48L56.28 118.93L56.50 118.38L56.72 117.83L56.94 117.28L57.16 116.74L57.38 116.21L57.60 115.68L57.82 115.15L58.04 114.63L58.26 114.12L58.48 113.60L58.70 113.09L58.92 112.59L59.14 112.09L59.36 111.60L59.58 111.11L59.80 110.62L60.02 110.14L60.24 109.66L60.46 109.19L60.68 108.72L60.90 108.25L61.12 107.80L61.34 107.34L61.56 106.89L61.78 106.44L62.00 106.00L62.22 105.56L62.44 105.13L62.66 104.70L62.88 104.28L63.10 103.86L63.32 103.44L63.54 103.03L63.76 102.62L63.98 102.22L64.20 101.82L64.42 101.43L64.64 101.04L64.86 100.65L65.08 100.27L65.30 99.90L65.52 99.52L65.74 99.16L65.96 98.79L66.18 98.43L66.40 98.08L66.62 97.73L66.84 97.38L67.06 97.04L67.28 96.71L67.50 96.38L67.72 96.05L67.94 95.72L68.16 95.40L68.38 95.09L68.60 94.78L68.82 94.47L69.04 94.17L69.26 93.88L69.48 93.58L69.70 93.30L69.92 93.01L70.14 92.73L70.36 92.46L70.58 92.19L70.80 91.92L71.02 91.66L71.24 91.40L71.46 91.15L71.68 90.90L71.90 90.66L72.12 90.42L72.34 90.18L72.56 89.95L72.78 89.72L73.00 89.50L73.22 89.28L73.44 89.07L73.66 88.86L73.88 88.66L74.10 88.45L74.32 88.26L74.54 88.07L74.76 87.88L74.98 87.70L75.20 87.52L75.42 87.35L75.64 87.18L75.86 87.01L76.08 86.85L76.30 86.70L76.52 86.54L76.74 86.40L76.96 86.25L77.18 86.11L77.40 85.98L77.62 85.85L77.84 85.72L78.06 85.60L78.28 85.49L78.50 85.38L78.72 85.27L78.94 85.16L79.16 85.06L79.38 84.97L79.60 84.88L79.82 84.79L80.04 84.71L80.26 84.64L80.48 84.56L80.70 84.50L80.92 84.43L81.14 84.37L81.36 84.32L81.58 84.27L81.80 84.22L82.02 84.18L82.24 84.14L82.46 84.11L82.68 84.08L82.90 84.05L83.12 84.04L83.34 84.02L83.56 84.01L83.78 84.00L84.00 84.00L84.22 84.00L84.44 84.01L84.66 84.02L84.88 84.04L85.10 84.05L85.32 84.08L85.54 84.11L85.76 84.14L85.98 84.18L86.20 84.22L86.42 84.27L86.64 84.32L86.86 84.37L87.08 84.43L87.30 84.50L87.52 84.56L87.74 84.64L87.96 84.71L88.18 84.79L88.40 84.88L88.62 84.97L88.84 85.06L89.06 85.16L89.28 85.27L89.50 85.38L89.72 85.49L89.94 85.60L90.16 85.72L90.38 85.85L90.60 85.98L90.82 86.11L91.04 86.25L91.26 86.40L91.48 86.54L91.70 86.70L91.92 86.85L92.14 87.01L92.36 87.18L92.58 87.35L92.80 87.52L93.02 87.70L93.24 87.88L93.46 88.07L93.68 88.26L93.90 88.45L94.12 88.66L94.34 88.86L94.56 89.07L94.78 89.28L95.00 89.50L95.22 89.72L95.44 89.95L95.66 90.18L95.88 90.42L96.10 90.66L96.32 90.90L96.54 91.15L96.76 91.40L96.98 91.66L97.20 91.92L97.42 92.19L97.64 92.46L97.86 92.73L98.08 93.01L98.30 93.30L98.52 93.58L98.74 93.88L98.96 94.17L99.18 94.47L99.40 94.78L99.62 95.09L99.84 95.40L100.06 95.72L100.28 96.05L100.50 96.38L100.72 96.71L100.94 97.04L101.16 97.38L101.38 97.73L101.60 98.08L101.82 98.43L102.04 98.79L102.26 99.16L102.48 99.52L102.70 99.90L102.92 100.27L103.14 100.65L103.36 101.04L103.58 101.43L103.80 101.82L104.02 102.22L104.24 102.62L104.46 103.03L104.68 103.44L104.90 103.86L105.12 104.28L105.34 104.70L105.56 105.13L105.78 105.56L106.00 106.00L106.22 106.44L106.44 106.89L106.66 107.34L106.88 107.80L107.10 108.25L107.32 108.72L107.54 109.19L107.76 109.66L107.98 110.14L108.20 110.62L108.42 111.11L108.64 111.60L108.86 112.09L109.08 112.59L109.30 113.10L109.52 113.60L109.74 114.12L109.96 114.63L110.18 115.15L110.40 115.68L110.62 116.21L110.84 116.74L111.06 117.28L111.28 117.83L111.50 118.38L111.72 118.93L111.94 119.48L112.16 120.04L112.38 120.61L112.60 121.18L112.82 121.75L113.04 122.33L113.26 122.92L113.48 123.50L113.70 124.09L113.92 124.69L114.14 125.29L114.36 125.90L114.58 126.51L114.80 127.12L115.02 127.74L115.24 128.36L115.46 128.99L115.68 129.62L115.90 130.26L116.12 130.90L116.34 131.54L116.56 132.19L116.78 132.84L117.00 133.50L117.22 134.16L117.44 134.83L117.66 135.50L117.88 136.18L118.10 136.85L118.32 137.54L118.54 138.23L118.76 138.92L118.98 139.62L119.20 140.32L119.42 141.03L119.64 141.74L119.86 142.45L120.08 143.17L120.30 143.90L120.52 144.62L120.74 145.36L120.96 146.09L121.18 146.83L121.40 147.58L121.62 148.33L121.84 149.08L122.06 149.84L122.28 150.61L122.50 151.38L122.72 152.15L122.94 152.92L123.16 153.70L123.38 154.49L123.60 155.28L123.82 156.07L124.04 156.87L124.26 157.68L124.48 158.48L124.70 159.29L124.92 160.11L125.14 160.93L125.36 161.76L125.58 162.59L125.80 163.42L126.02 164.26L126.24 165.10L126.46 165.95L126.68 166.80L126.90 167.66L127.12 168.52L127.34 169.38L127.56 170.25L127.78 171.12L128.00 172.00L128.22 172.88L128.44 173.77L128.66 174.66'/><circle cx='84.0' cy='84.0' r='3.2' fill='currentColor'/></svg></p><p><b>D</b><br><svg class='kt-fig' viewBox='0 0 172 190' role='img' aria-label='Wykres D'><path class='g' d='M18.0 18.0V172.0M40.0 18.0V172.0M62.0 18.0V172.0M84.0 18.0V172.0M106.0 18.0V172.0M128.0 18.0V172.0M150.0 18.0V172.0M18.0 172.0H150.0M18.0 150.0H150.0M18.0 128.0H150.0M18.0 106.0H150.0M18.0 84.0H150.0M18.0 62.0H150.0M18.0 40.0H150.0M18.0 18.0H150.0'/><path class='ax' d='M18.0 150.0H162.0M162.0 150.0l-7 -3.5M162.0 150.0l-7 3.5M128.0 172.0V6.0M128.0 6.0l-3.5 7M128.0 6.0l3.5 7'/><text x='18.0' y='163.0' text-anchor='middle'>−5</text><text x='40.0' y='163.0' text-anchor='middle'>−4</text><text x='62.0' y='163.0' text-anchor='middle'>−3</text><text x='84.0' y='163.0' text-anchor='middle'>−2</text><text x='106.0' y='163.0' text-anchor='middle'>−1</text><text x='150.0' y='163.0' text-anchor='middle'>1</text><text x='124.0' y='176.0' text-anchor='end'>−1</text><text x='124.0' y='132.0' text-anchor='end'>1</text><text x='124.0' y='110.0' text-anchor='end'>2</text><text x='124.0' y='88.0' text-anchor='end'>3</text><text x='124.0' y='66.0' text-anchor='end'>4</text><text x='124.0' y='44.0' text-anchor='end'>5</text><text x='124.0' y='22.0' text-anchor='end'>6</text><text x='124.0' y='163.0' text-anchor='end'>0</text><text x='162.0' y='143.0' text-anchor='end'>x</text><text x='135.0' y='12.0'>y</text><path class='c' d='M34.28 15.63L34.50 16.62L34.72 17.61L34.94 18.60L35.16 19.58L35.38 20.55L35.60 21.52L35.82 22.49L36.04 23.45L36.26 24.40L36.48 25.36L36.70 26.30L36.92 27.25L37.14 28.19L37.36 29.12L37.58 30.05L37.80 30.98L38.02 31.90L38.24 32.82L38.46 33.73L38.68 34.64L38.90 35.55L39.12 36.44L39.34 37.34L39.56 38.23L39.78 39.12L40.00 40.00L40.22 40.88L40.44 41.75L40.66 42.62L40.88 43.48L41.10 44.34L41.32 45.20L41.54 46.05L41.76 46.90L41.98 47.74L42.20 48.58L42.42 49.41L42.64 50.24L42.86 51.07L43.08 51.89L43.30 52.70L43.52 53.52L43.74 54.32L43.96 55.13L44.18 55.93L44.40 56.72L44.62 57.51L44.84 58.30L45.06 59.08L45.28 59.85L45.50 60.62L45.72 61.39L45.94 62.16L46.16 62.92L46.38 63.67L46.60 64.42L46.82 65.17L47.04 65.91L47.26 66.64L47.48 67.38L47.70 68.11L47.92 68.83L48.14 69.55L48.36 70.26L48.58 70.97L48.80 71.68L49.02 72.38L49.24 73.08L49.46 73.77L49.68 74.46L49.90 75.15L50.12 75.82L50.34 76.50L50.56 77.17L50.78 77.84L51.00 78.50L51.22 79.16L51.44 79.81L51.66 80.46L51.88 81.10L52.10 81.74L52.32 82.38L52.54 83.01L52.76 83.64L52.98 84.26L53.20 84.88L53.42 85.49L53.64 86.10L53.86 86.71L54.08 87.31L54.30 87.91L54.52 88.50L54.74 89.08L54.96 89.67L55.18 90.25L55.40 90.82L55.62 91.39L55.84 91.96L56.06 92.52L56.28 93.07L56.50 93.62L56.72 94.17L56.94 94.72L57.16 95.26L57.38 95.79L57.60 96.32L57.82 96.85L58.04 97.37L58.26 97.88L58.48 98.40L58.70 98.91L58.92 99.41L59.14 99.91L59.36 100.40L59.58 100.89L59.80 101.38L60.02 101.86L60.24 102.34L60.46 102.81L60.68 103.28L60.90 103.75L61.12 104.20L61.34 104.66L61.56 105.11L61.78 105.56L62.00 106.00L62.22 106.44L62.44 106.87L62.66 107.30L62.88 107.72L63.10 108.15L63.32 108.56L63.54 108.97L63.76 109.38L63.98 109.78L64.20 110.18L64.42 110.57L64.64 110.96L64.86 111.35L65.08 111.73L65.30 112.10L65.52 112.48L65.74 112.84L65.96 113.21L66.18 113.57L66.40 113.92L66.62 114.27L66.84 114.62L67.06 114.96L67.28 115.29L67.50 115.62L67.72 115.95L67.94 116.28L68.16 116.60L68.38 116.91L68.60 117.22L68.82 117.53L69.04 117.83L69.26 118.12L69.48 118.42L69.70 118.71L69.92 118.99L70.14 119.27L70.36 119.54L70.58 119.81L70.80 120.08L71.02 120.34L71.24 120.60L71.46 120.85L71.68 121.10L71.90 121.34L72.12 121.58L72.34 121.82L72.56 122.05L72.78 122.28L73.00 122.50L73.22 122.72L73.44 122.93L73.66 123.14L73.88 123.34L74.10 123.54L74.32 123.74L74.54 123.93L74.76 124.12L74.98 124.30L75.20 124.48L75.42 124.65L75.64 124.82L75.86 124.99L76.08 125.15L76.30 125.30L76.52 125.46L76.74 125.60L76.96 125.75L77.18 125.89L77.40 126.02L77.62 126.15L77.84 126.28L78.06 126.40L78.28 126.51L78.50 126.62L78.72 126.73L78.94 126.84L79.16 126.94L79.38 127.03L79.60 127.12L79.82 127.21L80.04 127.29L80.26 127.36L80.48 127.44L80.70 127.50L80.92 127.57L81.14 127.63L81.36 127.68L81.58 127.73L81.80 127.78L82.02 127.82L82.24 127.86L82.46 127.89L82.68 127.92L82.90 127.95L83.12 127.96L83.34 127.98L83.56 127.99L83.78 128.00L84.00 128.00L84.22 128.00L84.44 127.99L84.66 127.98L84.88 127.96L85.10 127.95L85.32 127.92L85.54 127.89L85.76 127.86L85.98 127.82L86.20 127.78L86.42 127.73L86.64 127.68L86.86 127.63L87.08 127.57L87.30 127.50L87.52 127.44L87.74 127.36L87.96 127.29L88.18 127.21L88.40 127.12L88.62 127.03L88.84 126.94L89.06 126.84L89.28 126.73L89.50 126.62L89.72 126.51L89.94 126.40L90.16 126.28L90.38 126.15L90.60 126.02L90.82 125.89L91.04 125.75L91.26 125.60L91.48 125.46L91.70 125.30L91.92 125.15L92.14 124.99L92.36 124.82L92.58 124.65L92.80 124.48L93.02 124.30L93.24 124.12L93.46 123.93L93.68 123.74L93.90 123.54L94.12 123.34L94.34 123.14L94.56 122.93L94.78 122.72L95.00 122.50L95.22 122.28L95.44 122.05L95.66 121.82L95.88 121.58L96.10 121.34L96.32 121.10L96.54 120.85L96.76 120.60L96.98 120.34L97.20 120.08L97.42 119.81L97.64 119.54L97.86 119.27L98.08 118.99L98.30 118.71L98.52 118.42L98.74 118.12L98.96 117.83L99.18 117.53L99.40 117.22L99.62 116.91L99.84 116.60L100.06 116.28L100.28 115.95L100.50 115.62L100.72 115.29L100.94 114.96L101.16 114.62L101.38 114.27L101.60 113.92L101.82 113.57L102.04 113.21L102.26 112.84L102.48 112.48L102.70 112.10L102.92 111.73L103.14 111.35L103.36 110.96L103.58 110.57L103.80 110.18L104.02 109.78L104.24 109.38L104.46 108.97L104.68 108.56L104.90 108.15L105.12 107.72L105.34 107.30L105.56 106.87L105.78 106.44L106.00 106.00L106.22 105.56L106.44 105.11L106.66 104.66L106.88 104.20L107.10 103.75L107.32 103.28L107.54 102.81L107.76 102.34L107.98 101.86L108.20 101.38L108.42 100.89L108.64 100.40L108.86 99.91L109.08 99.41L109.30 98.90L109.52 98.40L109.74 97.88L109.96 97.37L110.18 96.85L110.40 96.32L110.62 95.79L110.84 95.26L111.06 94.72L111.28 94.17L111.50 93.62L111.72 93.07L111.94 92.52L112.16 91.96L112.38 91.39L112.60 90.82L112.82 90.25L113.04 89.67L113.26 89.08L113.48 88.50L113.70 87.91L113.92 87.31L114.14 86.71L114.36 86.10L114.58 85.49L114.80 84.88L115.02 84.26L115.24 83.64L115.46 83.01L115.68 82.38L115.90 81.74L116.12 81.10L116.34 80.46L116.56 79.81L116.78 79.16L117.00 78.50L117.22 77.84L117.44 77.17L117.66 76.50L117.88 75.82L118.10 75.15L118.32 74.46L118.54 73.77L118.76 73.08L118.98 72.38L119.20 71.68L119.42 70.97L119.64 70.26L119.86 69.55L120.08 68.83L120.30 68.10L120.52 67.38L120.74 66.64L120.96 65.91L121.18 65.17L121.40 64.42L121.62 63.67L121.84 62.92L122.06 62.16L122.28 61.39L122.50 60.62L122.72 59.85L122.94 59.08L123.16 58.30L123.38 57.51L123.60 56.72L123.82 55.93L124.04 55.13L124.26 54.32L124.48 53.52L124.70 52.71L124.92 51.89L125.14 51.07L125.36 50.24L125.58 49.41L125.80 48.58L126.02 47.74L126.24 46.90L126.46 46.05L126.68 45.20L126.90 44.34L127.12 43.48L127.34 42.62L127.56 41.75L127.78 40.88L128.00 40.00L128.22 39.12L128.44 38.23L128.66 37.34L128.88 36.44L129.10 35.55L129.32 34.64L129.54 33.73L129.76 32.82L129.98 31.90L130.20 30.98L130.42 30.05L130.64 29.12L130.86 28.19L131.08 27.25L131.30 26.30L131.52 25.36L131.74 24.40L131.96 23.45L132.18 22.49L132.40 21.52L132.62 20.55L132.84 19.58L133.06 18.60L133.28 17.61L133.50 16.62L133.72 15.63'/><circle cx='84.0' cy='128.0' r='3.2' fill='currentColor'/></svg></p>",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Funkcja $f(x)=ax^2+bx+c$ ma $a<0$ i $\\Delta<0$. Który wykres jest wykresem $f$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "$a<0$: ramiona w dół (B lub C). $\\Delta<0$: brak miejsc zerowych, wykres pod osią $Ox$. Odpowiedź C."
+        },
+        {
+          "q": "Funkcja $f(x)=ax^2+bx+c$ ma $a>0$ i $b>0$. Który wykres jest wykresem $f$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "key": 3
+            }
+          ],
+          "solution": "$a>0$: wykres A lub D. $b=-2ap$, więc $b>0$ wymaga $p<0$, czyli wierzchołka na lewo od osi $Oy$. To wykres D ($p=-2$)."
+        },
+        {
+          "q": "Dla funkcji $f(x)=ax^2+bx+c$ mamy $\\Delta>0$ i $c>0$. Który wykres jest wykresem $f$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$\\Delta>0$: wykresy A i B. $c=f(0)>0$ tylko dla B (przecina oś $Oy$ w $(0,3)$)."
+        },
+        {
+          "q": "Dla funkcji $f(x)=ax^2+bx+c$ mamy $a>0$, $\\Delta>0$ oraz wierzchołek o dodatniej odciętej. Który wykres jest wykresem $f$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$a>0$ i $\\Delta>0$ to tylko wykres A, a jego wierzchołek $(1,-4)$ ma dodatnią odciętą."
+        },
+        {
+          "q": "Podaj miejsca zerowe funkcji, której wykresem jest B (wzór $f(x)=-(x+1)^2+4$).",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "-3",
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "1; -3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$-(x+1)^2+4=0$, $(x+1)^2=4$, $x+1=\\mp2$, czyli $x=-3$ lub $x=1$. Zgadza się z rysunkiem (wierzchołek $(-1,4)$)."
+        }
+      ]
+    },
+    {
+      "label": "Zadanie złożone · łańcuch przesunięć",
+      "prompt": "Dana jest funkcja $f(x)=x^2-4x+1$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj wierzchołek paraboli $y=f(x)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "-3"
+            }
+          ],
+          "solution": "$p=\\frac42=2$, $q=f(2)=4-8+1=-3$."
+        },
+        {
+          "q": "Wykres $f$ przesunięto o wektor $[-3,5]$ i otrzymano wykres funkcji $g$. Podaj wierzchołek paraboli $y=g(x)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$(2-3,\\,-3+5)=(-1,2)$."
+        },
+        {
+          "q": "Zapisz wzór funkcji $g$ w postaci ogólnej.",
+          "answers": [
+            {
+              "type": "expr",
+              "label": "$g(x) =$",
+              "key": "x^2+2*x+3",
+              "simple": false,
+              "tests": [
+                {
+                  "in": "(x+1)^2+2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "x^2-2x+3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$g(x)=(x+1)^2+2=x^2+2x+1+2=x^2+2x+3$. (Albo $f(x+3)+5=(x+3)^2-4(x+3)+1+5$, to samo.)"
+        },
+        {
+          "q": "Ile miejsc zerowych ma funkcja $g$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "brak",
+                "jedno",
+                "dwa"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$\\Delta=4-12=-8<0$ (albo: $q=2>0$ i ramiona w górę), więc brak miejsc zerowych."
+        },
+        {
+          "q": "Podaj zbiór wartości funkcji $g$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_g =$",
+              "key": "<2;inf)",
+              "tests": [
+                {
+                  "in": "[2, inf)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a>0$, $q=2$, więc $\\langle 2,+\\infty)$."
+        },
+        {
+          "q": "Wykres $g$ przesunięto o wektor $[u,v]$ tak, że jego wierzchołek znalazł się w punkcie $(0,0)$. Podaj $u$ i $v$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$u =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$v =$",
+              "key": "-2"
+            }
+          ],
+          "solution": "Z $(-1,2)$ do $(0,0)$: $u=0-(-1)=1$, $v=0-2=-2$. Otrzymujemy wykres $y=x^2$."
+        }
+      ]
+    },
+    {
+      "label": "Zadanie złożone · symetria i zbiór wartości",
+      "prompt": "Dana jest funkcja $f(x)=-(x+1)(x-5)$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Oblicz $p$ i $q$: współrzędne wierzchołka paraboli $y=f(x)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "9"
+            }
+          ],
+          "solution": "$p=\\frac{-1+5}{2}=2$, $q=f(2)=-(3)(-3)=9$."
+        },
+        {
+          "q": "Podaj $x\\neq-3$, dla którego $f(x)=f(-3)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x =$",
+              "key": "7"
+            }
+          ],
+          "solution": "Oś symetrii $x=2$, więc $x=2\\cdot2-(-3)=7$. Sprawdzenie: $f(7)=-(8)(2)=-16$."
+        },
+        {
+          "q": "Rozwiąż równanie $f(x)=8$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x \\in$",
+              "key": [
+                "1",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "3; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$-x^2+4x+5=8$, $x^2-4x+3=0$, $\\Delta=4$, $x=1$ lub $x=3$. Rozwiązania leżą symetrycznie względem $x=2$."
+        },
+        {
+          "q": "Podaj zbiór wartości funkcji $f$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW_f =$",
+              "key": "(-inf;9>",
+              "tests": [
+                {
+                  "in": "(-inf, 9]",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;9)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a<0$, $q=9$, więc $(-\\infty,9\\rangle$."
+        },
+        {
+          "q": "Wskaż liczbę rozwiązań równania $f(x)=k$ dla podanego $k$.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "brak",
+                "jedno",
+                "dwa"
+              ],
+              "key": 1,
+              "label": "$k=9$:"
+            },
+            {
+              "type": "choice",
+              "options": [
+                "brak",
+                "jedno",
+                "dwa"
+              ],
+              "key": 0,
+              "label": "$k=10$:"
+            },
+            {
+              "type": "choice",
+              "options": [
+                "brak",
+                "jedno",
+                "dwa"
+              ],
+              "key": 2,
+              "label": "$k=5$:"
+            }
+          ],
+          "solution": "Prosta $y=k$ przecina parabolę (ramiona w dół, $q=9$): dla $k=9$ w wierzchołku, czyli w jednym punkcie; dla $k=10>9$ wcale; dla $k=5<9$ w dwóch punktach."
+        }
+      ]
+    }
+  ]
+}

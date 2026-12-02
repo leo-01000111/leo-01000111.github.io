@@ -922,3 +922,67 @@ body.lang-en [data-pl]{ display:none; }
   overflow-wrap:anywhere;
 }
 .karty-toast[hidden]{ display:none; }
+
+/* Karty pracy: series groups and progress */
+.karty-series-item{ grid-column:1 / -1; }
+.karty-series{
+  scroll-margin-top:80px;
+  background:var(--bg-panel);
+  border:1px solid var(--line-faint);
+  border-radius:var(--radius);
+}
+.karty-series[open]{ border-color:var(--line); }
+.karty-series-head{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:12px 14px 12px 40px;
+  cursor:pointer;
+  list-style:none;
+  position:relative;
+  border-radius:var(--radius);
+  transition:background 0.15s;
+}
+.karty-series-head::-webkit-details-marker{ display:none; }
+.karty-series-head::before{
+  content:"";
+  position:absolute;
+  left:16px; top:17px;
+  width:7px; height:7px;
+  border-right:2px solid var(--accent);
+  border-bottom:2px solid var(--accent);
+  transform:rotate(-45deg);
+  transition:transform 0.15s;
+}
+.karty-series[open] > .karty-series-head::before{ transform:rotate(45deg); top:15px; }
+.karty-series-head:hover, .karty-series-head:focus-visible{ background:#ede6dd; outline:none; }
+.karty-series-list{
+  list-style:none;
+  margin:0;
+  padding:4px 12px 12px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:8px;
+}
+.karta-part{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  column-gap:10px;
+  row-gap:2px;
+  background:var(--bg);
+}
+.karta-part .karta-title{ grid-column:2; }
+.karta-part .karta-meta{ grid-column:2; margin-top:0; }
+.karta-num{
+  grid-row:1 / span 2;
+  font-family:var(--font-mono);
+  font-weight:600;
+  color:var(--accent);
+  min-width:1.4em;
+}
+.karta-prog{
+  font-weight:600;
+  color:var(--accent);
+}
+.karta-prog::before{ content:"✓ "; }
+.karta-prog.is-done{ color:#2e7d4f; }

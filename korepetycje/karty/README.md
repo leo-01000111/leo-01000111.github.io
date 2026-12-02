@@ -19,7 +19,8 @@ Public link of a sheet: `https://www.leongorecki.eu/korepetycje/karty/<id>/`
   "id": "e8-uklady-rownan",              // = file name, lowercase-with-dashes
   "track": "e8",                         // e8 | matura | fizyka
   "levels": ["PP"],                      // matura only: PP and/or PR
-  "order": 1,                            // optional, position in the menu
+  "series": "funkcja-kwadratowa",        // optional, see "Series" below
+  "order": 1,                            // optional, position in the menu (part number in a series)
   "kicker": "Matematyka · Klasa 8",      // small line above the title
   "title": "Układy równań",
   "subtitle": "Metoda podstawiania · zadania trudniejsze",
@@ -57,6 +58,31 @@ are HTML with KaTeX math: `$...$` inline, `$$...$$` display. In JSON every
 backslash is doubled: `\\frac{1}{2}`, `\\cdot`, `\\begin{cases} ... \\\\ ... \\end{cases}`.
 Use `{,}` for a decimal comma inside math: `$0{,}5x$`.
 
+## Series
+
+A topic split over several sheets is a series. Register it once in `series.json`
+(not in `sheets/`):
+
+```json
+"funkcja-kwadratowa": {
+  "track": "matura", "order": 1, "parts": 9,
+  "title": "Funkcja kwadratowa",
+  "description": "One sentence for the menu."
+}
+```
+
+Each sheet of the series gets `"series": "<id>"` and `"order"` = its part number.
+The build then:
+- shows the series in its track as ONE collapsible row (sorted among the other sheets
+  by the series `order`), opening to the numbered parts; "5 z 9 kart" until all
+  `parts` exist;
+- adds a nav line above and below each sheet: series name, "część N/9", previous / next;
+- gives the row a link `/korepetycje/#seria-<id>` that opens the right tab and the
+  group (right-click the row to copy it).
+
+Progress: each sheet stores `{ok, n}` in localStorage (`karty-score:<id>`); the menu
+shows "✓ ok/n" next to every sheet a student has started (any track).
+
 ## Answer types
 
 | type | student types | key | checks |
@@ -68,6 +94,8 @@ Use `{,}` for a decimal comma inside math: `$0{,}5x$`.
 | `choice` | clicks an option | option index (0-based) | `"options": ["$<$", "$>$", "$=$"]` |
 | `order` | clicks items in order | item indices, first to last | `"items": ["$2^{10}$", "$4^4$", ...]`; the UI says "od najmniejszej do największej" |
 | `self` | nothing; reads the solution and marks himself | none | needs `solution` on the part. Use for proofs ("Wykaż") and anything a browser cannot check. |
+| `interval` | `(-inf; -2) u <3; inf)`, `(−∞, −2) ∪ ⟨3, +∞)`, `[1; 5]`, `{2}`, `R`, `brak` | a string in the same notation, e.g. `"(-inf;-2)u<3;inf)"`, `"R\\{2}"`, `"∅"` | same set of reals. Unions are merged and order-free. Right ends but wrong brackets give "bad" with a hint about brackets. Ends may be `sqrt(2)`, `1/2`, `pi`. |
+| `set` | `-2; 3`, `x1 = -2 lub x2 = 3`, `{-2; 3}`, `brak` | a list `["-2","3"]`; `[]` = no solutions | the same finite set of numbers, any order. Missing solutions give "bad" with "To nie wszystkie rozwiązania". Use it for "rozwiąż równanie" with several roots. |
 
 Optional on any answer:
 

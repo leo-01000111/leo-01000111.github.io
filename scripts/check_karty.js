@@ -28,6 +28,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     else if (a.type === 'expr' || a.type === 'pow' || a.type === 'sci') run(a.key, 'ok');
     else if (a.type === 'choice') run(String(a.key), 'ok');
     else if (a.type === 'order') run(a.key.join(','), 'ok');
+    else if (a.type === 'interval') run(a.key, 'ok');
+    else if (a.type === 'set') run(a.key.join('; ') || '∅', 'ok');
     (a.tests || []).forEach((tc) => run(tc.in, tc.expect));
   })));
 }
@@ -52,6 +54,22 @@ const self = [
   ['expr', { key: '2*cos(4*t)' }, '2cos4t', 'bad'],
   ['expr', { key: '0.03*pi*cos(pi*t)', rtol: 0.01 }, '0,0942cos(πt)', 'ok'], ['expr', { key: '0.03*pi*cos(pi*t)', rtol: 0.01 }, '0,09cos(πt)', 'bad'],
   ['expr', { key: '0.03*pi*cos(pi*t)', rtol: 0.01 }, '0,03πcos(πt)', 'ok'],
+  // interval
+  ['interval', { key: '(-inf;-2)u<3;inf)' }, '(−∞, −2) ∪ ⟨3, +∞)', 'ok'], ['interval', { key: '(-inf;-2)u<3;inf)' }, 'x∈(-oo;-2) U [3;+inf)', 'ok'],
+  ['interval', { key: '(-inf;-2)u<3;inf)' }, '<3;inf)u(-inf;-2)', 'ok'], ['interval', { key: '(-inf;-2)u<3;inf)' }, '(-inf;-2>u<3;inf)', 'bad'],
+  ['interval', { key: '(-inf;-2)u<3;inf)' }, '(-inf;-2)u(3;inf)', 'bad'], ['interval', { key: '(-inf;-2)u<3;inf)' }, '(-inf;2)u<3;inf)', 'bad'],
+  ['interval', { key: '<1;5>' }, '[1, 5]', 'ok'], ['interval', { key: '<1;5>' }, '<1;3>u<3;5>', 'ok'], ['interval', { key: '<1;5>' }, '<1;3)u(3;5>', 'bad'],
+  ['interval', { key: '(1/2;3,5)' }, '(0,5; 7/2)', 'ok'], ['interval', { key: '(-sqrt(2);sqrt(2))' }, '(-√2; √2)', 'ok'],
+  ['interval', { key: 'R' }, '(-inf;inf)', 'ok'], ['interval', { key: 'R\\{2}' }, '(-inf;2)u(2;inf)', 'ok'], ['interval', { key: 'R\\{2}' }, 'R', 'bad'],
+  ['interval', { key: '∅' }, 'brak', 'ok'], ['interval', { key: '{2}' }, '<2;2>', 'ok'], ['interval', { key: '{-1;2}' }, '{2;-1}', 'ok'],
+  ['interval', { key: '(-inf;1)u(5;inf)' }, '<-inf;1)u(5;inf)', 'bad'], ['interval', { key: '<3;inf)' }, '<3;inf>', 'bad'],
+  ['interval', { key: '(-inf;-2)u<3;inf)' }, 'abc', 'error'], ['interval', { key: '(-inf;-2)u<3;inf)' }, '(-2,5,3)', 'error'],
+  // set
+  ['set', { key: ['-2', '3'] }, '3; -2', 'ok'], ['set', { key: ['-2', '3'] }, 'x1 = -2 lub x2 = 3', 'ok'], ['set', { key: ['-2', '3'] }, '{-2; 3}', 'ok'],
+  ['set', { key: ['-2', '3'] }, '-2', 'bad'], ['set', { key: ['-2', '3'] }, '-2; 3; 4', 'bad'], ['set', { key: ['-2', '3'] }, '-2, 3', 'ok'],
+  ['set', { key: ['2.5'] }, '2,5', 'ok'], ['set', { key: ['1-sqrt(2)', '1+sqrt(2)'] }, '1+√2; 1-√2', 'ok'],
+  ['set', { key: [] }, '∅', 'ok'], ['set', { key: [] }, '0', 'bad'], ['set', { key: ['0'] }, '0', 'ok'], ['set', { key: ['2'] }, '2; 2', 'ok'],
+  ['set', { key: ['-2', '3'] }, 'abc', 'error'],
 ];
 for (const [type, ans, input, expect] of self) {
   n++;

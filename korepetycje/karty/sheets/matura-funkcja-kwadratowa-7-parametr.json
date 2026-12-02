@@ -1,0 +1,2083 @@
+{
+  "id": "matura-funkcja-kwadratowa-7-parametr",
+  "track": "matura",
+  "series": "funkcja-kwadratowa",
+  "levels": [
+    "PR"
+  ],
+  "order": 7,
+  "kicker": "Matematyka · Funkcja kwadratowa · część 7/9",
+  "title": "Równania z parametrem",
+  "subtitle": "Liczba pierwiastków · znaki pierwiastków · wzory Viète'a · wierzchołek · zadania złożone",
+  "description": "Równania i nierówności kwadratowe z parametrem na poziomie rozszerzonym: warunki na Δ, wzory Viète'a, a = 0, wierzchołek paraboli i zadania maturalne wieloetapowe.",
+  "date": "2026-12-02",
+  "intro": "W zadaniach z parametrem $m$ zawsze zaczynaj od pytania: czy współczynnik przy $x^2$ może być zerem? Jeśli tak, rozważ osobno ten przypadek, bo wtedy równanie jest liniowe. Dla $a\\neq0$ liczbę pierwiastków określa $\\Delta=b^2-4ac$: dwa różne dla $\\Delta>0$, jeden (podwójny) dla $\\Delta=0$, brak dla $\\Delta<0$. Warunki na znaki i inne zależności pierwiastków zapisujemy wzorami Viète'a: $x_1+x_2=-\\frac ba$, $x_1x_2=\\frac ca$ (przy $\\Delta\\ge0$). Nierówność kwadratowa $f(x)>0$ prawdziwa dla każdego $x$ wymaga $a>0$ i $\\Delta<0$, a przypadek $a=0$ trzeba sprawdzić osobno. Odpowiedzi dla $m$ wpisuj jako przedziały, np. <code>(-inf; 0) u (0; 4)</code>, albo wszystkie liczby oprócz kilku: <code>R\\{-2; 2}</code>. Gdy odpowiedzią są pojedyncze wartości, wpisz je po średniku, np. <code>-2; 3</code>. Brak takich $m$: <code>brak</code>. W tekście zadań domknięty koniec przedziału zapisano jako $\\langle a, b\\rangle$. Ostatnie siedem zadań to zadania złożone w stylu matury rozszerzonej. Każdy warunek ma osobne pole, a ostatnie pole to odpowiedź końcowa: część wspólna wszystkich warunków.",
+  "tasks": [
+    {
+      "label": "Ile rozwiązań? Warunek na Δ",
+      "prompt": "Ile rozwiązań rzeczywistych ma równanie? Podaj liczbę.",
+      "cols": 3,
+      "parts": [
+        {
+          "q": "$x^2-6x+9=0$",
+          "answers": [
+            {
+              "type": "num",
+              "key": "1",
+              "label": "liczba rozwiązań:"
+            }
+          ],
+          "solution": "$\\Delta=36-36=0$, jedno rozwiązanie ($x=3$)."
+        },
+        {
+          "q": "$2x^2+x+3=0$",
+          "answers": [
+            {
+              "type": "num",
+              "key": "0",
+              "label": "liczba rozwiązań:"
+            }
+          ],
+          "solution": "$\\Delta=1-24=-23<0$, brak rozwiązań."
+        },
+        {
+          "q": "$3x^2-7x+2=0$",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2",
+              "label": "liczba rozwiązań:"
+            }
+          ],
+          "solution": "$\\Delta=49-24=25>0$, dwa rozwiązania."
+        }
+      ]
+    },
+    {
+      "prompt": "Dla jakich wartości parametru $m$ równanie $x^2-4x+m=0$:",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "ma dwa różne pierwiastki rzeczywiste",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;4)",
+              "tests": [
+                {
+                  "in": "(−∞, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;4>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=16-4m$. Dwa pierwiastki, gdy $\\Delta>0$: $16-4m>0$, czyli $m<4$."
+        },
+        {
+          "q": "ma dokładnie jedno rozwiązanie",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "{4}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1234",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=0$: $16-4m=0$, czyli $m=4$ (pierwiastek podwójny $x=2$)."
+        },
+        {
+          "q": "nie ma rozwiązań rzeczywistych",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(4;inf)",
+              "tests": [
+                {
+                  "in": "(4, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<4;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta<0$: $16-4m<0$, czyli $m>4$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dla jakich wartości parametru $m$ równanie $x^2+mx+9=0$:",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "ma dwa różne pierwiastki rzeczywiste",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-6)u(6;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −6) ∪ (6, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-6>u(6;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=m^2-36>0 \\iff (m-6)(m+6)>0$. Parabola $y=m^2-36$ jest nad osią na zewnątrz miejsc zerowych: $m\\in(-\\infty,-6)\\cup(6,+\\infty)$."
+        },
+        {
+          "q": "ma jeden pierwiastek podwójny",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-6",
+                "6"
+              ],
+              "tests": [
+                {
+                  "in": "{6; -6}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-6",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=0$: $m^2=36$, czyli $m=-6$ lub $m=6$."
+        },
+        {
+          "q": "nie ma rozwiązań rzeczywistych",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-6;6)",
+              "tests": [
+                {
+                  "in": "(−6, 6)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-6;6)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta<0$: $m^2<36$, czyli $m\\in(-6,6)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $mx^2-4x+1=0$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Ile rozwiązań ma równanie dla $m=0$?",
+          "answers": [
+            {
+              "type": "num",
+              "key": "1",
+              "label": "liczba rozwiązań:"
+            }
+          ],
+          "solution": "Dla $m=0$ mamy $-4x+1=0$. To równanie liniowe ma jedno rozwiązanie $x=\\frac14$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne rozwiązania?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)u(0;4)",
+              "tests": [
+                {
+                  "in": "(−∞, 0) ∪ (0, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0>u(0;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dwa rozwiązania wymagają równania kwadratowego: $m\\neq0$, oraz $\\Delta>0$. $\\Delta=16-4m>0\\iff m<4$. Razem: $m\\in(-\\infty,0)\\cup(0,4)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie jedno rozwiązanie?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "0",
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "{4; 0}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Jedno rozwiązanie mamy w dwóch przypadkach: gdy równanie jest liniowe ($m=0$) albo gdy $\\Delta=0$, czyli $m=4$. Odpowiedź: $m=0$ lub $m=4$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie nie ma rozwiązań?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(4;inf)",
+              "tests": [
+                {
+                  "in": "(4, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<4;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $m=0$ rozwiązanie jest, więc zostaje $m\\neq0$ i $\\Delta<0$: $m>4$."
+        }
+      ]
+    },
+    {
+      "prompt": "Wybierz poprawną odpowiedź.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Równanie $(m-1)x^2+2x+1=0$ ma dwa różne pierwiastki rzeczywiste wtedy i tylko wtedy, gdy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m\\in(-\\infty,2)$",
+                "$m\\in(-\\infty,1)\\cup(1,2)$",
+                "$m\\in(-\\infty,2\\rangle$",
+                "$m\\in(1,2)$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Potrzeba $m-1\\neq0$ oraz $\\Delta=4-4(m-1)=8-4m>0$, czyli $m<2$. Razem $m\\in(-\\infty,1)\\cup(1,2)$. Odpowiedź B."
+        },
+        {
+          "q": "Równanie $x^2-2mx+4=0$ ma dokładnie jedno rozwiązanie wtedy i tylko wtedy, gdy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m=2$",
+                "$m=-2$ lub $m=2$",
+                "$m=4$",
+                "$m=-4$ lub $m=4$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$\\Delta=4m^2-16=0\\iff m^2=4\\iff m=-2$ lub $m=2$. Odpowiedź B."
+        },
+        {
+          "q": "Równanie $mx^2+4x+m=0$ nie ma rozwiązań rzeczywistych wtedy i tylko wtedy, gdy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m\\in(-\\infty,-2)\\cup(2,+\\infty)$",
+                "$m\\in(-2,2)$",
+                "$m\\in(-\\infty,-2\\rangle\\cup\\langle2,+\\infty)$",
+                "$m\\in\\mathbb R\\setminus\\{0\\}$"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Dla $m=0$ równanie ma postać $4x=0$ i ma rozwiązanie $x=0$, więc $m\\neq0$. Dalej $\\Delta=16-4m^2<0\\iff m^2>4\\iff m<-2$ lub $m>2$. Odpowiedź A."
+        }
+      ]
+    },
+    {
+      "label": "Znaki pierwiastków",
+      "prompt": "Dla jakich wartości parametru $m$ równanie $x^2-3x+m=0$:",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "ma dwa różne pierwiastki rzeczywiste",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;9/4)",
+              "tests": [
+                {
+                  "in": "(−∞, 9/4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;9/4>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=9-4m>0\\iff m<\\frac94$."
+        },
+        {
+          "q": "ma dwa pierwiastki różnych znaków",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)",
+              "tests": [
+                {
+                  "in": "(−∞, 0)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Warunek: $x_1x_2<0$. Z wzorów Viète'a $x_1x_2=m$, więc $m<0$. Wtedy $\\Delta=9-4m>0$ jest spełnione samo (gdy $ac<0$, zawsze $\\Delta>0$)."
+        },
+        {
+          "q": "ma dwa różne pierwiastki dodatnie",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(0;9/4)",
+              "tests": [
+                {
+                  "in": "(0, 9/4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<0;9/4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Warunki: $\\Delta>0$, $x_1+x_2>0$, $x_1x_2>0$. Mamy $m<\\frac94$, $x_1+x_2=3>0$ (zawsze), $x_1x_2=m>0$. Razem $m\\in(0,\\frac94)$."
+        },
+        {
+          "q": "ma dwa różne pierwiastki ujemne",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "∅",
+              "tests": [
+                {
+                  "in": "brak",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Potrzeba $x_1+x_2<0$, ale $x_1+x_2=3>0$ dla każdego $m$. Nie ma takich $m$: zbiór pusty."
+        }
+      ]
+    },
+    {
+      "prompt": "Dla jakich wartości parametru $m$ równanie $x^2+mx+m+3=0$:",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "ma dwa różne pierwiastki rzeczywiste",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-2)u(6;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (6, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2>u(6;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=m^2-4(m+3)=m^2-4m-12=(m-6)(m+2)>0\\iff m<-2$ lub $m>6$."
+        },
+        {
+          "q": "ma dwa pierwiastki różnych znaków",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-3)",
+              "tests": [
+                {
+                  "in": "(−∞, −3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1x_2=m+3<0\\iff m<-3$. Wtedy $\\Delta>0$ (bo $m<-3<-2$), więc wynik: $m<-3$."
+        },
+        {
+          "q": "ma dwa różne pierwiastki dodatnie",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-3;-2)",
+              "tests": [
+                {
+                  "in": "(−3, −2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-3;-2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta>0$: $m<-2$ lub $m>6$. $x_1+x_2=-m>0$: $m<0$. $x_1x_2=m+3>0$: $m>-3$. Część wspólna: $m\\in(-3,-2)$."
+        },
+        {
+          "q": "ma dwa różne pierwiastki ujemne",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(6;inf)",
+              "tests": [
+                {
+                  "in": "(6, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<6;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta>0$: $m<-2$ lub $m>6$. $x_1+x_2=-m<0$: $m>0$. $x_1x_2=m+3>0$: $m>-3$. Część wspólna: $m\\in(6,+\\infty)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Wybierz poprawną odpowiedź.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Równanie $x^2-6x+m=0$ ma dwa różne pierwiastki dodatnie wtedy i tylko wtedy, gdy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m\\in(0,9)$",
+                "$m\\in(-\\infty,9)$",
+                "$m\\in(0,9\\rangle$",
+                "$m\\in(9,+\\infty)$"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$\\Delta=36-4m>0\\iff m<9$; $x_1+x_2=6>0$; $x_1x_2=m>0$. Razem $m\\in(0,9)$. Odpowiedź A."
+        },
+        {
+          "q": "Równanie $x^2+mx-4=0$",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "dla każdej liczby $m$ ma dwa pierwiastki różnych znaków",
+                "dla $m>0$ ma dwa pierwiastki dodatnie",
+                "dla pewnej liczby $m$ ma pierwiastek podwójny",
+                "dla $m<0$ nie ma pierwiastków rzeczywistych"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$x_1x_2=-4<0$ i $\\Delta=m^2+16>0$ dla każdego $m$. Pierwiastki zawsze mają różne znaki. Odpowiedź A."
+        },
+        {
+          "q": "Suma pierwiastków równania $x^2-(m+2)x+1=0$ jest równa $5$. Wtedy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m=3$",
+                "$m=5$",
+                "$m=-3$",
+                "$m=-7$"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$x_1+x_2=m+2=5$, więc $m=3$. Sprawdzenie: $\\Delta=25-4=21>0$, pierwiastki istnieją. Odpowiedź A."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie $x^2+2mx+m=0$ ma pierwiastki $x_1$, $x_2$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki rzeczywiste?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)u(1;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, 0) ∪ (1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0>u(1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=4m^2-4m=4m(m-1)>0\\iff m<0$ lub $m>1$."
+        },
+        {
+          "q": "Rozwiąż nierówność $x_1^2+x_2^2<6$ (na razie bez warunku na $\\Delta$).",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-1;3/2)",
+              "tests": [
+                {
+                  "in": "(−1, 3/2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;3/2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1+x_2=-2m$, $x_1x_2=m$. $x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=4m^2-2m$. Nierówność $4m^2-2m<6\\iff2m^2-m-3<0$. Pierwiastki: $m=-1$, $m=\\frac32$. Stąd $m\\in(-1,\\frac32)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki, dla których $x_1^2+x_2^2<6$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-1;0)u(1;3/2)",
+              "tests": [
+                {
+                  "in": "(−1, 0) ∪ (1, 3/2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;0)u(1;3/2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Część wspólna warunków: $\\big[(-\\infty,0)\\cup(1,+\\infty)\\big]\\cap(-1,\\frac32)=(-1,0)\\cup(1,\\frac32)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie $x^2-6x+m=0$ ma pierwiastki $x_1$, $x_2$ (gdy istnieją).",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=8$ oblicz $|x_1-x_2|$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2",
+              "label": "$|x_1-x_2|=$"
+            }
+          ],
+          "solution": "$x^2-6x+8=0$, pierwiastki $2$ i $4$, więc $|x_1-x_2|=2$."
+        },
+        {
+          "q": "Dla jakiego $m$ zachodzi $|x_1-x_2|=4$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "5"
+              ],
+              "tests": [
+                {
+                  "in": "{5}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1234",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2=36-4m$. Warunek $36-4m=16$ daje $m=5$ (wtedy $\\Delta=16>0$)."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki oraz $|x_1-x_2|<4$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(5;9)",
+              "tests": [
+                {
+                  "in": "(5, 9)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<5;9)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dwa różne pierwiastki: $(x_1-x_2)^2>0$, czyli $36-4m>0$, $m<9$. Warunek $|x_1-x_2|<4$: $36-4m<16$, $m>5$. Razem $m\\in(5,9)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie $x^2-4x+m=0$ ma pierwiastki $x_1$, $x_2$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki rzeczywiste?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;4)",
+              "tests": [
+                {
+                  "in": "(−∞, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;4>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=16-4m>0\\iff m<4$."
+        },
+        {
+          "q": "Rozwiąż nierówność $\\frac1{x_1}+\\frac1{x_2}<\\frac43$ (zakładamy $m\\neq0$).",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)u(3;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, 0) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0>u(3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\frac1{x_1}+\\frac1{x_2}=\\frac{x_1+x_2}{x_1x_2}=\\frac4m$. Nierówność $\\frac4m<\\frac43$. Dla $m>0$: $m>3$. Dla $m<0$: lewa strona jest ujemna, więc zawsze prawda. Razem $m\\in(-\\infty,0)\\cup(3,+\\infty)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki, dla których $\\frac1{x_1}+\\frac1{x_2}<\\frac43$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)u(3;4)",
+              "tests": [
+                {
+                  "in": "(−∞, 0) ∪ (3, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0>u(3;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Część wspólna z $m<4$: $(-\\infty,0)\\cup(3,4)$. Wartość $m=0$ jest wykluczona (wtedy $x_1x_2=0$)."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie $x^2-mx+2=0$ ma dwa pierwiastki $x_1$, $x_2$, przy czym $x_1=2x_2$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Skoro $x_1=2x_2$, to:",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3",
+              "label": "$x_1+x_2=$",
+              "unit": "$\\cdot\\,x_2$"
+            },
+            {
+              "type": "num",
+              "key": "2",
+              "label": "$x_1x_2=$",
+              "unit": "$\\cdot\\,x_2^2$"
+            }
+          ],
+          "solution": "$x_1+x_2=2x_2+x_2=3x_2$, $x_1x_2=2x_2\\cdot x_2=2x_2^2$."
+        },
+        {
+          "q": "Z wzoru Viète'a $x_1x_2=2$ wyznacz możliwe wartości $x_2$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x_2\\in$",
+              "key": [
+                "-1",
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "{1; -1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$2x_2^2=2$, więc $x_2^2=1$, $x_2=-1$ lub $x_2=1$."
+        },
+        {
+          "q": "Podaj wszystkie wartości $m$, dla których $x_1=2x_2$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-3",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "{3; -3}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$m=x_1+x_2=3x_2$, czyli $m=-3$ lub $m=3$. Sprawdzenie: $\\Delta=m^2-8=1>0$. Pierwiastki to $1$ i $2$ (dla $m=3$) lub $-1$ i $-2$ (dla $m=-3$)."
+        }
+      ]
+    },
+    {
+      "label": "Nierówność prawdziwa dla każdego x",
+      "prompt": "Dla jakich $m$ nierówność jest prawdziwa dla każdej liczby rzeczywistej $x$?",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^2+4x+m>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(4;inf)",
+              "tests": [
+                {
+                  "in": "(4, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<4;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a=1>0$. Potrzeba $\\Delta<0$: $16-4m<0\\iff m>4$."
+        },
+        {
+          "q": "$x^2-2mx+1\\ge0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "<-1;1>",
+              "tests": [
+                {
+                  "in": "⟨−1, 1⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-1;1>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a=1>0$. Nierówność nieostra jest prawdziwa dla każdego $x$, gdy $\\Delta\\le0$ (dopuszczamy jeden pierwiastek). $\\Delta=4m^2-4\\le0\\iff m\\in\\langle-1,1\\rangle$."
+        },
+        {
+          "q": "$-x^2+mx-9<0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-6;6)",
+              "tests": [
+                {
+                  "in": "(−6, 6)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-6;6)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$a=-1<0$, ramiona w dół. Parabola leży pod osią, gdy $\\Delta<0$: $m^2-36<0\\iff m\\in(-6,6)$."
+        },
+        {
+          "q": "$x^2-mx+m>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(0;4)",
+              "tests": [
+                {
+                  "in": "(0, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<0;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=m^2-4m<0\\iff m(m-4)<0\\iff m\\in(0,4)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dla jakich $m$ nierówność jest prawdziwa dla każdej liczby rzeczywistej $x$? (Rozważ osobno $m=0$.)",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Czy $m=0$ spełnia warunek zadania dla nierówności $mx^2-4x+m>0$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "tak",
+                "nie"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Dla $m=0$ mamy $-4x>0$, czyli $x<0$. To nie jest prawda dla każdego $x$. Odpowiedź: nie."
+        },
+        {
+          "q": "$mx^2-4x+m>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(2;inf)",
+              "tests": [
+                {
+                  "in": "(2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ramiona w górę: $m>0$. Do tego $\\Delta=16-4m^2<0\\iff m<-2$ lub $m>2$. Razem $m>2$."
+        },
+        {
+          "q": "$mx^2-4x+m<0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-2)",
+              "tests": [
+                {
+                  "in": "(−∞, −2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ramiona w dół: $m<0$, oraz $\\Delta<0$: $m<-2$ lub $m>2$. Razem $m<-2$."
+        }
+      ]
+    },
+    {
+      "label": "Wierzchołek paraboli",
+      "prompt": "Dana jest funkcja $f(x)=x^2-2mx+3$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=3$ podaj współrzędne wierzchołka $W=(p,q)$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3",
+              "label": "$p=$"
+            },
+            {
+              "type": "num",
+              "key": "-6",
+              "label": "$q=$"
+            }
+          ],
+          "solution": "$f(x)=x^2-6x+3$, $p=\\frac{6}{2}=3$, $q=f(3)=9-18+3=-6$."
+        },
+        {
+          "q": "Dla jakich $m$ wierzchołek leży na prostej $y=-6$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-3",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "{3; -3}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ogólnie $p=m$, $q=f(m)=m^2-2m^2+3=3-m^2$. Warunek $3-m^2=-6$, czyli $m^2=9$: $m=-3$ lub $m=3$."
+        },
+        {
+          "q": "Dla jakich $m$ wierzchołek leży na prostej $y=x+1$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-2",
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "{1; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W=(m,\\,3-m^2)$. Warunek $3-m^2=m+1\\iff m^2+m-2=0\\iff(m+2)(m-1)=0$. Stąd $m=-2$ lub $m=1$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dana jest funkcja $f(x)=x^2-2mx+m+6$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wierzchołek paraboli $y=f(x)$ leży nad osią $Ox$ wtedy i tylko wtedy, gdy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$q>0$",
+                "$q<0$",
+                "$p>0$",
+                "$\\Delta>0$"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Wierzchołek $W=(p,q)$ jest nad osią $Ox$, gdy jego rzędna $q>0$. Odpowiedź A."
+        },
+        {
+          "q": "Dla jakich $m$ wierzchołek leży nad osią $Ox$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;3)",
+              "tests": [
+                {
+                  "in": "(−2, 3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$p=m$, $q=f(m)=m^2-2m^2+m+6=-m^2+m+6>0\\iff m^2-m-6<0\\iff(m-3)(m+2)<0$. Stąd $m\\in(-2,3)$."
+        },
+        {
+          "q": "Dla jakich $m$ wierzchołek leży na osi $Ox$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-2",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "{3; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$q=0\\iff m^2-m-6=0\\iff m=-2$ lub $m=3$."
+        },
+        {
+          "q": "Dla jakich $m$ wykres funkcji $f$ przecina oś $Ox$ w dwóch punktach?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-2)u(3;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2>u(3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ramiona w górę ($a=1>0$), więc dwa miejsca zerowe, gdy wierzchołek jest pod osią: $q<0\\iff m^2-m-6>0\\iff m<-2$ lub $m>3$."
+        }
+      ]
+    },
+    {
+      "prompt": "Wybierz poprawną odpowiedź.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wierzchołek paraboli $y=x^2+(m-3)x+1$ leży na osi $Oy$. Wtedy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m=-3$",
+                "$m=0$",
+                "$m=3$",
+                "$m=6$"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "$p=-\\frac{m-3}{2}=0\\iff m=3$. Odpowiedź C."
+        },
+        {
+          "q": "Wierzchołek paraboli $y=-x^2+4x+m$ leży na prostej $y=2$. Wtedy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m=-2$",
+                "$m=2$",
+                "$m=-6$",
+                "$m=6$"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$p=2$, $q=f(2)=-4+8+m=m+4$. Z warunku $m+4=2$ mamy $m=-2$. Odpowiedź A."
+        },
+        {
+          "q": "Najmniejsza wartość funkcji $f(x)=x^2-4x+m$ jest równa $1$. Wtedy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$m=3$",
+                "$m=5$",
+                "$m=6$",
+                "$m=-3$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Najmniejsza wartość to $q=f(2)=4-8+m=m-4$. Z $m-4=1$ mamy $m=5$. Odpowiedź B."
+        }
+      ]
+    },
+    {
+      "label": "Inne zadania z parametrem",
+      "prompt": "Dla jakich $m$ równanie $(x^2-4)(x-m)=0$:",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "ma dokładnie dwa różne rozwiązania",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-2",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "{2; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Rozwiązania to $-2$, $2$ i $m$. Są dokładnie dwa różne, gdy $m$ pokrywa się z jednym z nich: $m=-2$ lub $m=2$."
+        },
+        {
+          "q": "ma dokładnie trzy różne rozwiązania",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "R\\{-2;2}",
+              "tests": [
+                {
+                  "in": "R \\ {-2; 2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R\\{-2}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Trzy różne rozwiązania $-2$, $2$, $m$ są wtedy, gdy $m\\neq-2$ i $m\\neq2$: $m\\in\\mathbb R\\setminus\\{-2,2\\}$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dana jest funkcja $f(x)=x^2-4x$. Dla jakich $m$ równanie $f(x)=m$:",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "ma dwa różne rozwiązania",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-4;inf)",
+              "tests": [
+                {
+                  "in": "(−4, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-4;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2-4x=m$ to $x^2-4x-m=0$, $\\Delta=16+4m>0\\iff m>-4$. (Inaczej: najmniejsza wartość $f$ to $q=-4$, a prosta $y=m$ przecina parabolę dwa razy, gdy leży nad wierzchołkiem.)"
+        },
+        {
+          "q": "ma dokładnie jedno rozwiązanie",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-4"
+              ],
+              "tests": [
+                {
+                  "in": "{-4}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1234",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Prosta $y=m$ dotyka paraboli w wierzchołku: $m=q=-4$."
+        },
+        {
+          "q": "nie ma rozwiązań",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-4)",
+              "tests": [
+                {
+                  "in": "(−∞, −4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-4>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$m<q=-4$: prosta leży pod wierzchołkiem i nie przecina paraboli."
+        }
+      ]
+    },
+    {
+      "label": "Zadania maturalne złożone",
+      "prompt": "Rozważ równanie $(m-1)x^2-2mx+m+2=0$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=1$ równanie jest liniowe. Podaj jego rozwiązanie.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3/2",
+              "label": "$x=$"
+            }
+          ],
+          "solution": "Dla $m=1$: $0\\cdot x^2-2x+3=0$, czyli $x=\\frac32$."
+        },
+        {
+          "q": "Dla $m\\neq1$ zapisz wyróżnik w postaci $\\Delta=\\alpha m+\\beta$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "-4",
+              "label": "$\\alpha=$"
+            },
+            {
+              "type": "num",
+              "key": "8",
+              "label": "$\\beta=$"
+            }
+          ],
+          "solution": "$\\Delta=(-2m)^2-4(m-1)(m+2)=4m^2-4(m^2+m-2)=-4m+8$."
+        },
+        {
+          "q": "Dla jakich $m$ jest $\\Delta>0$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;2)",
+              "tests": [
+                {
+                  "in": "(−∞, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;2>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$-4m+8>0\\iff m<2$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne rozwiązania?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;1)u(1;2)",
+              "tests": [
+                {
+                  "in": "(−∞, 1) ∪ (1, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;1>u(1;2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Potrzeba równania kwadratowego ($m\\neq1$) i $\\Delta>0$ ($m<2$). Razem $m\\in(-\\infty,1)\\cup(1,2)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie jedno rozwiązanie?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "{2; 1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Albo równanie jest liniowe ($m=1$, jedno rozwiązanie $x=\\frac32$), albo $m\\neq1$ i $\\Delta=0$ ($m=2$). Odpowiedź: $m\\in\\{1,2\\}$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie nie ma rozwiązań?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(2;inf)",
+              "tests": [
+                {
+                  "in": "(2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $m=1$ rozwiązanie istnieje. Dla $m\\neq1$ brak rozwiązań, gdy $\\Delta<0$: $m>2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie $x^2-2mx+3m=0$ ma pierwiastki $x_1$, $x_2$ (gdy istnieją).",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki rzeczywiste?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)u(3;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, 0) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0>u(3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=4m^2-12m=4m(m-3)>0\\iff m<0$ lub $m>3$."
+        },
+        {
+          "q": "Dla $m=-1$ oblicz $x_1^2+x_2^2$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "10",
+              "label": "$x_1^2+x_2^2=$"
+            }
+          ],
+          "solution": "$x^2+2x-3=0$, pierwiastki $-3$ i $1$: $9+1=10$. Albo: $x_1+x_2=-2$, $x_1x_2=-3$, $4+6=10$."
+        },
+        {
+          "q": "Rozwiąż nierówność $x_1^2+x_2^2<10$ (na razie bez warunku na $\\Delta$).",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-1;5/2)",
+              "tests": [
+                {
+                  "in": "(−1, 5/2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;5/2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1+x_2=2m$, $x_1x_2=3m$, więc $x_1^2+x_2^2=4m^2-6m$. Nierówność $4m^2-6m-10<0\\iff2m^2-3m-5<0\\iff(2m-5)(m+1)<0$. Stąd $m\\in(-1,\\frac52)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki, dla których $x_1^2+x_2^2<10$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-1;0)",
+              "tests": [
+                {
+                  "in": "(−1, 0)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;0)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\big[(-\\infty,0)\\cup(3,+\\infty)\\big]\\cap(-1,\\frac52)=(-1,0)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki, dla których $x_1^2+x_2^2=10$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "{-1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1234",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$4m^2-6m=10$ daje $m=-1$ lub $m=\\frac52$. Ale $\\frac52\\in(0,3)$, tam $\\Delta<0$ i pierwiastków rzeczywistych nie ma. Zostaje $m=-1$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $(m+1)x^2-2mx+m-2=0$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=-1$ równanie jest liniowe. Podaj jego rozwiązanie.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3/2",
+              "label": "$x=$"
+            }
+          ],
+          "solution": "Dla $m=-1$: $0\\cdot x^2+2x-3=0$, $x=\\frac32$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie jest kwadratowe i ma dwa różne pierwiastki?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;-1)u(-1;inf)",
+              "tests": [
+                {
+                  "in": "(−2, −1) ∪ (−1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;-1)u(-1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=4m^2-4(m+1)(m-2)=4m^2-4(m^2-m-2)=4m+8>0\\iff m>-2$. Dodatkowo $m\\neq-1$."
+        },
+        {
+          "q": "Dla $m\\neq-1$ rozwiąż nierówność $x_1x_2>0$ (na razie bez warunku na $\\Delta$).",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-1)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1>u(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1x_2=\\frac{m-2}{m+1}>0\\iff(m-2)(m+1)>0\\iff m<-1$ lub $m>2$."
+        },
+        {
+          "q": "Dla $m\\neq-1$ rozwiąż nierówność $x_1+x_2>0$ (na razie bez warunku na $\\Delta$).",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-1)u(0;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (0, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1>u(0;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1+x_2=\\frac{2m}{m+1}>0\\iff2m(m+1)>0\\iff m<-1$ lub $m>0$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki dodatnie?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;-1)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(−2, −1) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;-1)u(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Część wspólna trzech warunków: $\\Delta>0$: $(-2,-1)\\cup(-1,+\\infty)$; $x_1x_2>0$: $(-\\infty,-1)\\cup(2,+\\infty)$; $x_1+x_2>0$: $(-\\infty,-1)\\cup(0,+\\infty)$. Razem $m\\in(-2,-1)\\cup(2,+\\infty)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa pierwiastki różnych znaków?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-1;2)",
+              "tests": [
+                {
+                  "in": "(−1, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1x_2<0\\iff(m-2)(m+1)<0\\iff m\\in(-1,2)$. Na tym przedziale $m>-2$, więc $\\Delta>0$ i pierwiastki istnieją."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie $x^2-2mx+m+2=0$ ma pierwiastki $x_1$, $x_2$ (gdy istnieją).",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki rzeczywiste?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-1)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1>u(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=4m^2-4(m+2)=4(m^2-m-2)=4(m-2)(m+1)>0\\iff m<-1$ lub $m>2$."
+        },
+        {
+          "q": "Dla $m=3$ oblicz $|x_1-x_2|$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "4",
+              "label": "$|x_1-x_2|=$"
+            }
+          ],
+          "solution": "$x^2-6x+5=0$, pierwiastki $1$ i $5$, więc $|x_1-x_2|=4$."
+        },
+        {
+          "q": "Dla jakich $m$ zachodzi $|x_1-x_2|=4$? (Podaj tylko takie $m$, dla których pierwiastki istnieją i są różne.)",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-2",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "{3; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2=4m^2-4m-8$. Warunek $4m^2-4m-8=16\\iff m^2-m-6=0\\iff m=-2$ lub $m=3$. Oba należą do $(-\\infty,-1)\\cup(2,+\\infty)$."
+        },
+        {
+          "q": "Rozwiąż nierówność $|x_1-x_2|<4$ (na razie bez warunku na $\\Delta$).",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;3)",
+              "tests": [
+                {
+                  "in": "(−2, 3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x_1-x_2)^2<16\\iff m^2-m-6<0\\iff(m-3)(m+2)<0\\iff m\\in(-2,3)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki, dla których $|x_1-x_2|<4$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;-1)u(2;3)",
+              "tests": [
+                {
+                  "in": "(−2, −1) ∪ (2, 3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;-1)u(2;3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\big[(-\\infty,-1)\\cup(2,+\\infty)\\big]\\cap(-2,3)=(-2,-1)\\cup(2,3)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $mx^2-4x+m-3=0$ z parametrem $m$. Jego pierwiastki to $x_1$, $x_2$ (gdy istnieją).",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=0$ równanie jest liniowe. Podaj jego rozwiązanie.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "-3/4",
+              "label": "$x=$"
+            }
+          ],
+          "solution": "$-4x-3=0$, $x=-\\frac34$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie jest kwadratowe i ma dwa różne pierwiastki?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-1;0)u(0;4)",
+              "tests": [
+                {
+                  "in": "(−1, 0) ∪ (0, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;0)u(0;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$m\\neq0$. $\\Delta=16-4m(m-3)=-4m^2+12m+16=-4(m-4)(m+1)>0\\iff m\\in(-1,4)$. Razem $m\\in(-1,0)\\cup(0,4)$."
+        },
+        {
+          "q": "Dla $m=1$ oblicz $\\frac1{x_1}+\\frac1{x_2}$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "-2",
+              "label": "$\\frac1{x_1}+\\frac1{x_2}=$"
+            }
+          ],
+          "solution": "$x^2-4x-2=0$, $x_1+x_2=4$, $x_1x_2=-2$, więc $\\frac{x_1+x_2}{x_1x_2}=-2$."
+        },
+        {
+          "q": "Rozwiąż nierówność $\\frac1{x_1}+\\frac1{x_2}>1$ (zakładamy $m\\neq3$, bo dla $m=3$ jest $x_1x_2=0$).",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(3;7)",
+              "tests": [
+                {
+                  "in": "(3, 7)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<3;7)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1+x_2=\\frac4m$, $x_1x_2=\\frac{m-3}{m}$, więc $\\frac1{x_1}+\\frac1{x_2}=\\frac{4}{m-3}$. Nierówność $\\frac4{m-3}>1$: lewa strona jest dodatnia tylko dla $m>3$, wtedy $4>m-3$, $m<7$. Stąd $m\\in(3,7)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki, dla których $\\frac1{x_1}+\\frac1{x_2}>1$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(3;4)",
+              "tests": [
+                {
+                  "in": "(3, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<3;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\big[(-1,0)\\cup(0,4)\\big]\\cap(3,7)=(3,4)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie $x^2-(m+2)x+m+2=0$ ma pierwiastki $x_1$, $x_2$ (gdy istnieją).",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki rzeczywiste?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-2)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2>u(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=(m+2)^2-4(m+2)=(m+2)(m-2)>0\\iff m<-2$ lub $m>2$."
+        },
+        {
+          "q": "Skoro $x_1=2x_2$, to:",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3",
+              "label": "$x_1+x_2=$",
+              "unit": "$\\cdot\\,x_2$"
+            },
+            {
+              "type": "num",
+              "key": "2",
+              "label": "$x_1x_2=$",
+              "unit": "$\\cdot\\,x_2^2$"
+            }
+          ],
+          "solution": "$x_1+x_2=3x_2$, $x_1x_2=2x_2^2$."
+        },
+        {
+          "q": "Wyznacz $m$ z warunku $x_1=2x_2$ (na razie bez warunku na $\\Delta$). Wskazówka: $x_2=\\frac{x_1+x_2}3$, więc $x_1x_2=\\frac29(x_1+x_2)^2$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-2",
+                "5/2"
+              ],
+              "tests": [
+                {
+                  "in": "{5/2; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$m+2=\\frac29(m+2)^2\\iff(m+2)\\big(2(m+2)-9\\big)=0$. Stąd $m=-2$ lub $m=\\frac52$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne pierwiastki i $x_1=2x_2$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "5/2"
+              ],
+              "tests": [
+                {
+                  "in": "{5/2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1234",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$m=-2$ nie spełnia $\\Delta>0$ ($\\Delta=0$, pierwiastek podwójny $x=0$). $m=\\frac52>2$ spełnia."
+        },
+        {
+          "q": "Dla znalezionego $m$ podaj pierwiastki równania.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "3",
+                "3/2"
+              ],
+              "tests": [
+                {
+                  "in": "{3/2; 3}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$m=\\frac52$: $x^2-\\frac92x+\\frac92=0$, czyli $2x^2-9x+9=0$. $\\Delta=81-72=9$, $x=\\frac{9\\pm3}4$: $x=3$ lub $x=\\frac32$. Rzeczywiście $3=2\\cdot\\frac32$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dana jest funkcja $f(x)=(m-1)x^2+2(m-1)x+3$. Nierówność $f(x)>0$ ma być prawdziwa dla każdej liczby rzeczywistej $x$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Czy $m=1$ spełnia warunek zadania?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "tak",
+                "nie"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Dla $m=1$ mamy $f(x)=3>0$ dla każdego $x$. Odpowiedź: tak, $m=1$ spełnia warunek."
+        },
+        {
+          "q": "Dla $m\\neq1$: przy jakich $m$ parabola ma ramiona skierowane w górę?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(1;inf)",
+              "tests": [
+                {
+                  "in": "(1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Nierówność $f(x)>0$ dla każdego $x$ wymaga $a>0$ (ramiona w dół dałyby wartości ujemne). $m-1>0\\iff m>1$."
+        },
+        {
+          "q": "Dla $m\\neq1$: przy jakich $m$ jest $\\Delta<0$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(1;4)",
+              "tests": [
+                {
+                  "in": "(1, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<1;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=4(m-1)^2-12(m-1)=4(m-1)(m-4)<0\\iff m\\in(1,4)$."
+        },
+        {
+          "q": "Dla jakich $m$ nierówność $f(x)>0$ jest prawdziwa dla każdej liczby rzeczywistej $x$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "<1;4)",
+              "tests": [
+                {
+                  "in": "⟨1, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(1;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $m\\neq1$ trzeba mieć $a>0$ i $\\Delta<0$: $m\\in(1,4)$. Dochodzi $m=1$ (funkcja stała $3$). Razem $m\\in\\langle1,4)$."
+        },
+        {
+          "q": "Dla $m\\neq1$ wierzchołek paraboli leży na prostej $y=1$. Podaj $m$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3",
+              "label": "$m=$"
+            }
+          ],
+          "solution": "$p=-\\frac{2(m-1)}{2(m-1)}=-1$, $q=f(-1)=(m-1)-2(m-1)+3=4-m$. Warunek $4-m=1$ daje $m=3$ (to $m\\in(1,4)$, więc zgodne z zadaniem)."
+        }
+      ]
+    }
+  ]
+}
