@@ -38,10 +38,12 @@ CRLF = chr(13) + chr(10)
 
 # track id -> (PL tab label, EN tab label, PL short label for the sheet header)
 TRACKS = {
-    "e8": ("Matematyka · Egzamin ósmoklasisty", "Maths · Grade 8 exam", "Matematyka · Klasa 8"),
+    "e8": ("Matematyka · E8", "Maths · Grade 8 exam", "Matematyka · Klasa 8"),
     "matura": ("Matematyka · Matura", "Maths · Matura", "Matematyka · Matura"),
     "fizyka": ("Fizyka", "Physics", "Fizyka"),
 }
+# words in a tab label that get a short form on phones (CSS: .kt-long / .kt-short)
+TAB_SHORT = {"Matematyka": "Mat.", "Grade 8 exam": "Grade 8"}
 LEVELS = {"PP", "PR"}
 TYPES = {"num", "expr", "pow", "sci", "choice", "order", "self", "interval", "set"}
 
@@ -285,16 +287,22 @@ def render_group(sid, ser, parts):
             f'    </li>')
 
 
+def tab_label(text):
+    """Escaped tab label; long words get a short twin shown only on phones."""
+    out = e(text)
+    for long, short in TAB_SHORT.items():
+        out = out.replace(e(long), f'<span class="kt-long">{e(long)}</span><span class="kt-short">{e(short)}</span>')
+    return out
+
+
 def render_menu(sheets):
     tabs, panels = [], []
-    first = True
     for tid, (pl, en, _) in TRACKS.items():
         mine = [s for s in sheets if s["track"] == tid]
         mine.sort(key=lambda s: (s.get("order", 999), s.get("date", "")), reverse=False)
-        sel = "true" if first else "false"
         tabs.append(
             f'  <button class="karty-tab" role="tab" id="ktab-{tid}" aria-controls="kpanel-{tid}" '
-            f'aria-selected="{sel}"><span data-pl>{e(pl)}</span><span data-en>{e(en)}</span></button>'
+            f'aria-selected="false"><span data-pl>{tab_label(pl)}</span><span data-en>{tab_label(en)}</span></button>'
         )
         if mine:
             # standalone sheets and series groups, in one list sorted by order
@@ -308,12 +316,10 @@ def render_menu(sheets):
         else:
             body = ('  <p class="karty-empty"><span data-pl>Wkrótce.</span>'
                     '<span data-en>Coming soon.</span></p>')
-        hidden = "" if first else " hidden"
         panels.append(
-            f'<div class="karty-panel" id="kpanel-{tid}" role="tabpanel" aria-labelledby="ktab-{tid}"{hidden}>\n'
+            f'<div class="karty-panel" id="kpanel-{tid}" role="tabpanel" aria-labelledby="ktab-{tid}" hidden>\n'
             f"{body}\n</div>"
         )
-        first = False
     return ('<div class="karty-tabs" role="tablist">\n' + "\n".join(tabs) + "\n</div>\n"
             + "\n".join(panels))
 

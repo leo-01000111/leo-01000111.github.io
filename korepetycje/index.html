@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Korepetycje — Leon Górecki</title>
+<title>Korepetycje · Leon Górecki</title>
 <meta name="description" content="Korepetycje z fizyki, matematyki i informatyki online przez Google Meet. Przygotowanie do matury rozszerzonej i egzaminów uczelnianych."/>
 <meta name="theme-color" content="#faf7f4"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
@@ -11,13 +11,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="canonical" href="https://www.leongorecki.eu/korepetycje/"/>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="/korepetycje/style.css"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Korepetycje — Leon Górecki",
+  "name": "Korepetycje · Leon Górecki",
   "description": "Online tutoring in Physics, Mathematics and Computer Science (Polish matura and university level).",
   "provider": {
     "@type": "Person",
@@ -56,52 +56,22 @@
     </p>
     <div class="k-credentials">
       <span class="k-cred-item">
-        <span data-pl>inż. Lotnictwo i Kosmonautyka — Politechnika Warszawska</span>
-        <span data-en>BEng Aerospace Engineering — Warsaw University of Technology</span>
+        <span data-pl>inż. lotnictwa i kosmonautyki, <a href="https://www.pw.edu.pl/" rel="noopener noreferrer" target="_blank">Politechnika Warszawska</a></span>
+        <span data-en>BEng Aerospace Engineering, <a href="https://www.pw.edu.pl/" rel="noopener noreferrer" target="_blank">Warsaw University of Technology</a></span>
+      </span>
+      <span class="k-cred-sep">·</span>
+      <span class="k-cred-item">
+        <span data-pl>mgr robotyki, <a href="https://www.ec-nantes.fr/" rel="noopener noreferrer" target="_blank">Centrale Nantes</a></span>
+        <span data-en>MSc Robotics, <a href="https://www.ec-nantes.fr/" rel="noopener noreferrer" target="_blank">Centrale Nantes</a></span>
       </span>
       <span class="k-cred-sep">·</span>
       <span class="k-cred-item">
         <span data-pl>10+ lat korepetycji</span>
         <span data-en>10+ years tutoring</span>
       </span>
-      <span class="k-cred-sep">·</span>
-      <span class="k-cred-item">
-        <span data-pl>Instruktor lotniczy (Boeing × NewtonRoom)</span>
-        <span data-en>Flight instructor (Boeing × NewtonRoom)</span>
-      </span>
     </div>
   </section>
 
-  <!-- Format strip -->
-  <div class="k-format-strip">
-    <div class="k-format-item">
-      <span class="k-format-label">
-        <span data-pl>Format</span><span data-en>Format</span>
-      </span>
-      <span data-pl>Online · Google Meet</span>
-      <span data-en>Online · Google Meet</span>
-    </div>
-    <div class="k-format-item">
-      <span class="k-format-label">
-        <span data-pl>Czas trwania</span><span data-en>Duration</span>
-      </span>
-      60–180 min
-    </div>
-    <div class="k-format-item">
-      <span class="k-format-label">
-        <span data-pl>Język</span><span data-en>Language</span>
-      </span>
-      <span data-pl>Polski lub angielski</span>
-      <span data-en>Polish or English</span>
-    </div>
-    <div class="k-format-item">
-      <span class="k-format-label">
-        <span data-pl>Poziom</span><span data-en>Level</span>
-      </span>
-      <span data-pl>Matura rozszerzona · pierwsze lata studiów</span>
-      <span data-en>Polish matura · university intro</span>
-    </div>
-  </div>
 
   <!-- Lesson Material -->
   <section class="k-section">
@@ -883,17 +853,18 @@
       <span data-pl>Karty pracy</span>
       <span data-en>Worksheets</span>
     </h2>
-    <p class="karty-intro">
-      <span data-pl>Zadania do rozwiązania w przeglądarce. Odpowiedzi sprawdzają się od razu, a każdą kartę można wydrukować.</span>
-      <span data-en>Exercises to solve in the browser, with instant answer checking. Every sheet can also be printed.</span>
-    </p>
+    <div class="karty-search">
+      <input type="search" id="kartySearch" class="k-input" autocomplete="off" spellcheck="false"
+             placeholder="Szukaj karty… / Search a worksheet…" aria-label="Szukaj karty / Search a worksheet"/>
+      <p class="karty-noresults" id="kartyNoResults" hidden><span data-pl>Nic nie znaleziono.</span><span data-en>No results.</span></p>
+    </div>
     <!-- KARTY:START -->
 <div class="karty-tabs" role="tablist">
-  <button class="karty-tab" role="tab" id="ktab-e8" aria-controls="kpanel-e8" aria-selected="true"><span data-pl>Matematyka · Egzamin ósmoklasisty</span><span data-en>Maths · Grade 8 exam</span></button>
-  <button class="karty-tab" role="tab" id="ktab-matura" aria-controls="kpanel-matura" aria-selected="false"><span data-pl>Matematyka · Matura</span><span data-en>Maths · Matura</span></button>
+  <button class="karty-tab" role="tab" id="ktab-e8" aria-controls="kpanel-e8" aria-selected="false"><span data-pl><span class="kt-long">Matematyka</span><span class="kt-short">Mat.</span> · E8</span><span data-en>Maths · <span class="kt-long">Grade 8 exam</span><span class="kt-short">Grade 8</span></span></button>
+  <button class="karty-tab" role="tab" id="ktab-matura" aria-controls="kpanel-matura" aria-selected="false"><span data-pl><span class="kt-long">Matematyka</span><span class="kt-short">Mat.</span> · Matura</span><span data-en>Maths · Matura</span></button>
   <button class="karty-tab" role="tab" id="ktab-fizyka" aria-controls="kpanel-fizyka" aria-selected="false"><span data-pl>Fizyka</span><span data-en>Physics</span></button>
 </div>
-<div class="karty-panel" id="kpanel-e8" role="tabpanel" aria-labelledby="ktab-e8">
+<div class="karty-panel" id="kpanel-e8" role="tabpanel" aria-labelledby="ktab-e8" hidden>
   <ul class="karty-list">
     <li><a class="karta" href="/korepetycje/karty/e8-uklady-rownan/" data-url="https://www.leongorecki.eu/korepetycje/karty/e8-uklady-rownan/">
       <span class="karta-title">Układy równań</span>
@@ -990,7 +961,7 @@
   </section>
 
   <!-- Contact -->
-  <section class="k-section k-contact-section">
+  <section class="k-section k-contact-section" id="kontakt">
     <h2 class="k-section-title">
       <span data-pl>Napisz do mnie</span>
       <span data-en>Get in touch</span>
@@ -1071,7 +1042,7 @@
         </div>
         <p class="opinion-text">
           <span data-pl>„Dzięki korepetycjom uzyskałem zadowalający wynik z matury z matematyki jak i fizyki, atmosfera na zajęciach była zawsze przyjemna, nigdy nie było problemu z terminami zajęć czy ich ilością. Wiedza była przekazywana mi w sposób łatwy do zrozumienia i tłumaczący co na czym polega, a nie tak jak w szkołach, że coś jest i tak ma być.”</span>
-          <span data-en>“Thanks to the tutoring I got a satisfying result on both my maths and physics matura. The atmosphere in the lessons was always pleasant, and scheduling — or adding more sessions — was never a problem. Things were explained to me in a way that was easy to understand and that showed how everything actually works, rather than the school approach of ‘that’s just how it is.’”</span>
+          <span data-en>“Thanks to the tutoring I got a satisfying result on both my maths and physics matura. The atmosphere in the lessons was always pleasant, and scheduling, or adding more sessions, was never a problem. Things were explained to me in a way that was easy to understand and that showed how everything actually works, rather than the school approach of ‘that’s just how it is.’”</span>
         </p>
       </div>
     </div>
@@ -1138,14 +1109,37 @@
 
 </main>
 
-<footer class="k-footer" aria-label="Drawing title block">
-  <div class="tb-cell"><span class="tb-key">Drawn by</span><span class="tb-val">Leon Górecki</span></div>
-  <div class="tb-cell"><span class="tb-key">Sheet</span><span class="tb-val">KOREPETYCJE</span></div>
-  <div class="tb-cell"><span class="tb-key">Scale</span><span class="tb-val">NTS</span></div>
-  <div class="tb-cell"><span class="tb-key">Contact</span><span class="tb-val"><a href="mailto:leon.gorecki.tutoring@gmail.com">leon.gorecki.tutoring@gmail.com</a></span></div>
-  <div class="tb-cell"><span class="tb-key">Rev</span><span class="tb-val">2026-10-27</span></div>
-  <div class="tb-cell"><span class="tb-key">Copyright</span><span class="tb-val">© 2026 Górecki</span></div>
+<a class="k-sticky-cta" id="stickyCta" href="#kontakt">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span data-pl>Napisz do mnie</span><span data-en>Get in touch</span>
+</a>
+<script>
+/* Sticky "write to me": hidden once the contact section reaches the screen */
+(function(){
+  var cta = document.getElementById('stickyCta');
+  var target = document.getElementById('kontakt');
+  if(!cta || !target) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var hide = target.getBoundingClientRect().top < window.innerHeight - 40;
+    cta.classList.toggle('is-hidden', hide);
+    cta.tabIndex = hide ? -1 : 0;
+    cta.setAttribute('aria-hidden', hide ? 'true' : 'false');
+  }
+  function queue(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', queue, {passive:true});
+  window.addEventListener('resize', queue);
+  update();
+})();
+</script>
+<footer class="site-footer" aria-label="Stopka / Site footer">
+  <div class="site-footer__row">
+    <p class="site-footer__copy">&copy; <span id="year">2026</span> Leon G&oacute;recki</p>
+    <p class="site-footer__links"><a href="mailto:leon.gorecki.tutoring@gmail.com">Email</a> &middot; <a href="/">leongorecki.eu</a> &middot; <a href="https://github.com/leo-01000111" rel="noopener noreferrer" target="_blank">GitHub</a> &middot; <a href="https://www.linkedin.com/in/leon-g%C3%B3recki-10a823352/" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
+  </div>
 </footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 
 <script defer src="/korepetycje/karty/menu.js"></script>
 <script>
@@ -1302,13 +1296,13 @@
           : 'Wiadomość wysłana! Odezwę się wkrótce.';
       } else {
         status.textContent = isEn
-          ? 'Something went wrong — please email me directly.'
-          : 'Coś poszło nie tak — napisz bezpośrednio na maila.';
+          ? 'Something went wrong. Please email me directly.'
+          : 'Coś poszło nie tak. Napisz bezpośrednio na maila.';
       }
     }).catch(function(){
       status.textContent = isEn
-        ? 'Network error — please email me directly.'
-        : 'Błąd sieci — napisz bezpośrednio na maila.';
+        ? 'Network error. Please email me directly.'
+        : 'Błąd sieci. Napisz bezpośrednio na maila.';
     });
   });
 })();
@@ -1377,7 +1371,7 @@
         document.getElementById('opinie-rating').value = '';
         status.textContent = isEn ? 'Thank you for your review!' : 'Dziękuję za opinię!';
       } else {
-        status.textContent = isEn ? 'Something went wrong — please email me directly.' : 'Coś poszło nie tak — napisz bezpośrednio na maila.';
+        status.textContent = isEn ? 'Something went wrong. Please email me directly.' : 'Coś poszło nie tak. Napisz bezpośrednio na maila.';
       }
     }).catch(function(){
       status.textContent = isEn ? 'Network error.' : 'Błąd sieci.';
