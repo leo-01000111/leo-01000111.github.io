@@ -222,6 +222,8 @@
       [E.bg, "translate3d(" + L.tlX * P.d3 + "px," + (L.tlY * P.d3 - p4) + "px,0) scale(" + (L.tlS + (1 - L.tlS) * P.d3) + ")", 1]
     ];
     E.doors.forEach(function (el, i) { f.push([el, "rotateY(" + P.cards[i].d * 88 + "deg)", P.cards[i].o]); });
+    var ced = E.colMajor.querySelector(".home-cedric .cedric"); // lands after first layout
+    if (ced) f.push([ced, "rotateY(" + P.d3 * 18 + "deg)", 1]);
     return f;
   }
   function stopOmta() { omta.forEach(function (a) { a.cancel(); }); omta = []; }

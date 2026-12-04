@@ -270,12 +270,10 @@ h1{
 }
 .card h2{
   margin: 0 0 var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -360,11 +358,13 @@ h1{
 .gh-months{ position:relative; height:18px; margin-bottom:2px; }
 .gh-month-label{ position:absolute; font-size:10px; font-family: var(--font-mono); color: var(--ink-muted); white-space:nowrap; }
 .gh-grid{ display:grid; grid-template-rows:repeat(7,var(--gh-cell)); grid-auto-flow:column; grid-auto-columns:var(--gh-cell); gap:2px; }
-.gh-cell{ box-shadow: inset 0 0 0 1px var(--rule); background: var(--rule); }
-.gh-cell[data-level="0"]{ background: var(--rule); }
-.gh-cell[data-level="1"]{ background: color-mix(in srgb, var(--signal) 28%, var(--ink) 4%, var(--surface)); }
-.gh-cell[data-level="2"]{ background: color-mix(in srgb, var(--signal) 52%, var(--surface)); }
-.gh-cell[data-level="3"]{ background: color-mix(in srgb, var(--signal) 76%, var(--surface)); }
+/* Every day is a tile with the same grey edge: 0 = empty tile; 1..4 = more
+   and more signal yellow. The edge keeps neighbouring days separate. */
+.gh-cell{ background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+.gh-cell[data-level="0"]{ background: transparent; }
+.gh-cell[data-level="1"]{ background: color-mix(in srgb, var(--signal) 30%, var(--surface)); }
+.gh-cell[data-level="2"]{ background: color-mix(in srgb, var(--signal) 55%, var(--surface)); }
+.gh-cell[data-level="3"]{ background: color-mix(in srgb, var(--signal) 80%, var(--surface)); }
 .gh-cell[data-level="4"]{ background: var(--signal); }
 
 @media (max-width: 520px){ .proj-thumb{ width: 92px; } }
@@ -712,16 +712,8 @@ body:has(.f1-mk-dlg[open]) .cchat__launcher{ visibility: hidden; }   /* Cedric w
    to this same box below, stays in step with it. */
 .home-hero__minor{ position: relative; min-width: 0; margin-top: var(--space-7); }
 .home-hero__minor .hp-plate{ position: relative; z-index: 2; max-width: none; }
-/* Bleed + plate share this box, so the bleed's height tracks the plate only,
-   not the Movember bar below it. */
+/* Bleed + plate share this box, so the bleed's height tracks the plate only. */
 .home-hero__plate-box{ position: relative; }
-/* Movember bar under the plate: same hairline bar as the tutoring link,
-   but its text wraps (the minor column is narrow). */
-.home-hero__movember{ position: relative; z-index: 2; margin-top: var(--space-4); background: var(--surface); }
-.home-hero__movember .home-hero__tutoring-text,
-.home-hero__movember .home-hero__tutoring-text > span{ white-space: normal; text-overflow: clip; }
-.home-hero__movember .home-hero__tutoring-pl{ line-height: 20px; }
-.home-hero__movember .hp-sign{ flex: none; }
 .home-hero__bleed{
   position: absolute;
   z-index: 1;
@@ -760,7 +752,8 @@ body:has(.f1-mk-dlg[open]) .cchat__launcher{ visibility: hidden; }   /* Cedric w
 /* Home: lead card tallest, the other two equal. fr rows in an auto-height
    grid share one base size (the tallest card), so ratios hold at any width.
    Only side-by-side cards: stacked (≤620px) the stretch lands in the index. */
-@media (min-width: 621px){ .home-projects .hp-card-list{ display:grid; grid-template-rows: 1.2fr 1fr 1fr; } }
+/* Card 01 is the flagship: always clearly taller than the other two */
+@media (min-width: 621px){ .home-projects .hp-card-list{ display:grid; grid-template-rows: auto; } .home-projects .hp-card:first-child{ min-height: 260px; } }
 
 /* ── Skills / Contributions / Background, as one 8:5 two-column section:
    Skills + Contributions in the major (left) column, Background in the
@@ -782,6 +775,10 @@ body:has(.f1-mk-dlg[open]) .cchat__launcher{ visibility: hidden; }   /* Cedric w
 }
 
 .home-section__title{ margin: 0 0 var(--space-4); color: var(--ink-muted); }
+/* Skills: plain two-column list, not tags */
+.home-skills__list{ display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; }
+.home-skills__list dt{ font-weight: 600; color: var(--ink); }
+.home-skills__list dd{ margin: 0; color: var(--ink-muted); }
 .home-contrib{ margin-top: var(--space-6); }
 .home-contrib__title{ margin: 0 0 var(--space-1); color: var(--ink-muted); }
 .home-contrib .small{ margin: 0 0 var(--space-3); color: var(--ink-muted); }
@@ -880,6 +877,7 @@ body:has(.f1-mk-dlg[open]) .cchat__launcher{ visibility: hidden; }   /* Cedric w
 figure.shot{ margin: var(--space-4) 0 0; }
 figure.shot img, figure.shot video{ width:100%; max-width: 100%; height:auto; display:block; box-shadow: inset 0 0 0 var(--stroke-hair) var(--rule); }
 figure.shot figcaption{ margin-top: var(--space-2); color: var(--ink-muted); }
+figcaption.label{ font-weight: 400; color: var(--ink-muted); }
 .media-pair{ display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-4); }
 .media-pair figure.shot{ margin-top:0; }
 @media (max-width: 640px){ .media-pair{ grid-template-columns: 1fr; } }
@@ -1020,3 +1018,56 @@ figure.shot .theme-night{ display: none; }
 .f1-why__f--up{ background: var(--lamp-go); }
 .f1-why__f--down{ background: var(--hold); }
 .f1-why-note{ margin: var(--space-2) 0 0; font-size:0.7rem; line-height:1.5; color: var(--ink-muted); }
+
+/* ——— "Curious?" demo: double pendulum on a cart (assets/pendulum.js) ———
+   A modal dialog over most of the screen. In Controlled mode the panel under the
+   simulation shows the loop and the network; phones get the simulation alone. */
+.pend[open]{ position: fixed; inset: 4vh 4vw; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; background: var(--surface); color: var(--ink); display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), var(--shadow-lift); }
+.pend::backdrop{ background: rgb(14 15 17 / .6); }
+.pend [hidden]{ display: none !important; }
+.pend__head{ display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.pend__title{ margin: 0; font: 700 20px/1.2 var(--font-display); flex: 1 1 auto; }
+.pend__modes{ display: inline-flex; gap: 2px; padding: 2px; box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink); border-radius: var(--radius-plate); }
+.pend__mode, .pend__btn{ min-height: 34px; padding: 0 var(--space-3); border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  font: 700 14px/1 var(--font-display); letter-spacing: .02em; border-radius: var(--radius-plate); }
+.pend__mode:hover{ background: var(--rule); }
+.pend__mode[aria-pressed="true"]{ background: var(--plate); color: var(--on-plate); }
+.pend__tools{ display: flex; gap: var(--space-2); }
+.pend__btn{ box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink); }
+.pend__btn:hover{ background: var(--rule); }
+.pend__close{ width: 34px; padding: 0; font-size: 22px; }
+.pend__mode:focus-visible, .pend__btn:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; }
+.pend__stage{ position: relative; flex: 1 1 auto; min-height: 0; }
+.pend__stage canvas{ display: block; width: 100%; height: 100%; touch-action: none; }
+.pend__stage canvas.is-grabbable{ cursor: grab; }
+.pend__stage canvas.is-grabbing{ cursor: grabbing; }
+.pend__status, .pend__hint{ position: absolute; margin: 0; font: 400 13px/1.3 var(--font-mono); color: var(--ink-muted); pointer-events: none; }
+.pend__status{ top: var(--space-3); left: var(--space-4); padding: 4px 8px; box-shadow: inset 0 0 0 1px var(--rule); }
+.pend__status[data-on="lqr"], .pend__status[data-on="nn"]{ color: var(--on-signal); background: var(--signal); box-shadow: none; }
+.pend__hint{ bottom: var(--space-3); left: var(--space-4); right: var(--space-4); }
+@media (pointer: coarse){ .pend__keys{ display: none; } }
+.pend__arch{ flex: 0 0 auto; height: min(46%, 400px); display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--rule); }
+.pend-nn{ flex: 1 1 auto; min-height: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.pend-nn.is-idle{ opacity: .35; } /* the LQR is driving: the network still runs, its output is unused */
+.pend-nn canvas{ display: block; width: 100%; height: 100%; }
+/* flow chart: boxes and arrows left to right, the feedback line underneath */
+.pend-flow{ flex: 0 0 auto; display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr auto 1fr auto; grid-template-rows: auto 18px; align-items: center; padding: 0 var(--space-4); }
+.pend-flow__box{ display: flex; flex-direction: column; gap: 4px; padding: var(--space-2) var(--space-3); min-width: 110px; box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink); background: var(--surface); }
+.pend-flow__box b{ font: 700 15px/1.2 var(--font-display); }
+.pend-flow__box span{ font: 400 12px/1.3 var(--font-mono); color: var(--ink-muted); white-space: nowrap; }
+.pend-flow__ctrl i{ font: 700 13px/1 var(--font-display); font-style: normal; padding: 4px 6px; color: var(--ink-muted); box-shadow: inset 0 0 0 1px var(--rule); white-space: nowrap; }
+.pend-flow__ctrl i small{ font: 400 11px/1 var(--font-mono); }
+.pend-flow__ctrl i.is-on{ color: var(--on-signal); background: var(--signal); box-shadow: none; }
+.pend-flow__arrow{ position: relative; height: 2px; background: var(--ink); margin: 0 10px 0 0; min-width: 96px; }
+.pend-flow__arrow::after{ content: ""; position: absolute; right: -10px; top: -5px; border: 6px solid transparent; border-left: 10px solid var(--ink); border-right: 0; }
+.pend-flow__arrow span{ position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font: 400 12px/1.35 var(--font-mono); color: var(--ink); white-space: pre; text-align: center; }
+.pend-flow__loop{ grid-column: 1 / -1; grid-row: 2; align-self: stretch; margin: 0 70px; border: 2px solid var(--ink); border-top: 0; position: relative; }
+.pend-flow__loop::before{ content: ""; position: absolute; left: -7px; top: -8px; border: 6px solid transparent; border-bottom: 10px solid var(--ink); border-top: 0; }
+@media (max-width: 760px), (max-height: 560px){
+  .pend[open]{ inset: 2vh 2vw; }
+  .pend__arch{ display: none; }
+  .pend__head{ gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-3); }
+  .pend__title{ font-size: 17px; }
+}

@@ -1,0 +1,5 @@
+# training outputs: checkpoints, logs, raw export (the site copy is assets/pendulum-policy.json)
+*.pt
+*.log
+policy.json
+__pycache__/
