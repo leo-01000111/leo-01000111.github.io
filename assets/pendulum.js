@@ -481,7 +481,7 @@
   function onResize() { sizeAll(); }
   var themeObs = null;
   function open() {
-    if (!dlg) { build(); resetFor('free'); setMode('free'); }
+    if (!dlg) { build(); resetFor('ctrl'); setMode('ctrl'); } // opens controlled: the swing-up is the show
     prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     dlg.showModal();
@@ -492,7 +492,7 @@
     last = performance.now(); acc = 0;
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     if (!policy) {
-      fetch('/assets/pendulum-policy.json?v=20261205').then(function (r) { return r.json(); }).then(function (p) {
+      fetch('/assets/pendulum-policy.json?v=20261206').then(function (r) { return r.json(); }).then(function (p) {
         policy = p; K = p.K; PV = p.P; SUB = p.sub; V_SETTLE = p.v_settle; V_GATE = p.v_gate; CHECK_S = p.check_s; CHECK_EVERY = p.check_every;
       });
     }
