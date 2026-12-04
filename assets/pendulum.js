@@ -23,7 +23,10 @@
     sensors: 'Capteurs', ctrlBox: 'Régulateur', net: 'Réseau', netSub: 'redressement', lqrSub: 'équilibre',
     limit: 'Limite', motor: 'Moteur du chariot', plant: 'Pendule sur chariot',
     off: 'Moteur coupé', byLqr: 'Aux commandes : LQR', byNn: 'Aux commandes : réseau', force: 'force',
-    loading: 'Chargement…'
+    loading: 'Chargement…', brand: 'Evans : le site',
+    ctaTitle: 'Concevez ce type de régulateur dans Evans',
+    ctaBody: 'LQR, lieu des racines, Bode et un simulateur de schémas-blocs, dans une application de bureau gratuite.',
+    ctaGo: 'Voir Evans', ctaLater: 'Continuer'
   } : {
     title: 'Double pendulum on a cart', free: 'Free', ctrl: 'Controlled: LQR + NN',
     reset: 'Reset', close: 'Close',
@@ -32,8 +35,22 @@
     sensors: 'Sensors', ctrlBox: 'Controller', net: 'Network', netSub: 'swing-up', lqrSub: 'balance',
     limit: 'Limit', motor: 'Cart motor', plant: 'Pendulum on cart',
     off: 'Motor off', byLqr: 'In control: LQR', byNn: 'In control: network', force: 'force',
-    loading: 'Loading…'
+    loading: 'Loading…', brand: 'Evans website',
+    ctaTitle: 'Design controllers like this in Evans',
+    ctaBody: 'LQR, root locus, Bode and a block-diagram simulator, in a free desktop app.',
+    ctaGo: 'See Evans', ctaLater: 'Keep playing'
   };
+  // Evans app icon (src/evans/ui/icons/app.svg in the evans repo)
+  var EVANS_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="2" fill="#121314"/><rect x="4" y="4" width="56" height="56" fill="none" stroke="#f5c518" stroke-width="3"/><path d="M13 49H51" fill="none" stroke="#f5c518" stroke-width="3" stroke-linecap="square"/><path d="M13 43H17C24 43 23 15 31 15S35 29 40 27.5 46 26 51 26" fill="none" stroke="#f5c518" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg>';
+  // the call to action shows once per visit, after this much time with the demo open
+  var CTA_AFTER = 25, played = 0, cta = null;
+  function ctaSeen() { try { return sessionStorage.getItem('pendCta') === '1'; } catch (e) { return false; } }
+  function showCta() {
+    try { sessionStorage.setItem('pendCta', '1'); } catch (e) {}
+    cta.hidden = false; requestAnimationFrame(function () { cta.classList.add('is-in'); });
+  }
+  function hideCta() { cta.classList.remove('is-in'); cta.hidden = true; }
 
   var policy = null, K = null, PV = null, SUB = 4, V_SETTLE = 0, V_GATE = 0, CHECK_S = 2, CHECK_EVERY = 4;
 
@@ -174,6 +191,9 @@
     dlg = el('dialog', 'pend');
     dlg.setAttribute('aria-labelledby', 'pendTitle');
     var head = el('div', 'pend__head');
+    var brand = el('a', 'pend__brand', EVANS_ICON + '<span>Evans</span>');
+    brand.href = '/evans/'; brand.setAttribute('aria-label', TX.brand);
+    head.appendChild(brand);
     head.appendChild(el('h2', 'pend__title', TX.title)).id = 'pendTitle';
     var modes = el('div', 'pend__modes'); modes.setAttribute('role', 'group');
     [['free', TX.free], ['ctrl', TX.ctrl]].forEach(function (m) {
@@ -194,9 +214,18 @@
     var stage = el('div', 'pend__stage');
     cv = el('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', TX.canvas);
     stage.appendChild(cv);
-    status = el('p', 'pend__status'); stage.appendChild(status);
-    stage.appendChild(el('p', 'pend__hint', TX.hint + '<span class="pend__keys">' + TX.keys + '</span>'));
+    cta = el('aside', 'pend__cta',
+      '<div class="pend__cta-mark">' + EVANS_ICON + '</div>' +
+      '<div class="pend__cta-text"><p class="pend__cta-title">' + TX.ctaTitle + '</p><p class="pend__cta-body">' + TX.ctaBody + '</p>' +
+      '<div class="pend__cta-actions"><a class="hp-btn hp-btn--primary hp-btn--sm" href="/evans/"><span>' + TX.ctaGo + '</span>' + ARROW + '</a>' +
+      '<button type="button" class="pend__btn pend__cta-later">' + TX.ctaLater + '</button></div></div>');
+    cta.hidden = true;
+    cta.querySelector('.pend__cta-later').addEventListener('click', hideCta);
+    stage.appendChild(cta);
     dlg.appendChild(stage);
+    var bar = el('div', 'pend__bar');
+    bar.appendChild(el('p', 'pend__hint', TX.hint + '<span class="pend__keys">' + TX.keys + '</span>'));
+    status = el('p', 'pend__status'); bar.appendChild(status);
 
     // architecture (desktop only): the loop as a flow chart, then the network itself
     arch = el('div', 'pend__arch');
@@ -221,6 +250,7 @@
     nnWrap.appendChild(nnCv);
     arch.appendChild(nnWrap);
     dlg.appendChild(arch);
+    dlg.appendChild(bar);
 
     document.body.appendChild(dlg);
     ctx = cv.getContext('2d'); nnCtx = nnCv.getContext('2d');
@@ -413,7 +443,9 @@
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    var real = (now - last) / 1000 || 0, dt = Math.min(0.05, real); last = now;
+    // wall-clock time with the demo open (gaps over 1 s, e.g. a hidden tab, do not count)
+    if (cta.hidden && !ctaSeen() && (played += Math.min(1, real)) >= CTA_AFTER) showCta();
     if (policy) {
       acc += dt;
       while (acc >= DT) { physicsStep(); acc -= DT; }
@@ -460,7 +492,7 @@
     last = performance.now(); acc = 0;
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     if (!policy) {
-      fetch('/assets/pendulum-policy.json?v=20261204').then(function (r) { return r.json(); }).then(function (p) {
+      fetch('/assets/pendulum-policy.json?v=20261205').then(function (r) { return r.json(); }).then(function (p) {
         policy = p; K = p.K; PV = p.P; SUB = p.sub; V_SETTLE = p.v_settle; V_GATE = p.v_gate; CHECK_S = p.check_s; CHECK_EVERY = p.check_every;
       });
     }

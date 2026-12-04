@@ -107,7 +107,7 @@
     if (b.dataset.loading) return;
     b.dataset.loading = "1";
     const s = document.createElement("script");
-    s.src = "/assets/pendulum.js?v=20261204";
+    s.src = "/assets/pendulum.js?v=20261205";
     s.onload = () => { delete b.dataset.loading; window.PendulumDemo.open(); };
     s.onerror = () => { delete b.dataset.loading; };
     document.head.appendChild(s);
