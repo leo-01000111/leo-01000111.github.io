@@ -112,6 +112,7 @@ html.corridor .home-projects,
 html.corridor .home-projects .hp-card-list{ perspective: 1600px; }
 html.corridor .home-projects .hp-card-list{ grid-template-rows: auto; gap: var(--space-3); }
 html.corridor .home-projects .hp-card{ min-height: 0; }
+html.corridor .home-projects .hp-card:first-child{ min-height: 210px; }
 html.corridor .home-projects .hp-card__body{ padding: var(--space-4) var(--space-5) var(--space-3); gap: var(--space-2); }
 html.corridor .home-projects .hp-card__title{ font-size: 22px; }
 html.corridor .home-projects .hp-card__summary{ font-size: 15px; line-height: 23px; }
@@ -125,7 +126,9 @@ html.corridor .home-projects__all{
 }
 /* the hover lift would fight the door transform */
 html.corridor .home-projects a.hp-card:hover,
-html.corridor .home-projects a.hp-card:focus-visible{ transform: rotateY(calc(var(--d, 0) * 88deg)) translate(-2px, -2px); }
+html.corridor .home-projects a.hp-card:focus-visible,
+html.corridor .home-projects .hp-card:has(.hp-card__link:hover),
+html.corridor .home-projects .hp-card:has(.hp-card__link:focus-visible){ transform: rotateY(calc(var(--d, 0) * 88deg)) translate(-2px, -2px); }
 
 /* ── 4–5. Columns: skills door + timeline zoom ── */
 html.corridor .home-columns{ perspective: 1600px; align-items: start; }
@@ -142,7 +145,12 @@ html.corridor .home-contrib{ margin-top: var(--space-4); }
 /* The flip board says what the timeline already says; its room goes to Cedric. */
 html.corridor .home-flip{ display: none; }
 html.corridor .home-cedric{ margin-top: calc(var(--space-4) + 40px); }
-html.corridor .home-cedric .cedric{ --cedric-size: min(100%, 245px); }
+html.corridor .home-cedric .cedric{ --cedric-size: min(100%, 330px); }
+/* When the skills panel swings open (--d: 0 to 1, 50deg), Cedric turns 18deg
+   more, in his own perspective, so he reads as turned, not just narrower.
+   Firefox gets the same transform from frameOf() in corridor.js. */
+html.corridor .home-cedric{ perspective: 700px; }
+html.corridor .home-cedric .cedric{ transform-origin: 0 50%; transform: rotateY(calc(var(--d, 0) * 18deg)); }
 
 /* Timeline: laid out at its zoomed width, scaled down when side by side. */
 html.corridor .home-columns__minor{ position: relative; }

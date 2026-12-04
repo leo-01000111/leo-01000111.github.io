@@ -95,12 +95,17 @@ def project_href(p, lang):
     return f"{base}{slug}.html"
 
 
-def render_card(p, index, lang, tone=None):
-    """tone: None (default signal), 'plain', or 'hold'."""
+DEMO_LABEL = {"en": "Curious?", "fr": "Curieux ?"}
+
+
+def render_card(p, index, lang, tone=None, demo=False):
+    """tone: None (default signal), 'plain', or 'hold'.
+    demo: the card carries the project's "Curious?" button (home page only, for
+    projects with a "demo" key). A button may not sit inside a link, so that card
+    is a div and its title link is stretched over it (see components.css)."""
     title = (p.get("title") or {}).get(lang) or (p.get("title") or {}).get("en") or ""
     desc = (p.get("description") or {}).get(lang) or (p.get("description") or {}).get("en") or ""
     tags = p.get("tags") or []
-    code = p.get("code") or ""
     meta = p.get("meta") or []
     href = project_href(p, lang)
     idx_str = f"{index:02d}"
@@ -111,17 +116,29 @@ def render_card(p, index, lang, tone=None):
     elif tone == "plain":
         classes += " hp-card--plain"
 
-    kicker_html = ""
-    if meta:
-        spans = "".join(f"<span>{esc(str(m))}</span>" for m in meta)
-        kicker_html = f'<div class="hp-card__kicker">{spans}</div>'
+    kicker_html = ""  # cards carry no kicker line (Leon, 2026-12-04)
 
     tags_html = "".join(f"<li><span class=\"hp-tag\">{esc(t)}</span></li>" for t in tags[:4])
+
+    if demo and p.get("demo"):
+        return (
+            f'<div class="{classes} hp-card--demo">'
+            f'<div class="hp-card__index">'
+            f'<span aria-hidden="true">{idx_str}</span>'
+            f'<button class="hp-card__demo" type="button" data-demo="{esc(p["demo"])}">{DEMO_LABEL[lang]}</button></div>'
+            f'<div class="hp-card__body">{kicker_html}'
+            f'<h3 class="hp-card__title"><a class="hp-card__link" href="{href}">{esc(title)}</a></h3>'
+            f'<p class="hp-card__summary">{esc(desc)}</p>'
+            f'<div class="hp-card__foot">'
+            f'<ul class="hp-tags" aria-label="Stack">{tags_html}</ul>'
+            f'<span class="hp-card__go" aria-hidden="true">{GO_ARROW}</span>'
+            f"</div></div></div>"
+        )
 
     return (
         f'<a class="{classes}" href="{href}">'
         f'<div class="hp-card__index" aria-hidden="true">'
-        f'<em>{esc(code)}</em><span>{idx_str}</span></div>'
+        f'<span>{idx_str}</span></div>'
         f'<div class="hp-card__body">{kicker_html}'
         f'<h3 class="hp-card__title">{esc(title)}</h3>'
         f'<p class="hp-card__summary">{esc(desc)}</p>'
@@ -172,7 +189,7 @@ def render_list(projects, lang, alternate_plain=False, lead_hold=False):
             tone = "hold"
         elif alternate_plain and (i % 2 == 0):
             tone = "plain"
-        out.append(render_card(p, i, lang, tone))
+        out.append(render_card(p, i, lang, tone, demo=lead_hold))
     return "\n".join(out)
 
 
