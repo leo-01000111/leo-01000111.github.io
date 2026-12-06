@@ -5,5 +5,12 @@
     "title": "Funkcja kwadratowa",
     "description": "Seria 9 kart: postacie i wykres, wzór, równania, nierówności, optymalizacja, Viète, parametr, wartość bezwzględna, powtórka maturalna.",
     "parts": 9
+  },
+  "ruch-drgajacy": {
+    "track": "fizyka",
+    "order": 2,
+    "title": "Ruch drgający",
+    "description": "Seria 7 kart: prawo Hooke'a, ruch harmoniczny, wahadło sprężynowe, wahadło matematyczne, energia drgań, drgania tłumione i rezonans, powtórka maturalna.",
+    "parts": 7
   }
 }

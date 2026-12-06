@@ -1,0 +1,1493 @@
+{
+  "id": "fizyka-wahadlo-matematyczne",
+  "track": "fizyka",
+  "series": "ruch-drgajacy",
+  "levels": [
+    "PR"
+  ],
+  "order": 4,
+  "kicker": "Fizyka · Ruch drgający · część 4/7",
+  "title": "Wahadło matematyczne",
+  "subtitle": "Okres, pomiar g, windy i samochody, zegary · zadania maturalne – poziom rozszerzony",
+  "description": "Zadania z wahadła matematycznego: wzór na okres, pomiar przyspieszenia ziemskiego, wahadło na innych planetach, w windzie i w samochodzie, zegary wahadłowe oraz zadania złożone.",
+  "date": "2026-12-06",
+  "intro": "Wahadło matematyczne to mała kulka (punkt materialny) na nieważkiej, nierozciągliwej nici. Dla małych wychyleń (do około $10^\\circ$) jego okres wynosi $T=2\\pi\\sqrt{\\dfrac{l}{g}}$. Wszystkie wielkości podajemy w jednostkach SI, jeśli zadanie nie mówi inaczej, a $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Wyniki zaokrąglone sprawdzarka toleruje w granicach około $1\\%$ (przy odczytach z wykresu $2\\%$). Wyniki z $\\pi$ możesz wpisać jako liczbę. W układzie przyspieszającym wahadło drga tak, jakby $g$ zastąpić przez $g_{ef}$.",
+  "tasks": [
+    {
+      "label": "Model i wzór",
+      "cols": 1,
+      "prompt": "Prawda czy fałsz? Mowa o wahadle matematycznym wychylonym o niewielki kąt.",
+      "parts": [
+        {
+          "q": "Okres drgań zależy od masy zawieszonej kulki.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Fałsz. We wzorze $T=2\\pi\\sqrt{\\frac{l}{g}}$ nie ma masy. Masa skraca się w równaniu ruchu."
+        },
+        {
+          "q": "Okres drgań wynosi $T=2\\pi\\sqrt{\\dfrac{l}{g}}$, gdzie $l$ to długość wahadła, a $g$ to przyspieszenie ziemskie.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Prawda. To wzór na okres wahadła matematycznego."
+        },
+        {
+          "q": "Przy małych wychyleniach okres drgań zależy od amplitudy.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Fałsz. Dla kątów do około $10^\\circ$ okres jest praktycznie stały."
+        },
+        {
+          "q": "W modelu wahadła matematycznego nić jest nierozciągliwa, a jej masa jest pomijalnie mała.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Prawda. Kulka to punkt materialny zawieszony na nieważkiej, nierozciągliwej nici."
+        }
+      ]
+    },
+    {
+      "label": "Model i wzór",
+      "cols": 1,
+      "prompt": "Wahadło matematyczne ma długość $l=0{,}50\\,\\mathrm{m}$. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.4185",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,42 s"
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{l}{g}}=2\\pi\\sqrt{\\frac{0{,}50}{9{,}81}}\\approx 1{,}42\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz częstotliwość drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f =$",
+              "key": "0.705",
+              "unit": "Hz",
+              "rtol": 0.01,
+              "display": "≈ 0,705 Hz"
+            }
+          ],
+          "solution": "$f=\\frac1T=\\frac{1}{1{,}4185\\,\\mathrm{s}}\\approx 0{,}705\\,\\mathrm{Hz}$."
+        }
+      ]
+    },
+    {
+      "label": "Model i wzór",
+      "cols": 1,
+      "prompt": "Oblicz długość wahadła matematycznego (przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$), którego okres drgań wynosi:",
+      "parts": [
+        {
+          "q": "$T=2{,}00\\,\\mathrm{s}$ (tzw. wahadło sekundowe, jedno wychylenie trwa $1\\,\\mathrm{s}$).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$l =$",
+              "key": "0.994",
+              "unit": "m",
+              "rtol": 0.01,
+              "display": "≈ 0,994 m"
+            }
+          ],
+          "solution": "Z $T=2\\pi\\sqrt{\\frac lg}$ mamy $l=\\frac{gT^2}{4\\pi^2}=\\frac{9{,}81\\cdot 2{,}00^2}{4\\pi^2}\\approx 0{,}994\\,\\mathrm{m}$."
+        },
+        {
+          "q": "$T=1{,}00\\,\\mathrm{s}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$l =$",
+              "key": "0.2485",
+              "unit": "m",
+              "rtol": 0.01,
+              "display": "≈ 0,249 m"
+            }
+          ],
+          "solution": "$l=\\frac{gT^2}{4\\pi^2}=\\frac{9{,}81\\cdot 1{,}00^2}{4\\pi^2}\\approx 0{,}249\\,\\mathrm{m}$. Okres dwa razy krótszy daje długość cztery razy mniejszą."
+        }
+      ]
+    },
+    {
+      "label": "Model i wzór",
+      "cols": 1,
+      "prompt": "Wahadło matematyczne ma okres $T$. Ile razy zmieni się okres (wpisz stosunek $T_{\\mathrm{nowy}}/T$), jeśli:",
+      "parts": [
+        {
+          "q": "długość wahadła wzrośnie czterokrotnie?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\frac{T_{\\mathrm{nowy}}}{T}=$",
+              "key": "2"
+            }
+          ],
+          "solution": "$T\\sim\\sqrt l$, więc $\\frac{T_{\\mathrm{nowy}}}{T}=\\sqrt4=2$."
+        },
+        {
+          "q": "długość wahadła zmaleje dziewięciokrotnie?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\frac{T_{\\mathrm{nowy}}}{T}=$",
+              "key": "1/3",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\frac{T_{\\mathrm{nowy}}}{T}=\\sqrt{\\frac19}=\\frac13$."
+        },
+        {
+          "q": "masa kulki wzrośnie trzykrotnie (długość bez zmian)?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\frac{T_{\\mathrm{nowy}}}{T}=$",
+              "key": "1"
+            }
+          ],
+          "solution": "Okres nie zależy od masy, więc stosunek wynosi $1$."
+        },
+        {
+          "q": "długość wahadła wzrośnie dwukrotnie?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\frac{T_{\\mathrm{nowy}}}{T}=$",
+              "key": "sqrt(2)",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\frac{T_{\\mathrm{nowy}}}{T}=\\sqrt2\\approx 1{,}41$."
+        }
+      ]
+    },
+    {
+      "label": "Model i wzór",
+      "cols": 1,
+      "prompt": "Wybierz poprawną odpowiedź.",
+      "parts": [
+        {
+          "q": "Które założenie NIE należy do modelu wahadła matematycznego?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "kulka jest punktem materialnym",
+                "nić jest nierozciągliwa i nieważka",
+                "kąt wychylenia może być dowolnie duży",
+                "pomijamy opory ruchu"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "Wzór $T=2\\pi\\sqrt{l/g}$ wymaga małych kątów. Pozostałe punkty należą do modelu."
+        },
+        {
+          "q": "Wzór na okres stosujemy, gdy kąt wychylenia nie przekracza około:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$10^\\circ$",
+                "$45^\\circ$",
+                "$90^\\circ$"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Przy małych kątach $\\sin\\alpha\\approx\\alpha$. W praktyce przyjmujemy kąty do około $10^\\circ$."
+        },
+        {
+          "q": "Wahadło wychylono najpierw o $4^\\circ$, a potem o $8^\\circ$. Okres drgań:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "w drugim przypadku jest dwa razy dłuższy",
+                "jest w obu przypadkach (w przybliżeniu) jednakowy",
+                "w drugim przypadku jest dwa razy krótszy"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Dla małych kątów okres nie zależy od amplitudy."
+        }
+      ]
+    },
+    {
+      "label": "Model i wzór",
+      "cols": 1,
+      "prompt": "Zmierzono czas $20$ pełnych drgań wahadła matematycznego: $36{,}0\\,\\mathrm{s}$. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.8",
+              "unit": "s"
+            }
+          ],
+          "solution": "$T=\\frac{36{,}0\\,\\mathrm{s}}{20}=1{,}80\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz długość wahadła.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$l =$",
+              "key": "0.805",
+              "unit": "m",
+              "rtol": 0.01,
+              "display": "≈ 0,805 m"
+            }
+          ],
+          "solution": "$l=\\frac{gT^2}{4\\pi^2}=\\frac{9{,}81\\cdot 1{,}80^2}{4\\pi^2}\\approx 0{,}805\\,\\mathrm{m}$."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar przyspieszenia ziemskiego",
+      "cols": 1,
+      "prompt": "Uczeń zmierzył długość wahadła $l=0{,}800\\,\\mathrm{m}$ i czas $25$ pełnych drgań: $t=44{,}9\\,\\mathrm{s}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.796",
+              "unit": "s",
+              "rtol": 0.005,
+              "display": "= 1,796 s"
+            }
+          ],
+          "solution": "$T=\\frac{t}{n}=\\frac{44{,}9}{25}=1{,}796\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie ziemskie z tego pomiaru.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g =$",
+              "key": "9.79",
+              "unit": "m/s²",
+              "rtol": 0.01,
+              "display": "≈ 9,79 m/s²"
+            }
+          ],
+          "solution": "Z $T=2\\pi\\sqrt{\\frac lg}$ mamy $g=\\frac{4\\pi^2 l}{T^2}=\\frac{4\\pi^2\\cdot 0{,}800}{1{,}796^2}\\approx 9{,}79\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Dlaczego mierzymy czas wielu drgań, a nie jednego?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "bo okres rośnie z liczbą drgań",
+                "bo błąd pomiaru czasu (reakcja ręki) dzieli się na wiele okresów, więc okres wychodzi dokładniej",
+                "bo wahadło po jednym drgnięciu się zatrzymuje"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Błąd rzędu $0{,}2\\,\\mathrm{s}$ przy jednym drganiu to kilkanaście procent okresu. Przy $25$ drganiach ten sam błąd jest $25$ razy mniej ważny."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar przyspieszenia ziemskiego",
+      "cols": 1,
+      "prompt": "Uczeń zmierzył okres wahadła dla kilku długości:<br><table class=\"kt-table\"><tr><th>$l$ [m]</th><td>0,20</td><td>0,40</td><td>0,60</td><td>0,80</td><td>1,00</td></tr><tr><th>$T$ [s]</th><td>0,897</td><td>1,269</td><td>1,554</td><td>1,794</td><td>2,006</td></tr></table>",
+      "parts": [
+        {
+          "q": "Który wykres da punkty leżące na prostej?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$T(l)$",
+                "$T^2(l)$",
+                "$l(T)$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Z $T=2\\pi\\sqrt{l/g}$ mamy $T^2=\\frac{4\\pi^2}{g}\\,l$. To proporcjonalność, czyli prosta przez początek układu."
+        },
+        {
+          "q": "Oblicz $T^2$ dla $l=0{,}60\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T^2 =$",
+              "key": "2.415",
+              "unit": "s²",
+              "rtol": 0.01,
+              "display": "≈ 2,415 s²"
+            }
+          ],
+          "solution": "$T^2=1{,}554^2\\approx 2{,}415\\,\\mathrm{s}^2$."
+        },
+        {
+          "q": "Oblicz współczynnik kierunkowy prostej $T^2(l)$, biorąc pierwszy i ostatni punkt ($T^2=0{,}805$ i $4{,}024\\,\\mathrm{s}^2$).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "4.024",
+              "unit": "s²/m",
+              "rtol": 0.02,
+              "display": "≈ 4,02 s²/m"
+            }
+          ],
+          "solution": "$a=\\frac{4{,}024-0{,}805}{1{,}00-0{,}20}=\\frac{3{,}219}{0{,}80}\\approx 4{,}02\\,\\frac{\\mathrm{s}^2}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz $g$ ze wzoru $a=\\frac{4\\pi^2}{g}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g =$",
+              "key": "9.81",
+              "unit": "m/s²",
+              "rtol": 0.02,
+              "display": "≈ 9,81 m/s²"
+            }
+          ],
+          "solution": "$g=\\frac{4\\pi^2}{a}=\\frac{39{,}48}{4{,}02}\\approx 9{,}8\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar przyspieszenia ziemskiego",
+      "cols": 1,
+      "prompt": "Na wykresie przedstawiono wyniki pomiarów okresu wahadła w zależności od jego długości oraz prostą dobraną do punktów. Punkty A i B leżą na prostej.<br><svg class='kt-fig' viewBox='0 0 392 340' role='img' aria-label='Wykres T kwadrat od l'><path class='g' d='M34.0 18.0V318.0M62.0 18.0V318.0M90.0 18.0V318.0M118.0 18.0V318.0M146.0 18.0V318.0M174.0 18.0V318.0M202.0 18.0V318.0M230.0 18.0V318.0M258.0 18.0V318.0M286.0 18.0V318.0M314.0 18.0V318.0M342.0 18.0V318.0M370.0 18.0V318.0M34.0 18.0H370.0M34.0 48.0H370.0M34.0 78.0H370.0M34.0 108.0H370.0M34.0 138.0H370.0M34.0 168.0H370.0M34.0 198.0H370.0M34.0 228.0H370.0M34.0 258.0H370.0M34.0 288.0H370.0M34.0 318.0H370.0'/><path class='ax' d='M34.0 318.0H382.0M382.0 318.0l-7 -3.5M382.0 318.0l-7 3.5M34.0 318.0V6.0M34.0 6.0l-3.5 7M34.0 6.0l3.5 7'/><text x='34.0' y='332.0' text-anchor='middle'>0,0</text><text x='90.0' y='332.0' text-anchor='middle'>0,2</text><text x='146.0' y='332.0' text-anchor='middle'>0,4</text><text x='202.0' y='332.0' text-anchor='middle'>0,6</text><text x='258.0' y='332.0' text-anchor='middle'>0,8</text><text x='314.0' y='332.0' text-anchor='middle'>1,0</text><text x='370.0' y='332.0' text-anchor='middle'>1,2</text><text x='30.0' y='322.0' text-anchor='end'>0,0</text><text x='30.0' y='262.0' text-anchor='end'>1,0</text><text x='30.0' y='202.0' text-anchor='end'>2,0</text><text x='30.0' y='142.0' text-anchor='end'>3,0</text><text x='30.0' y='82.0' text-anchor='end'>4,0</text><text x='30.0' y='22.0' text-anchor='end'>5,0</text><text x='382.0' y='311.0' text-anchor='end'>l, m</text><text x='41.0' y='12.0'>T², s²</text><path class='c' d='M34.00 318.00L370.00 30.00'/><circle cx='90.0' cy='268.8' r='3.2' fill='currentColor'/><circle cx='146.0' cy='223.8' r='3.2' fill='currentColor'/><circle cx='202.0' cy='172.2' r='3.2' fill='currentColor'/><circle cx='258.0' cy='127.2' r='3.2' fill='currentColor'/><circle cx='314.0' cy='76.2' r='3.2' fill='currentColor'/><circle cx='174.0' cy='198.0' r='3.2' fill='#fff' stroke='currentColor' stroke-width='1.5'/><text x='180.0' y='213.0'>A</text><circle cx='314.0' cy='78.0' r='3.2' fill='#fff' stroke='currentColor' stroke-width='1.5'/><text x='320.0' y='93.0'>B</text></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj z wykresu współczynnik kierunkowy prostej, używając punktów A i B.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "4",
+              "unit": "s²/m",
+              "rtol": 0.02
+            }
+          ],
+          "solution": "$A=(0{,}5\\,\\mathrm{m};\\,2{,}0\\,\\mathrm{s}^2)$, $B=(1{,}0\\,\\mathrm{m};\\,4{,}0\\,\\mathrm{s}^2)$. $a=\\frac{4{,}0-2{,}0}{1{,}0-0{,}5}=4{,}0\\,\\frac{\\mathrm{s}^2}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie ziemskie z nachylenia prostej.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g =$",
+              "key": "9.87",
+              "unit": "m/s²",
+              "rtol": 0.02,
+              "display": "≈ 9,87 m/s²"
+            }
+          ],
+          "solution": "$a=\\frac{4\\pi^2}{g}$, więc $g=\\frac{4\\pi^2}{a}=\\frac{39{,}48}{4{,}0}\\approx 9{,}87\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Jaki okres ma według prostej wahadło o długości $0{,}50\\,\\mathrm{m}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.414",
+              "unit": "s",
+              "rtol": 0.02,
+              "display": "≈ 1,41 s"
+            }
+          ],
+          "solution": "Dla $l=0{,}5\\,\\mathrm{m}$ prosta daje $T^2=2{,}0\\,\\mathrm{s}^2$ (punkt A), więc $T=\\sqrt{2{,}0}\\approx 1{,}41\\,\\mathrm{s}$."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar przyspieszenia ziemskiego",
+      "cols": 1,
+      "prompt": "Analiza błędów pomiaru $g$ metodą wahadła.",
+      "parts": [
+        {
+          "q": "Uczeń zmierzył długość nici do dolnego brzegu kulki, a nie do jej środka. Obliczone $g$ będzie:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zawyżone",
+                "zaniżone",
+                "poprawne"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Zmierzone $l$ jest za duże, a $T$ jest prawdziwe. Z $g=\\frac{4\\pi^2 l}{T^2}$ wychodzi $g$ za duże."
+        },
+        {
+          "q": "Uczeń wychylił wahadło o $40^\\circ$. Rzeczywisty okres jest wtedy dłuższy niż daje wzór. Obliczone z wzoru $g$ będzie:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zawyżone",
+                "zaniżone",
+                "poprawne"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "W $g=\\frac{4\\pi^2 l}{T^2}$ podstawiamy za duże $T$, więc $g$ wychodzi za małe."
+        },
+        {
+          "q": "Który sposób najlepiej zmniejsza niepewność okresu mierzonego stoperem?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zmierzyć raz czas jednego drgania",
+                "zmierzyć czas 30 drgań i podzielić przez 30",
+                "skrócić nić dwa razy"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Niepewność pomiaru czasu dzieli się na wszystkie zmierzone drgania."
+        }
+      ]
+    },
+    {
+      "label": "Inne planety i układy w ruchu",
+      "cols": 1,
+      "prompt": "Dane: na Ziemi $g_Z=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$, na Księżycu $g_K=1{,}62\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Dla Marsa podano tylko masę $M=6{,}42\\cdot10^{23}\\,\\mathrm{kg}$ i promień $R=3{,}39\\cdot10^{6}\\,\\mathrm{m}$; $G=6{,}674\\cdot10^{-11}\\,\\frac{\\mathrm{N\\,m^2}}{\\mathrm{kg^2}}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres wahadła o długości $1{,}00\\,\\mathrm{m}$ na Księżycu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_K =$",
+              "key": "4.9365",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 4,94 s"
+            }
+          ],
+          "solution": "$T_K=2\\pi\\sqrt{\\frac{1{,}00}{1{,}62}}\\approx 4{,}94\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Ile razy okres tego wahadła na Księżycu jest dłuższy niż na Ziemi?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\frac{T_K}{T_Z}=$",
+              "key": "2.4608",
+              "rtol": 0.01,
+              "display": "≈ 2,46"
+            }
+          ],
+          "solution": "$\\frac{T_K}{T_Z}=\\sqrt{\\frac{g_Z}{g_K}}=\\sqrt{\\frac{9{,}81}{1{,}62}}\\approx 2{,}46$."
+        },
+        {
+          "q": "Oblicz przyspieszenie grawitacyjne na powierzchni Marsa.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g_M =$",
+              "key": "3.7284",
+              "unit": "m/s²",
+              "rtol": 0.01,
+              "display": "≈ 3,73 m/s²"
+            }
+          ],
+          "solution": "$g_M=\\frac{GM}{R^2}=\\frac{6{,}674\\cdot10^{-11}\\cdot6{,}42\\cdot10^{23}}{(3{,}39\\cdot10^6)^2}\\approx 3{,}73\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz okres wahadła o długości $0{,}50\\,\\mathrm{m}$ na Marsie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_M =$",
+              "key": "2.3009",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 2,30 s"
+            }
+          ],
+          "solution": "$T_M=2\\pi\\sqrt{\\frac{0{,}50}{3{,}728}}\\approx 2{,}30\\,\\mathrm{s}$."
+        }
+      ]
+    },
+    {
+      "label": "Inne planety i układy w ruchu",
+      "cols": 1,
+      "prompt": "Wahadło o długości $l=0{,}80\\,\\mathrm{m}$ wisi w windzie. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań, gdy winda stoi.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_0 =$",
+              "key": "1.7943",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,79 s"
+            }
+          ],
+          "solution": "$T_0=2\\pi\\sqrt{\\frac{0{,}80}{9{,}81}}\\approx 1{,}79\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Winda rusza w górę z przyspieszeniem $a=2{,}0\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.6353",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,64 s"
+            }
+          ],
+          "solution": "W windzie jadącej w górę z przyspieszeniem $g_{ef}=g+a=11{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. $T=2\\pi\\sqrt{\\frac{0{,}80}{11{,}81}}\\approx 1{,}64\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Winda jedzie w dół i przyspiesza z $a=3{,}0\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "2.1535",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 2,15 s"
+            }
+          ],
+          "solution": "Przyspieszenie skierowane w dół: $g_{ef}=g-a=6{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. $T=2\\pi\\sqrt{\\frac{0{,}80}{6{,}81}}\\approx 2{,}15\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Winda jedzie w górę ze stałą prędkością. Okres drgań wahadła jest:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "dłuższy niż w spoczynku",
+                "taki sam jak w spoczynku",
+                "krótszy niż w spoczynku"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Ruch jednostajny to układ inercjalny. Nic się nie zmienia, $g_{ef}=g$."
+        }
+      ]
+    },
+    {
+      "label": "Inne planety i układy w ruchu",
+      "cols": 1,
+      "prompt": "Wahadło wisi pod sufitem samochodu, który rusza z przyspieszeniem $a=2{,}45\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$ (poziomym, do przodu). Kulka spoczywa względem samochodu. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.<br><svg class='kt-fig' viewBox='0 0 260 164' role='img' aria-label='Wahadło w jadącym samochodzie'><path class='ax' d='M30 28V118H230V28Z'/><circle cx='70' cy='126' r='9' fill='#fff' stroke='currentColor' stroke-width='1.5'/><circle cx='190' cy='126' r='9' fill='#fff' stroke='currentColor' stroke-width='1.5'/><path class='ax' stroke-dasharray='4 3' d='M130 30V110'/><path class='c' d='M130 30L112.6 99.9'/><circle cx='112.6' cy='99.9' r='7' fill='currentColor'/><text x='135' y='70'>α</text><path class='ax' d='M110 152H170M170 152l-7 -3.5M170 152l-7 3.5'/><text x='140' y='148'>a</text></svg>",
+      "parts": [
+        {
+          "q": "W którą stronę odchyli się nić względem pionu?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "do przodu",
+                "do tyłu",
+                "nie odchyli się"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "W układzie samochodu działa siła bezwładności skierowana przeciwnie do $a$. Nić odchyla się do tyłu."
+        },
+        {
+          "q": "Podaj $\\tan\\alpha$, gdzie $\\alpha$ to kąt odchylenia nici od pionu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\tan\\alpha =$",
+              "key": "0.2497",
+              "rtol": 0.01,
+              "display": "≈ 0,250"
+            }
+          ],
+          "solution": "Siła ciężkości $mg$ i siła bezwładności $ma$ są prostopadłe: $\\tan\\alpha=\\frac ag=\\frac{2{,}45}{9{,}81}\\approx 0{,}250$."
+        },
+        {
+          "q": "Oblicz kąt $\\alpha$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\alpha =$",
+              "key": "14.02",
+              "unit": "°",
+              "rtol": 0.01,
+              "display": "≈ 14,0°"
+            }
+          ],
+          "solution": "$\\alpha=\\arctan 0{,}2497\\approx 14{,}0^\\circ$."
+        }
+      ]
+    },
+    {
+      "label": "Inne planety i układy w ruchu",
+      "cols": 1,
+      "prompt": "Prawda czy fałsz? Pomijamy opór powietrza.",
+      "parts": [
+        {
+          "q": "Winda jedzie w dół ze stałą prędkością. Okres drgań wahadła w windzie jest taki sam jak w windzie stojącej.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Prawda. Układ porusza się ruchem jednostajnym, więc jest inercjalny."
+        },
+        {
+          "q": "Gdy winda spada swobodnie, wahadło wychylone względem windy dalej drga z okresem $2\\pi\\sqrt{l/g}$.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Fałsz. W swobodnym spadku $g_{ef}=0$. Kulka i winda spadają razem, więc wahadło nie wraca do pionu i nie drga względem windy."
+        },
+        {
+          "q": "Winda jedzie w górę i hamuje (jej przyspieszenie jest skierowane w dół). Okres drgań wahadła jest wtedy dłuższy niż w windzie stojącej.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Prawda. $g_{ef}=g-a<g$, więc $T=2\\pi\\sqrt{l/g_{ef}}$ rośnie."
+        }
+      ]
+    },
+    {
+      "label": "Zegary wahadłowe",
+      "cols": 1,
+      "prompt": "Zegar wahadłowy wskazywał poprawny czas. Pod wpływem upału nić wahadła wydłużyła się o $1{,}0\\,\\%$. Zegar odlicza czas, zliczając drgania wahadła.",
+      "parts": [
+        {
+          "q": "O ile procent wzrósł okres drgań?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\frac{\\Delta T}{T}=$",
+              "key": "0.4988",
+              "unit": "%",
+              "rtol": 0.02,
+              "display": "≈ 0,50 %"
+            }
+          ],
+          "solution": "$\\frac{T'}{T}=\\sqrt{1{,}01}\\approx 1{,}00499$, czyli okres wzrósł o około $0{,}50\\,\\%$ (z grubsza połowa względnego wzrostu długości)."
+        },
+        {
+          "q": "O ile sekund zegar spóźni się w ciągu doby ($86400\\,\\mathrm{s}$)?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta t =$",
+              "key": "428.8",
+              "unit": "s",
+              "rtol": 0.03,
+              "display": "≈ 430 s (około 7 min)"
+            }
+          ],
+          "solution": "Zegar wskazuje $86400\\,\\mathrm{s}\\cdot\\frac{T}{T'}=86400\\cdot\\frac{1}{1{,}00499}\\approx 85971\\,\\mathrm{s}$. Strata: $86400-85971\\approx 429\\,\\mathrm{s}\\approx 7\\,\\mathrm{min}$ (szacunek $86400\\cdot0{,}005\\approx 432\\,\\mathrm{s}$ też jest dobry)."
+        }
+      ]
+    },
+    {
+      "label": "Zegary wahadłowe",
+      "cols": 1,
+      "prompt": "Zegar wahadłowy wyregulowany w dolinie, gdzie $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$, zawieziono na szczyt góry, gdzie $g=9{,}78\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "O ile procent wzrósł okres wahadła?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\frac{\\Delta T}{T}=$",
+              "key": "0.1533",
+              "unit": "%",
+              "rtol": 0.02,
+              "display": "≈ 0,153 %"
+            }
+          ],
+          "solution": "$\\frac{T'}{T}=\\sqrt{\\frac{9{,}81}{9{,}78}}\\approx 1{,}001533$, czyli o około $0{,}153\\,\\%$."
+        },
+        {
+          "q": "O ile sekund na dobę zegar się spóźnia?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta t =$",
+              "key": "132.2",
+              "unit": "s",
+              "rtol": 0.03,
+              "display": "≈ 132 s"
+            }
+          ],
+          "solution": "Wskazanie po dobie: $86400\\sqrt{\\frac{9{,}78}{9{,}81}}\\approx 86268\\,\\mathrm{s}$. Strata: $\\approx 132\\,\\mathrm{s}$, czyli około $2\\,\\mathrm{min}\\;12\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Jak wyregulować zegar na górze?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "skrócić wahadło",
+                "wydłużyć wahadło",
+                "zwiększyć masę kulki"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Zegar się spóźnia, więc okres trzeba zmniejszyć: skrócić wahadło. Masa nie wpływa na okres."
+        }
+      ]
+    },
+    {
+      "label": "Zegary wahadłowe",
+      "cols": 1,
+      "prompt": "Zegar wahadłowy z Ziemi ($g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$) zawieziono na Księżyc ($g_K=1{,}62\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$). Nic w nim nie zmieniono.",
+      "parts": [
+        {
+          "q": "Ile sekund pokaże zegar po $24$ godzinach rzeczywistych ($86400\\,\\mathrm{s}$)?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t_{zeg} =$",
+              "key": "35110",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 35 100 s (około 9 h 45 min)"
+            }
+          ],
+          "solution": "Okres wzrasta $\\sqrt{\\frac{9{,}81}{1{,}62}}\\approx 2{,}46$ raza, więc zegar zlicza tyle razy mniej sekund: $t_{zeg}=86400\\sqrt{\\frac{1{,}62}{9{,}81}}\\approx 35100\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Zegar na Księżycu:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "spieszy się",
+                "spóźnia się",
+                "chodzi poprawnie"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Okres jest dłuższy, więc zegar zlicza mniej drgań niż powinien. Spóźnia się."
+        }
+      ]
+    },
+    {
+      "label": "Energia i siły",
+      "cols": 1,
+      "prompt": "Wahadło o długości $l=1{,}00\\,\\mathrm{m}$ wychylono w lewo i puszczono. W połowie długości nici, pod punktem zawieszenia P, wbito gwóźdź. Gdy nić przechodzi przez pion, zahacza o gwóźdź i dalej kulka porusza się po mniejszym łuku. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$, małe kąty.<br><svg class='kt-fig' viewBox='0 0 260 196' role='img' aria-label='Wahadło z gwoździem'><path class='ax' d='M40 22H220'/><path class='ax' d='M60 22l-8 -8'/><path class='ax' d='M90 22l-8 -8'/><path class='ax' d='M120 22l-8 -8'/><path class='ax' d='M150 22l-8 -8'/><path class='ax' d='M180 22l-8 -8'/><path class='ax' d='M210 22l-8 -8'/><path class='ax' stroke-dasharray='3 3' d='M130 22V184'/><path class='c' d='M130.0 22.0L55.0 151.9'/><path class='c' d='M130.0 97.0L181.1 151.9'/><path class='ax' stroke-dasharray='5 3' d='M130.0 97.0L130.0 172.0'/><circle cx='55.0' cy='151.9' r='7' fill='currentColor'/><circle cx='181.1' cy='151.9' r='7' fill='currentColor'/><circle cx='130' cy='97.0' r='3.5' fill='currentColor'/><text x='136' y='16'>P</text><text x='138' y='93.0'>gwóźdź</text><text x='138' y='59.5'>l/2</text><text x='124' y='148.5' text-anchor='end'>l/2</text></svg>",
+      "parts": [
+        {
+          "q": "Oblicz okres $T_1$ wahadła o długości $l=1{,}00\\,\\mathrm{m}$ (bez gwoździa).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_1 =$",
+              "key": "2.0061",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 2,01 s"
+            }
+          ],
+          "solution": "$T_1=2\\pi\\sqrt{\\frac{1{,}00}{9{,}81}}\\approx 2{,}01\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz okres $T_2$ wahadła o długości $\\frac l2=0{,}50\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2 =$",
+              "key": "1.4185",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,42 s"
+            }
+          ],
+          "solution": "$T_2=2\\pi\\sqrt{\\frac{0{,}50}{9{,}81}}\\approx 1{,}42\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz okres drgań całego układu (jedno pełne drgnięcie tam i z powrotem).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.7123",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,71 s"
+            }
+          ],
+          "solution": "Połowę drgania kulka porusza się jak wahadło długie, drugą połowę jak krótkie: $T=\\frac{T_1}{2}+\\frac{T_2}{2}=\\frac{2{,}006+1{,}419}{2}\\approx 1{,}71\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Wysokość, na którą kulka wznosi się po prawej stronie, w porównaniu z lewą:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "jest większa",
+                "jest taka sama (zasada zachowania energii)",
+                "jest mniejsza"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Energia mechaniczna się zachowuje, więc kulka wznosi się na tę samą wysokość. Kąt po stronie krótkiej nici jest większy."
+        }
+      ]
+    },
+    {
+      "label": "Energia i siły",
+      "cols": 1,
+      "prompt": "Kulka o masie $m=0{,}200\\,\\mathrm{kg}$ zawieszona na nici o długości $l=1{,}20\\,\\mathrm{m}$ została wychylona o $\\alpha=8^\\circ$ i puszczona. Pomiń opory. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "O ile metrów nad najniższy punkt wznosi się kulka w położeniu wychylonym?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$h =$",
+              "key": "0.011678",
+              "unit": "m",
+              "rtol": 0.01,
+              "display": "≈ 0,0117 m"
+            }
+          ],
+          "solution": "$h=l(1-\\cos\\alpha)=1{,}20\\cdot(1-\\cos8^\\circ)\\approx 0{,}0117\\,\\mathrm{m}$."
+        },
+        {
+          "q": "Oblicz prędkość kulki w najniższym punkcie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "key": "0.4787",
+              "unit": "m/s",
+              "rtol": 0.01,
+              "display": "≈ 0,479 m/s"
+            }
+          ],
+          "solution": "Z zasady zachowania energii $mgh=\\frac{mv^2}{2}$, więc $v=\\sqrt{2gh}=\\sqrt{2\\cdot9{,}81\\cdot0{,}0117}\\approx 0{,}479\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz siłę napięcia nici w najniższym punkcie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$N =$",
+              "key": "2.0002",
+              "unit": "N",
+              "rtol": 0.01,
+              "display": "≈ 2,00 N"
+            }
+          ],
+          "solution": "W najniższym punkcie $N-mg=\\frac{mv^2}{l}$, więc $N=m\\left(g+\\frac{v^2}{l}\\right)=0{,}200\\left(9{,}81+\\frac{0{,}229}{1{,}20}\\right)\\approx 2{,}00\\,\\mathrm{N}$."
+        },
+        {
+          "q": "Siła napięcia nici w najniższym punkcie, w porównaniu z ciężarem kulki $mg\\approx1{,}96\\,\\mathrm{N}$, jest:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "mniejsza",
+                "taka sama",
+                "większa"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "Kulka porusza się po łuku, więc potrzebna jest siła dośrodkowa skierowana ku górze: $N=mg+\\frac{mv^2}{l}>mg$."
+        }
+      ]
+    },
+    {
+      "label": "Energia i siły",
+      "cols": 1,
+      "prompt": "Prawda czy fałsz? Wahadło matematyczne drga z małą amplitudą.",
+      "parts": [
+        {
+          "q": "W najniższym punkcie toru wypadkowa siła działająca na kulkę jest równa zero.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Fałsz. Jest tam siła dośrodkowa (napięcie nici minus ciężar), skierowana ku górze. Zerowa jest tylko składowa styczna."
+        },
+        {
+          "q": "W punkcie największego wychylenia prędkość kulki jest zerowa, a przyspieszenie nie.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Prawda. W punkcie zwrotu $v=0$, a siła zwracająca $mg\\sin\\alpha$ jest największa."
+        },
+        {
+          "q": "Siła zwracająca (składowa styczna ciężaru) ma wartość $mg\\sin\\alpha$.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Prawda. Dla małych kątów $\\sin\\alpha\\approx\\frac xl$, więc $F\\approx\\frac{mg}{l}x$: siła jest proporcjonalna do wychylenia."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone",
+      "cols": 1,
+      "prompt": "Zegar wahadłowy ma wahadło, którego okres na Ziemi wynosi $T_0=2{,}000\\,\\mathrm{s}$ (przy $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$). Każde drgnięcie dodaje do wskazania zegara $2\\,\\mathrm{s}$. Zegar przewieziono na planetę o masie $2{,}0\\,M_Z$ i promieniu $1{,}25\\,R_Z$.",
+      "parts": [
+        {
+          "q": "Oblicz przyspieszenie grawitacyjne na powierzchni planety.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g_p =$",
+              "key": "12.557",
+              "unit": "m/s²",
+              "rtol": 0.01,
+              "display": "≈ 12,56 m/s²"
+            }
+          ],
+          "solution": "$g=\\frac{GM}{R^2}$, więc $g_p=g\\cdot\\frac{2{,}0}{1{,}25^2}=9{,}81\\cdot1{,}28\\approx 12{,}56\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz okres wahadła na planecie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.7678",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,77 s"
+            }
+          ],
+          "solution": "$T=T_0\\sqrt{\\frac{g}{g_p}}=2{,}000\\sqrt{\\frac{1}{1{,}28}}\\approx 1{,}77\\,\\mathrm{s}$."
+        },
+        {
+          "q": "O ile sekund zegar spieszy się w ciągu rzeczywistej doby ($86400\\,\\mathrm{s}$)?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta t =$",
+              "key": "11350",
+              "unit": "s",
+              "rtol": 0.03,
+              "display": "≈ 11 350 s (około 3,15 h)"
+            }
+          ],
+          "solution": "Liczba drgań w ciągu doby: $\\frac{86400}{T}$. Zegar wskazuje $2{,}000\\cdot\\frac{86400}{1{,}7678}\\approx 97750\\,\\mathrm{s}$. Nadwyżka: $97750-86400\\approx 11350\\,\\mathrm{s}$, czyli $86400\\,(\\sqrt{1{,}28}-1)$."
+        },
+        {
+          "q": "Jaka powinna być długość wahadła na planecie, aby zegar szedł poprawnie?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$l =$",
+              "key": "1.2723",
+              "unit": "m",
+              "rtol": 0.01,
+              "display": "≈ 1,27 m"
+            }
+          ],
+          "solution": "Potrzebne jest $T=2{,}000\\,\\mathrm{s}$, czyli $l=\\frac{g_pT_0^2}{4\\pi^2}=\\frac{12{,}56\\cdot4{,}000}{4\\pi^2}\\approx 1{,}27\\,\\mathrm{m}$. (Na Ziemi: $0{,}994\\,\\mathrm{m}$.)"
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone",
+      "cols": 1,
+      "prompt": "Wahadło ma długość $l=0{,}80\\,\\mathrm{m}$. W odległości $0{,}60\\,\\mathrm{m}$ pod punktem zawieszenia P (na pionie) tkwi gwóźdź. Kulkę wychylono w lewo o $\\alpha_1=6^\\circ$ i puszczono. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$, pomiń opory. Kąty na rysunku są powiększone.<br><svg class='kt-fig' viewBox='0 0 260 196' role='img' aria-label='Wahadło z gwoździem'><path class='ax' d='M40 22H220'/><path class='ax' d='M60 22l-8 -8'/><path class='ax' d='M90 22l-8 -8'/><path class='ax' d='M120 22l-8 -8'/><path class='ax' d='M150 22l-8 -8'/><path class='ax' d='M180 22l-8 -8'/><path class='ax' d='M210 22l-8 -8'/><path class='ax' stroke-dasharray='3 3' d='M130 22V184'/><path class='c' d='M130.0 22.0L55.0 151.9'/><path class='c' d='M130.0 134.5L163.2 151.9'/><path class='ax' stroke-dasharray='5 3' d='M130.0 134.5L130.0 172.0'/><circle cx='55.0' cy='151.9' r='7' fill='currentColor'/><circle cx='163.2' cy='151.9' r='7' fill='currentColor'/><circle cx='130' cy='134.5' r='3.5' fill='currentColor'/><text x='136' y='16'>P</text><text x='138' y='130.5'>gwóźdź</text><text x='138' y='78.2'>0,60 m</text><text x='124' y='167.2' text-anchor='end'>0,20 m</text></svg>",
+      "parts": [
+        {
+          "q": "Oblicz okres $T_1$ wahadła o długości $0{,}80\\,\\mathrm{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_1 =$",
+              "key": "1.7943",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,79 s"
+            }
+          ],
+          "solution": "$T_1=2\\pi\\sqrt{\\frac{0{,}80}{9{,}81}}\\approx 1{,}79\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz okres $T_2$ wahadła o długości $0{,}20\\,\\mathrm{m}$ (część nici pod gwoździem).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2 =$",
+              "key": "0.8971",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 0,897 s"
+            }
+          ],
+          "solution": "$T_2=2\\pi\\sqrt{\\frac{0{,}20}{9{,}81}}\\approx 0{,}897\\,\\mathrm{s}$. Nić cztery razy krótsza, okres dwa razy krótszy."
+        },
+        {
+          "q": "Oblicz okres drgań całego układu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.3457",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,35 s"
+            }
+          ],
+          "solution": "$T=\\frac{T_1+T_2}{2}=\\frac{1{,}794+0{,}897}{2}\\approx 1{,}35\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz największy kąt odchylenia nici od pionu po prawej stronie (kulka wznosi się na tę samą wysokość).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\alpha_2 =$",
+              "key": "12.0",
+              "unit": "°",
+              "rtol": 0.02,
+              "display": "≈ 12°"
+            }
+          ],
+          "solution": "Wysokość się nie zmienia: $l_1(1-\\cos\\alpha_1)=l_2(1-\\cos\\alpha_2)$, więc $1-\\cos\\alpha_2=\\frac{0{,}80}{0{,}20}(1-\\cos6^\\circ)\\approx0{,}02191$. Stąd $\\cos\\alpha_2\\approx0{,}9781$, $\\alpha_2\\approx 12{,}0^\\circ$."
+        },
+        {
+          "q": "Oblicz prędkość kulki w najniższym punkcie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "key": "0.2932",
+              "unit": "m/s",
+              "rtol": 0.01,
+              "display": "≈ 0,293 m/s"
+            }
+          ],
+          "solution": "$v=\\sqrt{2gl_1(1-\\cos\\alpha_1)}=\\sqrt{2\\cdot9{,}81\\cdot0{,}80\\cdot0{,}005478}\\approx 0{,}293\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone",
+      "cols": 1,
+      "prompt": "Wahadło o długości $l=0{,}60\\,\\mathrm{m}$ i masie kulki $m=0{,}150\\,\\mathrm{kg}$ wisi w samochodzie, który jedzie po prostej drodze ze stałym przyspieszeniem $a=4{,}0\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Kulka drga z małą amplitudą wokół nowego położenia równowagi.<br><svg class='kt-fig' viewBox='0 0 260 164' role='img' aria-label='Wahadło w jadącym samochodzie'><path class='ax' d='M30 28V118H230V28Z'/><circle cx='70' cy='126' r='9' fill='#fff' stroke='currentColor' stroke-width='1.5'/><circle cx='190' cy='126' r='9' fill='#fff' stroke='currentColor' stroke-width='1.5'/><path class='ax' stroke-dasharray='4 3' d='M130 30V110'/><path class='c' d='M130 30L103.0 96.8'/><circle cx='103.0' cy='96.8' r='7' fill='currentColor'/><text x='135' y='70'>α</text><path class='ax' d='M110 152H170M170 152l-7 -3.5M170 152l-7 3.5'/><text x='140' y='148'>a</text></svg>",
+      "parts": [
+        {
+          "q": "Oblicz efektywne przyspieszenie $g_{ef}$ w układzie samochodu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g_{ef} =$",
+              "key": "10.5942",
+              "unit": "m/s²",
+              "rtol": 0.01,
+              "display": "≈ 10,59 m/s²"
+            }
+          ],
+          "solution": "$\\vec g_{ef}=\\vec g-\\vec a$, a te wektory są prostopadłe: $g_{ef}=\\sqrt{g^2+a^2}=\\sqrt{9{,}81^2+4{,}0^2}\\approx 10{,}59\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz kąt między nicią a pionem w położeniu równowagi.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\alpha =$",
+              "key": "22.18",
+              "unit": "°",
+              "rtol": 0.01,
+              "display": "≈ 22,2°"
+            }
+          ],
+          "solution": "$\\tan\\alpha=\\frac ag=\\frac{4{,}0}{9{,}81}\\approx0{,}408$, więc $\\alpha\\approx 22{,}2^\\circ$."
+        },
+        {
+          "q": "Oblicz okres małych drgań wahadła.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.4953",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,50 s"
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{l}{g_{ef}}}=2\\pi\\sqrt{\\frac{0{,}60}{10{,}59}}\\approx 1{,}50\\,\\mathrm{s}$. Dla stojącego samochodu byłoby $1{,}55\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz siłę napięcia nici w położeniu równowagi.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$N =$",
+              "key": "1.5891",
+              "unit": "N",
+              "rtol": 0.01,
+              "display": "≈ 1,59 N"
+            }
+          ],
+          "solution": "W położeniu równowagi $N=m\\,g_{ef}=0{,}150\\cdot10{,}59\\approx 1{,}59\\,\\mathrm{N}$. (Gdy samochód stoi: $mg\\approx1{,}47\\,\\mathrm{N}$.)"
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone",
+      "cols": 1,
+      "prompt": "Uczeń mierzył długość wahadła $l'$ od punktu zawieszenia do <i>dolnego brzegu</i> kulki (promień kulki $r$ jest nieznany). Rzeczywista długość wahadła to $l=l'-r$. Wyniki zaznaczono na wykresie $T^2(l')$. Prosta dobrana do punktów przechodzi przez punkty $A=(0{,}30\\,\\mathrm{m};\\,1{,}10\\,\\mathrm{s}^2)$ i $B=(1{,}10\\,\\mathrm{m};\\,4{,}30\\,\\mathrm{s}^2)$.<br><svg class='kt-fig' viewBox='0 0 392 340' role='img' aria-label='Wykres T kwadrat od l prim'><path class='g' d='M34.0 18.0V318.0M62.0 18.0V318.0M90.0 18.0V318.0M118.0 18.0V318.0M146.0 18.0V318.0M174.0 18.0V318.0M202.0 18.0V318.0M230.0 18.0V318.0M258.0 18.0V318.0M286.0 18.0V318.0M314.0 18.0V318.0M342.0 18.0V318.0M370.0 18.0V318.0M34.0 18.0H370.0M34.0 48.0H370.0M34.0 78.0H370.0M34.0 108.0H370.0M34.0 138.0H370.0M34.0 168.0H370.0M34.0 198.0H370.0M34.0 228.0H370.0M34.0 258.0H370.0M34.0 288.0H370.0M34.0 318.0H370.0'/><path class='ax' d='M34.0 318.0H382.0M382.0 318.0l-7 -3.5M382.0 318.0l-7 3.5M34.0 318.0V6.0M34.0 6.0l-3.5 7M34.0 6.0l3.5 7'/><text x='34.0' y='332.0' text-anchor='middle'>0,0</text><text x='90.0' y='332.0' text-anchor='middle'>0,2</text><text x='146.0' y='332.0' text-anchor='middle'>0,4</text><text x='202.0' y='332.0' text-anchor='middle'>0,6</text><text x='258.0' y='332.0' text-anchor='middle'>0,8</text><text x='314.0' y='332.0' text-anchor='middle'>1,0</text><text x='370.0' y='332.0' text-anchor='middle'>1,2</text><text x='30.0' y='322.0' text-anchor='end'>0,0</text><text x='30.0' y='262.0' text-anchor='end'>1,0</text><text x='30.0' y='202.0' text-anchor='end'>2,0</text><text x='30.0' y='142.0' text-anchor='end'>3,0</text><text x='30.0' y='82.0' text-anchor='end'>4,0</text><text x='30.0' y='22.0' text-anchor='end'>5,0</text><text x='382.0' y='311.0' text-anchor='end'>l′, m</text><text x='41.0' y='12.0'>T², s²</text><path class='c' d='M41.00 318.00L370.00 36.00'/><circle cx='90.0' cy='274.8' r='3.2' fill='currentColor'/><circle cx='146.0' cy='229.8' r='3.2' fill='currentColor'/><circle cx='202.0' cy='178.2' r='3.2' fill='currentColor'/><circle cx='258.0' cy='133.2' r='3.2' fill='currentColor'/><circle cx='314.0' cy='82.2' r='3.2' fill='currentColor'/><circle cx='370.0' cy='34.8' r='3.2' fill='currentColor'/><circle cx='118.0' cy='252.0' r='3.2' fill='#fff' stroke='currentColor' stroke-width='1.5'/><text x='124.0' y='267.0'>A</text><circle cx='342.0' cy='60.0' r='3.2' fill='#fff' stroke='currentColor' stroke-width='1.5'/><text x='348.0' y='75.0'>B</text></svg>",
+      "parts": [
+        {
+          "q": "Oblicz współczynnik kierunkowy prostej.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "4",
+              "unit": "s²/m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a=\\frac{4{,}30-1{,}10}{1{,}10-0{,}30}=\\frac{3{,}20}{0{,}80}=4{,}0\\,\\frac{\\mathrm{s}^2}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie ziemskie. Wynik nie zależy od nieznanego $r$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g =$",
+              "key": "9.8696",
+              "unit": "m/s²",
+              "rtol": 0.01,
+              "display": "≈ 9,87 m/s²"
+            }
+          ],
+          "solution": "$T^2=\\frac{4\\pi^2}{g}(l'-r)$, więc nachylenie to $a=\\frac{4\\pi^2}{g}$. $g=\\frac{4\\pi^2}{4{,}0}\\approx 9{,}87\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Dla jakiej długości $l'$ prosta przecina oś poziomą ($T^2=0$)? Co to oznacza dla kulki?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$l'_0 =$",
+              "key": "0.025",
+              "unit": "m",
+              "rtol": 0.02,
+              "display": "= 0,025 m (promień kulki $r=2{,}5$ cm)"
+            }
+          ],
+          "solution": "$T^2=a\\,(l'-r)=0$ dla $l'=r$. Z punktu A: $l'_0=0{,}30-\\frac{1{,}10}{4{,}0}=0{,}025\\,\\mathrm{m}$. To promień kulki: $r=2{,}5\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Jaki okres ma według prostej wahadło, dla którego $l'=0{,}70\\,\\mathrm{m}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.6432",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,64 s"
+            }
+          ],
+          "solution": "$T^2=4{,}0\\,(0{,}70-0{,}025)=2{,}70\\,\\mathrm{s}^2$, więc $T=\\sqrt{2{,}70}\\approx 1{,}64\\,\\mathrm{s}$."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone",
+      "cols": 1,
+      "prompt": "Dwa wahadła matematyczne mają długości $l_1=1{,}00\\,\\mathrm{m}$ i $l_2=0{,}81\\,\\mathrm{m}$. Wychylono je w prawo o ten sam mały kąt i puszczono jednocześnie. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres $T_1$ dłuższego wahadła.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_1 =$",
+              "key": "2.0061",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 2,006 s"
+            }
+          ],
+          "solution": "$T_1=2\\pi\\sqrt{\\frac{1{,}00}{9{,}81}}\\approx 2{,}006\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz okres $T_2$ krótszego wahadła.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2 =$",
+              "key": "1.8055",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,805 s"
+            }
+          ],
+          "solution": "$T_2=T_1\\sqrt{\\frac{0{,}81}{1{,}00}}=0{,}9\\,T_1\\approx 1{,}805\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Po jakim czasie (od puszczenia) wahadła znów jednocześnie znajdą się w prawym skrajnym położeniu?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "key": "18.0546",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 18,05 s"
+            }
+          ],
+          "solution": "Szukamy najmniejszego $t=n_1T_1=n_2T_2$ dla całkowitych $n_1$, $n_2$. Z $\\frac{n_2}{n_1}=\\frac{T_1}{T_2}=\\frac{10}{9}$ mamy $n_1=9$, $n_2=10$. $t=9T_1\\approx 18{,}05\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Ile pełnych drgań wykona w tym czasie krótsze wahadło?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$n_2 =$",
+              "key": "10"
+            }
+          ],
+          "solution": "$n_2=\\frac{t}{T_2}=\\frac{9T_1}{0{,}9\\,T_1}=10$. Dłuższe wahadło wykona $9$ drgań."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone",
+      "cols": 1,
+      "prompt": "Wahadło o długości $l=0{,}50\\,\\mathrm{m}$ i masie kulki $m=0{,}100\\,\\mathrm{kg}$ wisi w windzie. Przyjmij $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Winda zaczyna jechać w dół z przyspieszeniem $a=2{,}5\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań wahadła w windzie stojącej.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_0 =$",
+              "key": "1.4185",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,42 s"
+            }
+          ],
+          "solution": "$T_0=2\\pi\\sqrt{\\frac{0{,}50}{9{,}81}}\\approx 1{,}42\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz efektywne przyspieszenie w windzie jadącej w dół z przyspieszeniem $a=2{,}5\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g_{ef} =$",
+              "key": "7.31",
+              "unit": "m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Winda przyspiesza w dół, więc $g_{ef}=g-a=9{,}81-2{,}5=7{,}31\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz okres drgań w tej windzie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "1.6433",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 1,64 s"
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{l}{g_{ef}}}=2\\pi\\sqrt{\\frac{0{,}50}{7{,}31}}\\approx 1{,}64\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Z jakim przyspieszeniem winda powinna jechać w dół, aby okres był dwa razy dłuższy niż w windzie stojącej?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "7.3575",
+              "unit": "m/s²",
+              "rtol": 0.01,
+              "display": "≈ 7,36 m/s² ($=\\frac34 g$)"
+            }
+          ],
+          "solution": "$T=2T_0$ gdy $g_{ef}=\\frac g4$. Wtedy $g-a=\\frac g4$, czyli $a=\\frac34g\\approx 7{,}36\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz siłę napięcia nici, gdy kulka spoczywa w położeniu równowagi w windzie przyspieszającej w dół z $a=2{,}5\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$N =$",
+              "key": "0.731",
+              "unit": "N",
+              "rtol": 0.01,
+              "display": "≈ 0,731 N"
+            }
+          ],
+          "solution": "W układzie windy $N=m\\,g_{ef}=0{,}100\\cdot7{,}31=0{,}731\\,\\mathrm{N}$. Nić jest mniej napięta niż w windzie stojącej ($0{,}981\\,\\mathrm{N}$)."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone",
+      "cols": 1,
+      "prompt": "Sonda wylądowała na nieznanej planecie o promieniu $R=3{,}40\\cdot10^{6}\\,\\mathrm{m}$. Wahadło o długości $l=0{,}400\\,\\mathrm{m}$ wykonało $15$ pełnych drgań w czasie $38{,}0\\,\\mathrm{s}$. Stała grawitacji: $G=6{,}674\\cdot10^{-11}\\,\\frac{\\mathrm{N\\,m^2}}{\\mathrm{kg^2}}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań wahadła.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "2.5333",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 2,53 s"
+            }
+          ],
+          "solution": "$T=\\frac{38{,}0}{15}\\approx 2{,}53\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz przyspieszenie grawitacyjne na planecie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$g =$",
+              "key": "2.4606",
+              "unit": "m/s²",
+              "rtol": 0.01,
+              "display": "≈ 2,46 m/s²"
+            }
+          ],
+          "solution": "$g=\\frac{4\\pi^2 l}{T^2}=\\frac{4\\pi^2\\cdot0{,}400}{2{,}533^2}\\approx 2{,}46\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz masę planety. Podaj w jednostkach $10^{23}\\,\\mathrm{kg}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$M =$",
+              "key": "4.262",
+              "unit": "·10²³ kg",
+              "rtol": 0.02,
+              "display": "≈ 4,26·10²³ kg"
+            }
+          ],
+          "solution": "$g=\\frac{GM}{R^2}$, więc $M=\\frac{gR^2}{G}=\\frac{2{,}46\\cdot(3{,}40\\cdot10^6)^2}{6{,}674\\cdot10^{-11}}\\approx 4{,}26\\cdot10^{23}\\,\\mathrm{kg}$."
+        },
+        {
+          "q": "Jaki okres miałoby na tej planecie wahadło o długości $1{,}00\\,\\mathrm{m}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "key": "4.0056",
+              "unit": "s",
+              "rtol": 0.01,
+              "display": "≈ 4,01 s"
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{1{,}00}{2{,}46}}\\approx 4{,}01\\,\\mathrm{s}$. (Albo: $T=2{,}533\\sqrt{\\frac{1{,}00}{0{,}400}}\\approx 4{,}01\\,\\mathrm{s}$.)"
+        }
+      ],
+      "star": true
+    }
+  ]
+}
