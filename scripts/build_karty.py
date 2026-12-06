@@ -151,7 +151,7 @@ def series_url(sid):
     return f"{SITE}/korepetycje/#seria-{sid}"
 
 
-def series_nav(s, sheets):
+def series_nav(s, sheets, where="góra"):
     """Static nav above and below a sheet in a series: series name, part, prev / next."""
     sid = s.get("series")
     if not sid:
@@ -170,7 +170,7 @@ def series_nav(s, sheets):
         inner = f'← {t}' if arrow_left else f'{t} →'
         return f'<a class="ksn-{cls}" href="/korepetycje/karty/{e(x["id"])}/">{inner}</a>'
 
-    return (f'<nav class="ks-series" aria-label="Seria: {e(ser["title"])}">'
+    return (f'<nav class="ks-series" aria-label="Seria: {e(ser["title"])} ({where})">'
             f'<a class="ksn-up" href="/korepetycje/#seria-{e(sid)}">Seria: {e(ser["title"])} · część {s["order"]}/{total}</a>'
             f'{link(prev, "prev", True)}{link(nxt, "next", False)}</nav>')
 
@@ -189,6 +189,7 @@ def render_sheet(s, sheets):
     url = sheet_url(s)
     title = f"{s['title']} · Karta pracy · Leon Górecki"
     nav = series_nav(s, sheets)
+    nav_bottom = series_nav(s, sheets, "dół")
     return f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -225,7 +226,7 @@ def render_sheet(s, sheets):
 <main class="ks-main" id="sheet">
   <noscript><p>Ta karta działa w przeglądarce z włączonym JavaScriptem.</p></noscript>
 </main>
-{nav}
+{nav_bottom}
 
 <footer class="ks-foot">
   <span>Leon Górecki · <a href="/korepetycje/">Korepetycje z fizyki, matematyki i informatyki</a></span>

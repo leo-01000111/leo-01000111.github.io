@@ -1,0 +1,1582 @@
+{
+  "id": "fizyka-wahadlo-sprezynowe",
+  "track": "fizyka",
+  "series": "ruch-drgajacy",
+  "levels": [
+    "PR"
+  ],
+  "order": 3,
+  "kicker": "Fizyka · Ruch drgający · część 3/7",
+  "title": "Wahadło sprężynowe",
+  "subtitle": "Okres, pomiary, łączenie sprężyn, drgania pionowe · zadania maturalne – poziom rozszerzony",
+  "description": "Dwadzieścia sześć zadań o wahadle sprężynowym: okres i częstotliwość, pomiary i wykresy, sprężyna pionowa, łączenie sprężyn oraz zadania złożone.",
+  "date": "2026-12-06",
+  "intro": "W tej karcie: $T=2\\pi\\sqrt{\\frac{m}{k}}$, $\\omega=\\sqrt{\\frac{k}{m}}$, $f=\\frac{1}{T}$. Sprężyny są idealne (bez masy, o ile zadanie nie mówi inaczej), a opory ruchu pomijamy. Jak w poprzedniej karcie: $x(t)=A\\sin(\\omega t+\\varphi_0)$, $v_{max}=A\\omega$, $a_{max}=A\\omega^2$, $E=\\frac12kA^2$. Wszystkie wielkości podajemy w jednostkach SI, jeśli zadanie nie mówi inaczej, a $g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Wyniki z $\\pi$ możesz wpisać jako ułamek z $\\pi$ albo jako liczbę dziesiętną. Sprawdzarka toleruje zaokrąglenia do około $1\\%$ (w zadaniach z danymi pomiarowymi do $2\\%$).",
+  "tasks": [
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $m=0{,}5\\,\\mathrm{kg}$ zawieszony na sprężynie o współczynniku sprężystości $k=200\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ wprawiono w drgania. Pomiń masę sprężyny i opory ruchu.",
+      "parts": [
+        {
+          "q": "Oblicz pulsację drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "20"
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{k}{m}}=\\sqrt{\\frac{200}{0{,}5}}=\\sqrt{400}=20\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "pi/10",
+              "display": "≈ 0,314 s",
+              "rtol": 0.01,
+              "tests": [
+                {
+                  "in": "0,314",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0,628",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{20}=\\frac{\\pi}{10}\\,\\mathrm{s}\\approx 0{,}314\\,\\mathrm{s}$. Ten sam wynik daje $T=2\\pi\\sqrt{\\frac{m}{k}}$."
+        },
+        {
+          "q": "Oblicz częstotliwość drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "10/pi",
+              "display": "≈ 3,18 Hz",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$f=\\frac{1}{T}=\\frac{10}{\\pi}\\,\\mathrm{Hz}\\approx 3{,}18\\,\\mathrm{Hz}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Ciężarek drga na sprężynie, opory ruchu pomijamy. Wybierz poprawną odpowiedź.",
+      "parts": [
+        {
+          "q": "Masę ciężarka zwiększono czterokrotnie (ta sama sprężyna). Okres drgań:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "wzrośnie 2 razy",
+                "wzrośnie 4 razy",
+                "wzrośnie 16 razy",
+                "nie zmieni się"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$T\\sim\\sqrt{m}$. Masa rośnie 4 razy, więc okres rośnie $\\sqrt4=2$ razy."
+        },
+        {
+          "q": "Ciężarek przełożono na sprężynę czterokrotnie sztywniejszą. Okres drgań:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zmaleje 2 razy",
+                "zmaleje 4 razy",
+                "wzrośnie 2 razy",
+                "nie zmieni się"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "$T\\sim\\frac{1}{\\sqrt{k}}$. Przy $k$ większym 4 razy okres maleje $\\sqrt4=2$ razy."
+        },
+        {
+          "q": "Amplitudę drgań zwiększono dwukrotnie. Okres drgań:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "wzrośnie 2 razy",
+                "wzrośnie $\\sqrt2$ razy",
+                "nie zmieni się"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "We wzorze $T=2\\pi\\sqrt{\\frac{m}{k}}$ nie ma amplitudy. Okres się nie zmieni."
+        },
+        {
+          "q": "Częstotliwość drgań ciężarka na sprężynie jest proporcjonalna do pierwiastka z masy ciężarka.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$f=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$, więc $f$ jest odwrotnie proporcjonalna do $\\sqrt{m}$. Zdanie jest fałszywe."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $m=200\\,\\mathrm{g}$ zawieszono na sprężynie o $k=50\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$. Uwaga: masa jest podana w gramach.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.3973835",
+              "display": "≈ 0,397 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$m=0{,}2\\,\\mathrm{kg}$, $T=2\\pi\\sqrt{\\frac{m}{k}}=2\\pi\\sqrt{\\frac{0{,}2}{50}}=2\\pi\\sqrt{0{,}004}\\approx 0{,}397\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz częstotliwość drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f =$",
+              "unit": "Hz",
+              "key": "2.516461",
+              "display": "≈ 2,52 Hz",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$f=\\frac{1}{T}=\\frac{1}{0{,}397}\\approx 2{,}52\\,\\mathrm{Hz}$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Jak zmieni się okres drgań ciężarka na sprężynie? Podaj, ile wynosi stosunek $T_2/T_1$ (nowy okres do starego).",
+      "parts": [
+        {
+          "q": "Masa ciężarka wzrosła 9 razy, sprężyna ta sama.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2/T_1 =$",
+              "key": "3",
+              "tests": [
+                {
+                  "in": "9",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\frac{T_2}{T_1}=\\sqrt{\\frac{m_2}{m_1}}=\\sqrt9=3$."
+        },
+        {
+          "q": "Ciężarek przełożono na sprężynę dwa razy sztywniejszą.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2/T_1 =$",
+              "key": "1/sqrt(2)",
+              "display": "≈ 0,707",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\frac{T_2}{T_1}=\\sqrt{\\frac{k_1}{k_2}}=\\sqrt{\\frac12}=\\frac{1}{\\sqrt2}\\approx 0{,}707$."
+        },
+        {
+          "q": "Masa wzrosła 4 razy i jednocześnie sprężynę zamieniono na 16 razy sztywniejszą.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2/T_1 =$",
+              "key": "0.5"
+            }
+          ],
+          "solution": "$\\frac{T_2}{T_1}=\\sqrt{\\frac{m_2}{m_1}\\cdot\\frac{k_1}{k_2}}=\\sqrt{\\frac{4}{16}}=\\frac12$."
+        }
+      ]
+    },
+    {
+      "label": "Na rozgrzewkę",
+      "cols": 1,
+      "prompt": "Z wzoru $T=2\\pi\\sqrt{\\frac{m}{k}}$ można wyznaczyć $k=\\frac{4\\pi^2m}{T^2}$ oraz $m=\\frac{kT^2}{4\\pi^2}$. Oblicz.",
+      "parts": [
+        {
+          "q": "Ciężarek o masie $0{,}25\\,\\mathrm{kg}$ drga na sprężynie z okresem $0{,}5\\,\\mathrm{s}$. Oblicz $k$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "39.47842",
+              "display": "≈ 39,5 N/m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$k=\\frac{4\\pi^2m}{T^2}=\\frac{4\\pi^2\\cdot 0{,}25}{0{,}5^2}=4\\pi^2\\approx 39{,}5\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Sprężyna o $k=80\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ nadaje ciężarkowi okres $0{,}8\\,\\mathrm{s}$. Oblicz masę ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m =$",
+              "unit": "kg",
+              "key": "1.296911",
+              "display": "≈ 1,3 kg",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$m=\\frac{kT^2}{4\\pi^2}=\\frac{80\\cdot 0{,}64}{4\\pi^2}\\approx 1{,}30\\,\\mathrm{kg}$."
+        },
+        {
+          "q": "Ciężarek o masie $0{,}4\\,\\mathrm{kg}$ drga z częstotliwością $2\\,\\mathrm{Hz}$. Oblicz $k$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "63.16547",
+              "display": "≈ 63,2 N/m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=2\\pi f=4\\pi\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $k=m\\omega^2=0{,}4\\cdot(4\\pi)^2\\approx 63{,}2\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar okresu i doświadczenie",
+      "cols": 1,
+      "prompt": "Uczeń zmierzył stoperem czas $t=14{,}2\\,\\mathrm{s}$ dwudziestu pełnych drgań ciężarka o masie $m=0{,}300\\,\\mathrm{kg}$ zawieszonego na sprężynie.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.71"
+            }
+          ],
+          "solution": "$T=\\frac{t}{n}=\\frac{14{,}2}{20}=0{,}71\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz współczynnik sprężystości sprężyny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "23.4944",
+              "display": "≈ 23,5 N/m",
+              "rtol": 0.02
+            }
+          ],
+          "solution": "$k=\\frac{4\\pi^2m}{T^2}=\\frac{4\\pi^2\\cdot 0{,}300}{0{,}71^2}\\approx 23{,}5\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Dlaczego mierzy się czas wielu drgań, a nie jednego?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "Błąd pomiaru czasu (np. reakcja ręki) dzieli się przez liczbę drgań, więc okres jest wyznaczony dokładniej.",
+                "Okres drgań rośnie wraz z liczbą wykonanych drgań.",
+                "Przy wielu drganiach amplituda nie maleje."
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Ten sam błąd czasu $\\Delta t$ (kilka dziesiątych sekundy) po podzieleniu przez $n$ daje błąd okresu $\\frac{\\Delta t}{n}$, czyli $n$ razy mniejszy."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar okresu i doświadczenie",
+      "cols": 1,
+      "prompt": "Do tej samej sprężyny przywieszano ciężarki o różnych masach $m$ i mierzono czas $t_{10}$ dziesięciu pełnych drgań. Wyniki:<br>$\\begin{array}{c|ccccc} m,\\ \\mathrm{kg} & 0{,}10 & 0{,}20 & 0{,}30 & 0{,}40 & 0{,}50 \\\\ \\hline t_{10},\\ \\mathrm{s} & 4{,}44 & 6{,}28 & 7{,}70 & 8{,}89 & 9{,}93 \\end{array}$",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań dla $m=0{,}40\\,\\mathrm{kg}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.889"
+            }
+          ],
+          "solution": "$T=\\frac{t_{10}}{10}=\\frac{8{,}89}{10}=0{,}889\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Co należy odłożyć na osiach, aby punkty doświadczalne leżały na prostej?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$T$ w zależności od $m$",
+                "$T^2$ w zależności od $m$",
+                "$T$ w zależności od $m^2$",
+                "$T$ w zależności od $\\frac{1}{m}$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Z $T=2\\pi\\sqrt{\\frac{m}{k}}$ mamy $T^2=\\frac{4\\pi^2}{k}\\,m$. To funkcja liniowa $T^2$ od $m$, prosta przez początek układu."
+        },
+        {
+          "q": "Oblicz $k$ z pomiaru dla $m=0{,}50\\,\\mathrm{kg}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "20.01849",
+              "display": "≈ 20 N/m",
+              "rtol": 0.02
+            }
+          ],
+          "solution": "$T=0{,}993\\,\\mathrm{s}$, $k=\\frac{4\\pi^2m}{T^2}=\\frac{4\\pi^2\\cdot 0{,}5}{0{,}993^2}\\approx 20{,}0\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar okresu i doświadczenie",
+      "cols": 1,
+      "prompt": "Dla kilku ciężarków zmierzono okres $T$ drgań na tej samej sprężynie i wykreślono $T^2$ w zależności od masy $m$. Punkty leżą na prostej przechodzącej przez początek układu.<svg class='kt-fig' viewBox='0 0 426 304' role='img' aria-label='Wykres T²(m) dla ciężarków na sprężynie'><path class='g' d='M40.0 22.0V282.0M100.0 22.0V282.0M160.0 22.0V282.0M220.0 22.0V282.0M280.0 22.0V282.0M340.0 22.0V282.0M400.0 22.0V282.0M40.0 282.0H400.0M40.0 256.0H400.0M40.0 230.0H400.0M40.0 204.0H400.0M40.0 178.0H400.0M40.0 152.0H400.0M40.0 126.0H400.0M40.0 100.0H400.0M40.0 74.0H400.0M40.0 48.0H400.0M40.0 22.0H400.0'/><path class='ax' d='M40.0 282.0H412.0M412.0 282.0l-7 -3.5M412.0 282.0l-7 3.5M40.0 282.0V10.0M40.0 10.0l-3.5 7M40.0 10.0l3.5 7'/><text x='100.0' y='296.0' text-anchor='middle'>0,1</text><text x='160.0' y='296.0' text-anchor='middle'>0,2</text><text x='220.0' y='296.0' text-anchor='middle'>0,3</text><text x='280.0' y='296.0' text-anchor='middle'>0,4</text><text x='340.0' y='296.0' text-anchor='middle'>0,5</text><text x='400.0' y='296.0' text-anchor='middle'>0,6</text><text x='35.0' y='260.0' text-anchor='end'>0,1</text><text x='35.0' y='234.0' text-anchor='end'>0,2</text><text x='35.0' y='208.0' text-anchor='end'>0,3</text><text x='35.0' y='182.0' text-anchor='end'>0,4</text><text x='35.0' y='156.0' text-anchor='end'>0,5</text><text x='35.0' y='130.0' text-anchor='end'>0,6</text><text x='35.0' y='104.0' text-anchor='end'>0,7</text><text x='35.0' y='78.0' text-anchor='end'>0,8</text><text x='35.0' y='52.0' text-anchor='end'>0,9</text><text x='35.0' y='26.0' text-anchor='end'>1</text><text x='35.0' y='296.0' text-anchor='end'>0</text><text x='414.0' y='275.0' text-anchor='end'>m, kg</text><text x='47.0' y='14.0' text-anchor='start'>T², s²</text><path class='c' d='M40.0 282.0L400.0 32.4'/><circle cx='100.0' cy='240.4' r='3.4' fill='currentColor'/><circle cx='160.0' cy='198.8' r='3.4' fill='currentColor'/><circle cx='220.0' cy='157.2' r='3.4' fill='currentColor'/><circle cx='280.0' cy='115.6' r='3.4' fill='currentColor'/><circle cx='340.0' cy='74.0' r='3.4' fill='currentColor'/></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj z wykresu $T^2$ dla $m=0{,}5\\,\\mathrm{kg}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T^2 =$",
+              "unit": "s²",
+              "key": "0.8"
+            }
+          ],
+          "solution": "Punkt $(0{,}5;\\ 0{,}8)$ leży na prostej, więc $T^2=0{,}8\\,\\mathrm{s}^2$."
+        },
+        {
+          "q": "Oblicz współczynnik nachylenia prostej $a=\\frac{T^2}{m}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "s²/kg",
+              "key": "1.6"
+            }
+          ],
+          "solution": "$a=\\frac{0{,}8\\,\\mathrm{s}^2}{0{,}5\\,\\mathrm{kg}}=1{,}6\\,\\frac{\\mathrm{s}^2}{\\mathrm{kg}}$."
+        },
+        {
+          "q": "Oblicz współczynnik sprężystości sprężyny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "24.67401",
+              "display": "≈ 24,7 N/m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T^2=\\frac{4\\pi^2}{k}\\,m$, więc $a=\\frac{4\\pi^2}{k}$ i $k=\\frac{4\\pi^2}{a}=\\frac{4\\pi^2}{1{,}6}\\approx 24{,}7\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Jaki ciężarek da okres $T=1\\,\\mathrm{s}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m =$",
+              "unit": "kg",
+              "key": "0.625"
+            }
+          ],
+          "solution": "$m=\\frac{T^2}{a}=\\frac{1}{1{,}6}=0{,}625\\,\\mathrm{kg}$."
+        }
+      ]
+    },
+    {
+      "label": "Pomiar okresu i doświadczenie",
+      "cols": 1,
+      "prompt": "W doświadczeniu ze sprężyną o niezaniedbywalnej masie zmierzono $T^2$ dla pięciu mas $m$ ciężarków:<br>$\\begin{array}{c|ccccc} m,\\ \\mathrm{kg} & 0{,}10 & 0{,}20 & 0{,}30 & 0{,}40 & 0{,}50 \\\\ \\hline T^2,\\ \\mathrm{s^2} & 0{,}24 & 0{,}43 & 0{,}63 & 0{,}83 & 1{,}03 \\end{array}$<br>Punkty leżą na prostej, która przecina oś $T^2$ w punkcie $b=0{,}04\\,\\mathrm{s^2}$ (nie w zerze).",
+      "parts": [
+        {
+          "q": "Oblicz nachylenie prostej, korzystając z pierwszego i ostatniego punktu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "s²/kg",
+              "key": "1.975",
+              "display": "≈ 1,98 s²/kg",
+              "rtol": 0.02
+            }
+          ],
+          "solution": "$a=\\frac{1{,}03-0{,}24}{0{,}50-0{,}10}\\,\\frac{\\mathrm{s}^2}{\\mathrm{kg}}\\approx 1{,}98\\,\\frac{\\mathrm{s}^2}{\\mathrm{kg}}$."
+        },
+        {
+          "q": "Oblicz współczynnik sprężystości sprężyny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "19.98907",
+              "display": "≈ 20 N/m",
+              "rtol": 0.02
+            }
+          ],
+          "solution": "$a=\\frac{4\\pi^2}{k}$, więc $k=\\frac{4\\pi^2}{a}=\\frac{4\\pi^2}{1{,}975}\\approx 20{,}0\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Dlaczego prosta nie przechodzi przez początek układu?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "Sprężyna ma własną masę, która też drga i wydłuża okres.",
+                "Okres drgań nie zależy od masy ciężarka.",
+                "Amplituda drgań zmniejszała się w czasie pomiarów."
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Drga nie tylko ciężarek, ale i część masy sprężyny. Efektywna masa to $m+m_0$, więc $T^2=a\\,(m+m_0)=a\\,m+a\\,m_0$. Wyraz wolny $b=a\\,m_0$ jest dodatni."
+        },
+        {
+          "q": "Wyraz wolny wynosi $b=a\\,m_0$. Oblicz $m_0$. Następnie przyjmij, że $m_0=\\frac{m_s}{3}$ i oblicz masę sprężyny $m_s$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m_0 =$",
+              "unit": "kg",
+              "key": "0.02025316",
+              "display": "≈ 0,0203 kg",
+              "rtol": 0.03
+            },
+            {
+              "type": "num",
+              "label": "$m_s =$",
+              "unit": "kg",
+              "key": "0.06075949",
+              "display": "≈ 0,0608 kg",
+              "rtol": 0.04
+            }
+          ],
+          "solution": "$m_0=\\frac{b}{a}=\\frac{0{,}04}{1{,}975}\\approx 0{,}0203\\,\\mathrm{kg}$. Stąd $m_s=3m_0\\approx 0{,}061\\,\\mathrm{kg}$ (około $61\\,\\mathrm{g}$)."
+        }
+      ]
+    },
+    {
+      "label": "Sprężyna pionowa",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $m=0{,}5\\,\\mathrm{kg}$ zawieszony na pionowej sprężynie o $k=200\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ wprawiono w drgania pionowe wokół położenia równowagi.",
+      "parts": [
+        {
+          "q": "O ile sprężyna jest wydłużona, gdy ciężarek spoczywa w położeniu równowagi? Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta l =$",
+              "unit": "cm",
+              "key": "2.4525",
+              "display": "≈ 2,45 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$k\\,\\Delta l=mg$, więc $\\Delta l=\\frac{mg}{k}=\\frac{0{,}5\\cdot 9{,}81}{200}\\approx 0{,}0245\\,\\mathrm{m}\\approx 2{,}45\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Oblicz okres drgań pionowych.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "pi/10",
+              "display": "≈ 0,314 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{m}{k}}=2\\pi\\sqrt{\\frac{0{,}5}{200}}=\\frac{\\pi}{10}\\,\\mathrm{s}\\approx 0{,}314\\,\\mathrm{s}$. Wartość $g$ nie występuje we wzorze."
+        },
+        {
+          "q": "Ten sam ciężarek na tej samej sprężynie zawieszono na Księżycu ($g_K=1{,}62\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$). Jak zmieni się okres drgań?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "wzrośnie",
+                "zmaleje",
+                "nie zmieni się"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "Okres zależy od $m$ i $k$, a nie od $g$. Zmienia się tylko położenie równowagi."
+        },
+        {
+          "q": "O ile sprężyna jest wydłużona w położeniu równowagi na Księżycu? Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta l_K =$",
+              "unit": "cm",
+              "key": "0.405",
+              "display": "≈ 0,405 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\Delta l_K=\\frac{mg_K}{k}=\\frac{0{,}5\\cdot 1{,}62}{200}\\approx 0{,}00405\\,\\mathrm{m}\\approx 0{,}405\\,\\mathrm{cm}$."
+        }
+      ]
+    },
+    {
+      "label": "Sprężyna pionowa",
+      "cols": 1,
+      "prompt": "Ciężarek $m=0{,}5\\,\\mathrm{kg}$ drga pionowo na sprężynie o $k=200\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$. Oceń zdania.",
+      "parts": [
+        {
+          "q": "Położenie równowagi ciężarka (wydłużenie sprężyny) zależy od $g$.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "W równowadze $k\\,\\Delta l=mg$, więc $\\Delta l=\\frac{mg}{k}$ zależy od $g$."
+        },
+        {
+          "q": "Okres drgań ciężarka zależy od $g$.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{m}{k}}$. Przyspieszenie $g$ nie wchodzi do wzoru. Siła ciężkości tylko przesuwa położenie równowagi."
+        },
+        {
+          "q": "Ciężarek drga w windzie jadącej w górę ze stałym przyspieszeniem. Okres drgań jest wtedy krótszy niż w windzie stojącej.",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "prawda",
+                "fałsz"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Przyspieszenie windy zmienia tylko „efektywne $g$” i położenie równowagi. Okres się nie zmienia."
+        },
+        {
+          "q": "Winda jedzie w górę z przyspieszeniem $a=2\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$, a ciężarek spoczywa względem windy. Oblicz wydłużenie sprężyny w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta l =$",
+              "unit": "cm",
+              "key": "2.9525",
+              "display": "≈ 2,95 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "W układzie windy działa $g+a$: $k\\,\\Delta l=m(g+a)$, więc $\\Delta l=\\frac{0{,}5\\cdot 11{,}81}{200}\\approx 0{,}0295\\,\\mathrm{m}\\approx 2{,}95\\,\\mathrm{cm}$."
+        }
+      ]
+    },
+    {
+      "label": "Sprężyna pionowa",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $m=0{,}40\\,\\mathrm{kg}$ zawieszony na pionowej sprężynie wydłużył ją w równowadze o $8{,}0\\,\\mathrm{cm}$.",
+      "parts": [
+        {
+          "q": "Oblicz współczynnik sprężystości sprężyny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "49.05",
+              "display": "≈ 49,1 N/m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$k=\\frac{mg}{\\Delta l}=\\frac{0{,}40\\cdot 9{,}81}{0{,}08}=49{,}05\\approx 49{,}1\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz okres drgań pionowych ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.5674013",
+              "display": "≈ 0,567 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{m}{k}}=2\\pi\\sqrt{\\frac{0{,}40}{49{,}05}}\\approx 0{,}567\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Podstaw $k=\\frac{mg}{\\Delta l}$ do wzoru na okres i oblicz okres dla sprężyny wydłużonej w równowadze o $\\Delta l=25\\,\\mathrm{cm}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "1.003033",
+              "display": "≈ 1 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{m}{k}}=2\\pi\\sqrt{\\frac{\\Delta l}{g}}$. Dla $\\Delta l=0{,}25\\,\\mathrm{m}$: $T=2\\pi\\sqrt{\\frac{0{,}25}{9{,}81}}\\approx 1{,}00\\,\\mathrm{s}$. Masa się skróciła."
+        }
+      ]
+    },
+    {
+      "label": "Prędkość, przyspieszenie, energia",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $m=0{,}2\\,\\mathrm{kg}$ zamocowany do sprężyny o $k=80\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ drga poziomo bez tarcia z amplitudą $A=5\\,\\mathrm{cm}$. Przyjmij $v_{max}=A\\omega$ i $a_{max}=A\\omega^2$.",
+      "parts": [
+        {
+          "q": "Oblicz pulsację.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\omega =$",
+              "unit": "rad/s",
+              "key": "20"
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{k}{m}}=\\sqrt{\\frac{80}{0{,}2}}=\\sqrt{400}=20\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "1"
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=0{,}05\\cdot 20=1\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalne przyspieszenie ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "20"
+            }
+          ],
+          "solution": "$a_{max}=A\\omega^2=0{,}05\\cdot 400=20\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ]
+    },
+    {
+      "label": "Prędkość, przyspieszenie, energia",
+      "cols": 1,
+      "prompt": "Dla ciężarka z poprzedniego zadania ($m=0{,}2\\,\\mathrm{kg}$, $k=80\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$, $A=5\\,\\mathrm{cm}$, $\\omega=20\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$) rozważ chwilę, w której wychylenie wynosi $|x|=3\\,\\mathrm{cm}$.",
+      "parts": [
+        {
+          "q": "Oblicz wartość prędkości ciężarka. Skorzystaj z $v=\\omega\\sqrt{A^2-x^2}$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v =$",
+              "unit": "m/s",
+              "key": "0.8"
+            }
+          ],
+          "solution": "$v=\\omega\\sqrt{A^2-x^2}=20\\cdot\\sqrt{0{,}05^2-0{,}03^2}=20\\cdot 0{,}04=0{,}8\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz wartość przyspieszenia ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "12"
+            }
+          ],
+          "solution": "$a=\\omega^2|x|=400\\cdot 0{,}03=12\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        }
+      ]
+    },
+    {
+      "label": "Zmiana masy, sprężyny, łączenie sprężyn",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $0{,}4\\,\\mathrm{kg}$ drga na sprężynie z okresem $0{,}60\\,\\mathrm{s}$.",
+      "parts": [
+        {
+          "q": "Na ciężarku zawieszono dodatkowo ciężarek o masie $0{,}3\\,\\mathrm{kg}$. Oblicz nowy okres drgań, korzystając ze stosunku okresów.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2 =$",
+              "unit": "s",
+              "key": "0.7937254",
+              "display": "≈ 0,794 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\frac{T_2}{T_1}=\\sqrt{\\frac{m_2}{m_1}}=\\sqrt{\\frac{0{,}7}{0{,}4}}\\approx 1{,}323$, więc $T_2\\approx 0{,}794\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz współczynnik sprężystości sprężyny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "43.86491",
+              "display": "≈ 43,9 N/m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$k=\\frac{4\\pi^2m}{T^2}=\\frac{4\\pi^2\\cdot 0{,}4}{0{,}36}\\approx 43{,}9\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Ile masy trzeba zdjąć z początkowego ciężarka, aby okres drgań zmalał dwukrotnie (do $0{,}30\\,\\mathrm{s}$)?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta m =$",
+              "unit": "kg",
+              "key": "0.3"
+            }
+          ],
+          "solution": "$T\\sim\\sqrt{m}$, więc dwukrotnie krótszy okres to czterokrotnie mniejsza masa: $m_2=\\frac{0{,}4}{4}=0{,}1\\,\\mathrm{kg}$. Trzeba zdjąć $0{,}4-0{,}1=0{,}3\\,\\mathrm{kg}$."
+        }
+      ]
+    },
+    {
+      "label": "Zmiana masy, sprężyny, łączenie sprężyn",
+      "cols": 1,
+      "prompt": "Dwie jednakowe sprężyny o $k=60\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ połączono z klockiem o masie $m=0{,}3\\,\\mathrm{kg}$ na gładkim stole: w układzie A jedna za drugą (szeregowo), w układzie B obie równolegle.<svg class='kt-fig' viewBox='0 0 310 180' role='img' aria-label='Dwie sprężyny: układ A (szeregowo) i układ B (równolegle)'><path class='ax' d='M20 20V64M20 20l-6 8M20 28l-6 8M20 36l-6 8M20 44l-6 8M20 52l-6 8M20 64H300'/><path class='c' d='M20.0 42.0H29.0L32.1 35.0L38.3 49.0L44.5 35.0L50.7 49.0L56.9 35.0L63.1 49.0L69.3 35.0L75.5 49.0L81.7 35.0L87.9 49.0L91.0 42.0H100.0'/><path class='c' d='M100.0 42.0H109.0L112.1 35.0L118.3 49.0L124.5 35.0L130.7 49.0L136.9 35.0L143.1 49.0L149.3 35.0L155.5 49.0L161.7 35.0L167.9 49.0L171.0 42.0H180.0'/><path class='ax' d='M180 20h56v44h-56z'/><text x='208.0' y='47.0' text-anchor='middle'>m</text><text x='60.0' y='28.0' text-anchor='middle'>k</text><text x='140.0' y='28.0' text-anchor='middle'>k</text><text x='280.0' y='47.0' text-anchor='middle'>A</text><path class='ax' d='M20 100V166M20 100l-6 8M20 108l-6 8M20 116l-6 8M20 124l-6 8M20 132l-6 8M20 140l-6 8M20 148l-6 8M20 156l-6 8M20 166H300'/><path class='c' d='M20.0 118.0H29.0L33.4 111.0L42.3 125.0L51.2 111.0L60.1 125.0L68.9 111.0L77.8 125.0L86.7 111.0L95.6 125.0L104.4 111.0L113.3 125.0L122.2 111.0L131.1 125.0L139.9 111.0L148.8 125.0L157.7 111.0L166.6 125.0L171.0 118.0H180.0'/><path class='c' d='M20.0 150.0H29.0L33.4 143.0L42.3 157.0L51.2 143.0L60.1 157.0L68.9 143.0L77.8 157.0L86.7 143.0L95.6 157.0L104.4 143.0L113.3 157.0L122.2 143.0L131.1 157.0L139.9 143.0L148.8 157.0L157.7 143.0L166.6 157.0L171.0 150.0H180.0'/><path class='ax' d='M180 104h56v62h-56z'/><text x='208.0' y='140.0' text-anchor='middle'>m</text><text x='100.0' y='106.0' text-anchor='middle'>k</text><text x='100.0' y='138.0' text-anchor='middle'>k</text><text x='280.0' y='140.0' text-anchor='middle'>B</text></svg>",
+      "parts": [
+        {
+          "q": "Podaj zastępczy współczynnik sprężystości układów A i B.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k_A =$",
+              "unit": "N/m",
+              "key": "30"
+            },
+            {
+              "type": "num",
+              "label": "$k_B =$",
+              "unit": "N/m",
+              "key": "120"
+            }
+          ],
+          "solution": "Szeregowo: $\\frac{1}{k_A}=\\frac{1}{60}+\\frac{1}{60}$, więc $k_A=30\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$. Równolegle: siły się dodają, $k_B=60+60=120\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz okresy drgań klocka w obu układach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_A =$",
+              "unit": "s",
+              "key": "pi/5",
+              "display": "≈ 0,628 s",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$T_B =$",
+              "unit": "s",
+              "key": "pi/10",
+              "display": "≈ 0,314 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T_A=2\\pi\\sqrt{\\frac{0{,}3}{30}}=\\frac{\\pi}{5}\\,\\mathrm{s}\\approx 0{,}628\\,\\mathrm{s}$, $T_B=2\\pi\\sqrt{\\frac{0{,}3}{120}}=\\frac{\\pi}{10}\\,\\mathrm{s}\\approx 0{,}314\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Ile razy okres w układzie A jest dłuższy niż w układzie B?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_A/T_B =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$\\frac{T_A}{T_B}=\\sqrt{\\frac{k_B}{k_A}}=\\sqrt{\\frac{120}{30}}=2$."
+        },
+        {
+          "q": "Jedną sprężynę przecięto na dwie równe części i do jednej z nich przymocowano ten sam klocek. Okres drgań w porównaniu z okresem na całej sprężynie:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zmaleje $\\sqrt2$ razy",
+                "zmaleje 2 razy",
+                "wzrośnie $\\sqrt2$ razy",
+                "nie zmieni się"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Połowa sprężyny jest dwa razy sztywniejsza ($k\\cdot l=\\text{const}$), więc $k'=2k$ i $T'=\\frac{T}{\\sqrt2}$."
+        }
+      ]
+    },
+    {
+      "label": "Zmiana masy, sprężyny, łączenie sprężyn",
+      "cols": 1,
+      "prompt": "Sprężynę o długości $30\\,\\mathrm{cm}$ i $k=30\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ przecięto na dwie części: $10\\,\\mathrm{cm}$ i $20\\,\\mathrm{cm}$. Dla sprężyn z tego samego drutu $k\\cdot l=\\text{const}$ ($l$ to długość sprężyny).",
+      "parts": [
+        {
+          "q": "Oblicz współczynnik sprężystości każdej części.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k_{10} =$",
+              "unit": "N/m",
+              "key": "90"
+            },
+            {
+              "type": "num",
+              "label": "$k_{20} =$",
+              "unit": "N/m",
+              "key": "45"
+            }
+          ],
+          "solution": "$k\\cdot l=30\\cdot 30$. Dla $10\\,\\mathrm{cm}$: $k=\\frac{900}{10}=90\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$. Dla $20\\,\\mathrm{cm}$: $k=\\frac{900}{20}=45\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$. Sprawdzenie: $\\frac{1}{90}+\\frac{1}{45}=\\frac{1}{30}$."
+        },
+        {
+          "q": "Do każdej części przymocowano ciężarek $m=0{,}5\\,\\mathrm{kg}$. Oblicz okresy drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_{10} =$",
+              "unit": "s",
+              "key": "0.468321",
+              "display": "≈ 0,468 s",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$T_{20} =$",
+              "unit": "s",
+              "key": "0.6623059",
+              "display": "≈ 0,662 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T_{10}=2\\pi\\sqrt{\\frac{0{,}5}{90}}\\approx 0{,}468\\,\\mathrm{s}$, $T_{20}=2\\pi\\sqrt{\\frac{0{,}5}{45}}\\approx 0{,}662\\,\\mathrm{s}$."
+        }
+      ]
+    },
+    {
+      "label": "Zmiana masy, sprężyny, łączenie sprężyn",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $0{,}6\\,\\mathrm{kg}$ drga poziomo na sprężynie o $k=150\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ z amplitudą $4\\,\\mathrm{cm}$. W chwili największego wychylenia (ciężarek na moment stoi) przykleja się do niego kulka plasteliny o masie $0{,}15\\,\\mathrm{kg}$.",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań przed przyklejeniem kulki.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_1 =$",
+              "unit": "s",
+              "key": "0.3973835",
+              "display": "≈ 0,397 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T_1=2\\pi\\sqrt{\\frac{0{,}6}{150}}=2\\pi\\sqrt{0{,}004}\\approx 0{,}397\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz okres drgań po przyklejeniu kulki.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T_2 =$",
+              "unit": "s",
+              "key": "0.4442883",
+              "display": "≈ 0,444 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T_2=2\\pi\\sqrt{\\frac{0{,}75}{150}}=2\\pi\\sqrt{0{,}005}\\approx 0{,}444\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Amplituda drgań po przyklejeniu kulki:",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "zmaleje",
+                "nie zmieni się",
+                "wzrośnie"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "W chwili największego wychylenia prędkość jest równa zeru, więc przyklejenie kulki nie zmienia ani położenia, ani energii sprężystej. Amplituda nadal wynosi $4\\,\\mathrm{cm}$."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Na wykresie pokazano wychylenie $x$ (w centymetrach) ciężarka o masie $m=0{,}5\\,\\mathrm{kg}$ drgającego na sprężynie w funkcji czasu.<svg class='kt-fig' viewBox='0 0 418 284' role='img' aria-label='Wykres x(t) ciężarka na sprężynie'><path class='g' d='M40.0 22.0V262.0M84.0 22.0V262.0M128.0 22.0V262.0M172.0 22.0V262.0M216.0 22.0V262.0M260.0 22.0V262.0M304.0 22.0V262.0M348.0 22.0V262.0M392.0 22.0V262.0M40.0 262.0H392.0M40.0 238.0H392.0M40.0 214.0H392.0M40.0 190.0H392.0M40.0 166.0H392.0M40.0 142.0H392.0M40.0 118.0H392.0M40.0 94.0H392.0M40.0 70.0H392.0M40.0 46.0H392.0M40.0 22.0H392.0'/><path class='ax' d='M40.0 142.0H404.0M404.0 142.0l-7 -3.5M404.0 142.0l-7 3.5M40.0 262.0V10.0M40.0 10.0l-3.5 7M40.0 10.0l3.5 7'/><text x='84.0' y='276.0' text-anchor='middle'>0,2</text><text x='128.0' y='276.0' text-anchor='middle'>0,4</text><text x='172.0' y='276.0' text-anchor='middle'>0,6</text><text x='216.0' y='276.0' text-anchor='middle'>0,8</text><text x='260.0' y='276.0' text-anchor='middle'>1</text><text x='304.0' y='276.0' text-anchor='middle'>1,2</text><text x='348.0' y='276.0' text-anchor='middle'>1,4</text><text x='392.0' y='276.0' text-anchor='middle'>1,6</text><text x='35.0' y='266.0' text-anchor='end'>−5</text><text x='35.0' y='242.0' text-anchor='end'>−4</text><text x='35.0' y='218.0' text-anchor='end'>−3</text><text x='35.0' y='194.0' text-anchor='end'>−2</text><text x='35.0' y='170.0' text-anchor='end'>−1</text><text x='35.0' y='122.0' text-anchor='end'>1</text><text x='35.0' y='98.0' text-anchor='end'>2</text><text x='35.0' y='74.0' text-anchor='end'>3</text><text x='35.0' y='50.0' text-anchor='end'>4</text><text x='35.0' y='26.0' text-anchor='end'>5</text><text x='35.0' y='156.0' text-anchor='end'>0</text><text x='406.0' y='135.0' text-anchor='end'>t, s</text><text x='47.0' y='14.0' text-anchor='start'>x, cm</text><path class='c' d='M40.00 142.00L42.20 134.47L44.40 126.98L46.60 119.59L48.80 112.33L51.00 105.26L53.20 98.42L55.40 91.84L57.60 85.57L59.80 79.65L62.00 74.12L64.20 69.00L66.40 64.33L68.60 60.15L70.80 56.46L73.00 53.31L75.20 50.70L77.40 48.65L79.60 47.18L81.80 46.30L84.00 46.00L86.20 46.30L88.40 47.18L90.60 48.65L92.80 50.70L95.00 53.31L97.20 56.46L99.40 60.15L101.60 64.33L103.80 69.00L106.00 74.12L108.20 79.65L110.40 85.57L112.60 91.84L114.80 98.42L117.00 105.26L119.20 112.33L121.40 119.59L123.60 126.98L125.80 134.47L128.00 142.00L130.20 149.53L132.40 157.02L134.60 164.41L136.80 171.67L139.00 178.74L141.20 185.58L143.40 192.16L145.60 198.43L147.80 204.35L150.00 209.88L152.20 215.00L154.40 219.67L156.60 223.85L158.80 227.54L161.00 230.69L163.20 233.30L165.40 235.35L167.60 236.82L169.80 237.70L172.00 238.00L174.20 237.70L176.40 236.82L178.60 235.35L180.80 233.30L183.00 230.69L185.20 227.54L187.40 223.85L189.60 219.67L191.80 215.00L194.00 209.88L196.20 204.35L198.40 198.43L200.60 192.16L202.80 185.58L205.00 178.74L207.20 171.67L209.40 164.41L211.60 157.02L213.80 149.53L216.00 142.00L218.20 134.47L220.40 126.98L222.60 119.59L224.80 112.33L227.00 105.26L229.20 98.42L231.40 91.84L233.60 85.57L235.80 79.65L238.00 74.12L240.20 69.00L242.40 64.33L244.60 60.15L246.80 56.46L249.00 53.31L251.20 50.70L253.40 48.65L255.60 47.18L257.80 46.30L260.00 46.00L262.20 46.30L264.40 47.18L266.60 48.65L268.80 50.70L271.00 53.31L273.20 56.46L275.40 60.15L277.60 64.33L279.80 69.00L282.00 74.12L284.20 79.65L286.40 85.57L288.60 91.84L290.80 98.42L293.00 105.26L295.20 112.33L297.40 119.59L299.60 126.98L301.80 134.47L304.00 142.00L306.20 149.53L308.40 157.02L310.60 164.41L312.80 171.67L315.00 178.74L317.20 185.58L319.40 192.16L321.60 198.43L323.80 204.35L326.00 209.88L328.20 215.00L330.40 219.67L332.60 223.85L334.80 227.54L337.00 230.69L339.20 233.30L341.40 235.35L343.60 236.82L345.80 237.70L348.00 238.00L350.20 237.70L352.40 236.82L354.60 235.35L356.80 233.30L359.00 230.69L361.20 227.54L363.40 223.85L365.60 219.67L367.80 215.00L370.00 209.88L372.20 204.35L374.40 198.43L376.60 192.16L378.80 185.58L381.00 178.74L383.20 171.67L385.40 164.41L387.60 157.02L389.80 149.53L392.00 142.00'/><circle cx='84.0' cy='46.0' r='3.4' fill='currentColor'/></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj amplitudę i okres drgań.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "cm",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.8"
+            }
+          ],
+          "solution": "Maksimum wynosi $4\\,\\mathrm{cm}$. Po czasie $0{,}8\\,\\mathrm{s}$ krzywa wraca do $x=0$ i znów idzie w górę, więc $T=0{,}8\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz współczynnik sprężystości sprężyny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "30.84251",
+              "display": "≈ 30,8 N/m",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{0{,}8}=2{,}5\\pi\\approx 7{,}85\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $k=m\\omega^2=0{,}5\\cdot 61{,}7\\approx 30{,}8\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "pi/10",
+              "display": "≈ 0,314 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$v_{max}=A\\omega=0{,}04\\cdot 2{,}5\\pi=0{,}1\\pi\\,\\frac{\\mathrm{m}}{\\mathrm{s}}\\approx 0{,}314\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz maksymalne przyspieszenie ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_{max} =$",
+              "unit": "m/s²",
+              "key": "2.467401",
+              "display": "≈ 2,47 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$a_{max}=A\\omega^2=0{,}04\\cdot 61{,}7\\approx 2{,}47\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. Można też $\\frac{kA}{m}=\\frac{30{,}8\\cdot 0{,}04}{0{,}5}$."
+        }
+      ]
+    },
+    {
+      "label": "Wykresy",
+      "cols": 1,
+      "prompt": "Wykres przedstawia wartość siły sprężystości $F$ działającej na ciężarek w zależności od jego wychylenia $x$ z położenia równowagi (w centymetrach).<svg class='kt-fig' viewBox='0 0 370 204' role='img' aria-label='Wykres siły sprężystości F(x)'><path class='g' d='M40.0 22.0V182.0M78.0 22.0V182.0M116.0 22.0V182.0M154.0 22.0V182.0M192.0 22.0V182.0M230.0 22.0V182.0M268.0 22.0V182.0M306.0 22.0V182.0M344.0 22.0V182.0M40.0 182.0H344.0M40.0 162.0H344.0M40.0 142.0H344.0M40.0 122.0H344.0M40.0 102.0H344.0M40.0 82.0H344.0M40.0 62.0H344.0M40.0 42.0H344.0M40.0 22.0H344.0'/><path class='ax' d='M40.0 102.0H356.0M356.0 102.0l-7 -3.5M356.0 102.0l-7 3.5M192.0 182.0V10.0M192.0 10.0l-3.5 7M192.0 10.0l3.5 7'/><text x='40.0' y='116.0' text-anchor='middle'>−4</text><text x='78.0' y='116.0' text-anchor='middle'>−3</text><text x='116.0' y='116.0' text-anchor='middle'>−2</text><text x='154.0' y='116.0' text-anchor='middle'>−1</text><text x='230.0' y='116.0' text-anchor='middle'>1</text><text x='268.0' y='116.0' text-anchor='middle'>2</text><text x='306.0' y='116.0' text-anchor='middle'>3</text><text x='344.0' y='116.0' text-anchor='middle'>4</text><text x='187.0' y='186.0' text-anchor='end'>−8</text><text x='187.0' y='166.0' text-anchor='end'>−6</text><text x='187.0' y='146.0' text-anchor='end'>−4</text><text x='187.0' y='126.0' text-anchor='end'>−2</text><text x='187.0' y='86.0' text-anchor='end'>2</text><text x='187.0' y='66.0' text-anchor='end'>4</text><text x='187.0' y='46.0' text-anchor='end'>6</text><text x='187.0' y='26.0' text-anchor='end'>8</text><text x='187.0' y='116.0' text-anchor='end'>0</text><text x='358.0' y='95.0' text-anchor='end'>x, cm</text><text x='199.0' y='14.0' text-anchor='start'>F, N</text><path class='c' d='M40.0 22.0L344.0 182.0'/><circle cx='78.0' cy='42.0' r='3.4' fill='currentColor'/><circle cx='306.0' cy='162.0' r='3.4' fill='currentColor'/></svg>",
+      "parts": [
+        {
+          "q": "Odczytaj z wykresu i oblicz współczynnik sprężystości sprężyny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k =$",
+              "unit": "N/m",
+              "key": "200"
+            }
+          ],
+          "solution": "Dla $x=3\\,\\mathrm{cm}=0{,}03\\,\\mathrm{m}$ siła ma wartość $6\\,\\mathrm{N}$: $k=\\frac{|F|}{|x|}=\\frac{6}{0{,}03}=200\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz okres drgań ciężarka o masie $0{,}8\\,\\mathrm{kg}$ na tej sprężynie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.3973835",
+              "display": "≈ 0,397 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{0{,}8}{200}}=2\\pi\\cdot 0{,}0632\\approx 0{,}397\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz energię sprężystości przy wychyleniu $x=4\\,\\mathrm{cm}$ (pole trójkąta pod wykresem).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$E =$",
+              "unit": "J",
+              "key": "0.16"
+            }
+          ],
+          "solution": "$E=\\frac12 F x=\\frac12\\cdot 8\\,\\mathrm{N}\\cdot 0{,}04\\,\\mathrm{m}=0{,}16\\,\\mathrm{J}$. To samo daje $\\frac12kx^2=\\frac12\\cdot 200\\cdot 0{,}04^2$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · klocek między dwiema sprężynami",
+      "cols": 1,
+      "prompt": "Klocek o masie $m=0{,}4\\,\\mathrm{kg}$ leży na gładkim stole między dwiema sprężynami o $k_1=30\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ i $k_2=50\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$, zamocowanymi do ścian. W położeniu równowagi obie sprężyny są nierozciągnięte. Klocek przesunięto o $x$ w prawo i puszczono.<svg class='kt-fig' viewBox='0 0 400 100' role='img' aria-label='Klocek między dwiema sprężynami zamocowanymi do ścian'><path class='ax' d='M20 30V90M20 30l-6 8M20 38l-6 8M20 46l-6 8M20 54l-6 8M20 62l-6 8M20 70l-6 8M20 78l-6 8M380 30V90M380 30l6 8M380 38l6 8M380 46l6 8M380 54l6 8M380 62l6 8M380 70l6 8M380 78l6 8M20 90H380'/><path class='c' d='M20.0 65.0H29.0L33.0 58.0L41.0 72.0L49.0 58.0L57.0 72.0L65.0 58.0L73.0 72.0L81.0 58.0L89.0 72.0L97.0 58.0L105.0 72.0L113.0 58.0L121.0 72.0L129.0 58.0L137.0 72.0L141.0 65.0H150.0'/><path class='c' d='M210.0 65.0H219.0L223.2 58.0L231.7 72.0L240.1 58.0L248.6 72.0L257.0 58.0L265.4 72.0L273.9 58.0L282.3 72.0L290.8 58.0L299.2 72.0L307.7 58.0L316.1 72.0L324.6 58.0L333.0 72.0L341.4 58.0L349.9 72.0L358.3 58.0L366.8 72.0L371.0 65.0H380.0'/><path class='ax' d='M150 45h60v45h-60z'/><text x='180.0' y='70.0' text-anchor='middle'>m</text><text x='85.0' y='44.0' text-anchor='middle'>k₁</text><text x='295.0' y='44.0' text-anchor='middle'>k₂</text><path class='ax' d='M215 12h40m0 0l-6 -3m6 3l-6 3'/><text x='262.0' y='16.0' text-anchor='start'>x</text></svg>",
+      "parts": [
+        {
+          "q": "Wypadkowa siła działająca na klocek ma wartość $F=k_{z}\\,|x|$. Oblicz $k_z$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k_z =$",
+              "unit": "N/m",
+              "key": "80"
+            }
+          ],
+          "solution": "Sprężyna 1 jest rozciągnięta i ciągnie w lewo siłą $k_1x$. Sprężyna 2 jest ściśnięta i popycha w lewo siłą $k_2x$. Obie siły mają ten sam zwrot, więc $F=(k_1+k_2)x$ i $k_z=30+50=80\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz okres drgań klocka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.4442883",
+              "display": "≈ 0,444 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{m}{k_z}}=2\\pi\\sqrt{\\frac{0{,}4}{80}}=2\\pi\\sqrt{0{,}005}\\approx 0{,}444\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Amplituda drgań wynosi $5\\,\\mathrm{cm}$. Oblicz maksymalną prędkość klocka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.7071068",
+              "display": "≈ 0,707 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{k_z}{m}}=\\sqrt{200}\\approx 14{,}1\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $v_{max}=A\\omega=0{,}05\\cdot 14{,}14\\approx 0{,}707\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz największe siły, jakimi działają na klocek sprężyny 1 i 2.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F_1 =$",
+              "unit": "N",
+              "key": "1.5"
+            },
+            {
+              "type": "num",
+              "label": "$F_2 =$",
+              "unit": "N",
+              "key": "2.5"
+            }
+          ],
+          "solution": "Przy $x=A=0{,}05\\,\\mathrm{m}$: $F_1=k_1A=30\\cdot 0{,}05=1{,}5\\,\\mathrm{N}$, $F_2=k_2A=50\\cdot 0{,}05=2{,}5\\,\\mathrm{N}$. Razem $4\\,\\mathrm{N}=k_zA$."
+        },
+        {
+          "q": "Jaka powinna być masa klocka, aby okres wynosił $1\\,\\mathrm{s}$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m =$",
+              "unit": "kg",
+              "key": "2.026424",
+              "display": "≈ 2,03 kg",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$m=\\frac{k_zT^2}{4\\pi^2}=\\frac{80\\cdot 1}{4\\pi^2}\\approx 2{,}03\\,\\mathrm{kg}$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania złożone · zderzenie z drgającym klockiem",
+      "cols": 1,
+      "prompt": "Klocek o masie $M=0{,}5\\,\\mathrm{kg}$ jest przymocowany do sprężyny o $k=200\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ i drga poziomo na gładkim stole z amplitudą $A=5\\,\\mathrm{cm}$. Gdy klocek przechodzi przez położenie równowagi w prawo, uderza w niego centralnie plastelinowa kulka o masie $m=0{,}5\\,\\mathrm{kg}$ lecąca w lewo z prędkością $u=2{,}0\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Kulka przykleja się do klocka.",
+      "parts": [
+        {
+          "q": "Oblicz wartość prędkości klocka tuż przed zderzeniem.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_1 =$",
+              "unit": "m/s",
+              "key": "1"
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{k}{M}}=\\sqrt{\\frac{200}{0{,}5}}=20\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $v_1=A\\omega=0{,}05\\cdot 20=1\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz wartość prędkości układu klocek + kulka tuż po zderzeniu i podaj jej zwrot.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$V =$",
+              "unit": "m/s",
+              "key": "0.5"
+            },
+            {
+              "type": "choice",
+              "options": [
+                "w prawo",
+                "w lewo"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Zasada zachowania pędu (w prawo dodatnio): $Mv_1-mu=(M+m)V$. $0{,}5\\cdot 1-0{,}5\\cdot 2=1{,}0\\cdot V$, więc $V=-0{,}5\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Ujemny znak: układ jedzie w lewo, z prędkością $0{,}5\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz okres drgań układu po zderzeniu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T' =$",
+              "unit": "s",
+              "key": "0.4442883",
+              "display": "≈ 0,444 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T'=2\\pi\\sqrt{\\frac{M+m}{k}}=2\\pi\\sqrt{\\frac{1{,}0}{200}}=2\\pi\\sqrt{0{,}005}\\approx 0{,}444\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz nową amplitudę drgań w centymetrach. Zderzenie następuje w położeniu równowagi, więc $V$ jest prędkością maksymalną.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A' =$",
+              "unit": "cm",
+              "key": "3.535534",
+              "display": "≈ 3,54 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$V=A'\\omega'$, $\\omega'=\\sqrt{\\frac{k}{M+m}}=\\sqrt{200}\\approx 14{,}14\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$. $A'=\\frac{V}{\\omega'}=\\frac{0{,}5}{14{,}14}\\approx 0{,}0354\\,\\mathrm{m}\\approx 3{,}54\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Oblicz energię drgań po zderzeniu oraz ilość energii mechanicznej zamienionej na ciepło w zderzeniu.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$E' =$",
+              "unit": "J",
+              "key": "0.125"
+            },
+            {
+              "type": "num",
+              "label": "$Q =$",
+              "unit": "J",
+              "key": "1.125"
+            }
+          ],
+          "solution": "$E'=\\frac12(M+m)V^2=\\frac12\\cdot 1{,}0\\cdot 0{,}25=0{,}125\\,\\mathrm{J}$ (to samo: $\\frac12kA'^2=\\frac12\\cdot 200\\cdot 0{,}0354^2$). Przed zderzeniem: $\\frac12Mv_1^2+\\frac12mu^2=0{,}25+1{,}0=1{,}25\\,\\mathrm{J}$. $Q=1{,}25-0{,}125=1{,}125\\,\\mathrm{J}$."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · klocek na drgającym klocku",
+      "cols": 1,
+      "prompt": "Klocek o masie $M=0{,}8\\,\\mathrm{kg}$, przymocowany do sprężyny o $k=100\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$, może drgać poziomo bez tarcia po stole. Na nim leży klocek o masie $m=0{,}2\\,\\mathrm{kg}$. Współczynnik tarcia statycznego między klockami wynosi $\\mu=0{,}5$. Oba klocki drgają razem (bez poślizgu).<svg class='kt-fig' viewBox='0 0 340 118' role='img' aria-label='Mały klocek leży na większym klocku przymocowanym do sprężyny'><path class='ax' d='M20 40V100M20 40l-6 8M20 48l-6 8M20 56l-6 8M20 64l-6 8M20 72l-6 8M20 80l-6 8M20 88l-6 8M20 100H330'/><path class='c' d='M20.0 78.0H29.0L32.4 71.0L39.2 85.0L46.1 71.0L52.9 85.0L59.8 71.0L66.6 85.0L73.4 71.0L80.2 85.0L87.1 71.0L93.9 85.0L100.8 71.0L107.6 85.0L111.0 78.0H120.0'/><path class='ax' d='M120 56h130v44h-130z'/><path class='ax' d='M160 26h50v30h-50z'/><text x='185.0' y='45.0' text-anchor='middle'>m</text><text x='185.0' y='84.0' text-anchor='middle'>M</text><text x='70.0' y='62.0' text-anchor='middle'>k</text></svg>",
+      "parts": [
+        {
+          "q": "Oblicz okres drgań układu obu klocków.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "pi/5",
+              "display": "≈ 0,628 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{k}{M+m}}=\\sqrt{\\frac{100}{1{,}0}}=10\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $T=\\frac{2\\pi}{\\omega}=\\frac{\\pi}{5}\\,\\mathrm{s}\\approx 0{,}628\\,\\mathrm{s}$."
+        },
+        {
+          "q": "Oblicz największe przyspieszenie, jakie tarcie statyczne może nadać górnemu klockowi.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a_t =$",
+              "unit": "m/s²",
+              "key": "4.905",
+              "display": "≈ 4,905 m/s²",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$F_{t,max}=\\mu mg=ma_t$, więc $a_t=\\mu g=0{,}5\\cdot 9{,}81\\approx 4{,}91\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$."
+        },
+        {
+          "q": "Oblicz największą amplitudę drgań, przy której górny klocek jeszcze się nie ślizga. Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A_{max} =$",
+              "unit": "cm",
+              "key": "4.905",
+              "display": "≈ 4,905 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Górny klocek ma przyspieszenie układu: $a_{max}=A\\omega^2\\le\\mu g$. $A_{max}=\\frac{\\mu g}{\\omega^2}=\\frac{4{,}905}{100}\\approx 0{,}0491\\,\\mathrm{m}\\approx 4{,}9\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Układ drga z amplitudą $A=4\\,\\mathrm{cm}$. Oblicz siłę tarcia działającą na górny klocek w skrajnym położeniu i sprawdź, czy klocek się ślizga.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$F_t =$",
+              "unit": "N",
+              "key": "0.8"
+            },
+            {
+              "type": "choice",
+              "options": [
+                "ślizga się",
+                "nie ślizga się"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Jedyną poziomą siłą na górny klocek jest tarcie: $F_t=ma=m\\omega^2A=0{,}2\\cdot 100\\cdot 0{,}04=0{,}8\\,\\mathrm{N}$. Maksymalne tarcie statyczne: $\\mu mg=0{,}5\\cdot 0{,}2\\cdot 9{,}81\\approx 0{,}98\\,\\mathrm{N}$. Ponieważ $0{,}8<0{,}98$, klocek się nie ślizga."
+        },
+        {
+          "q": "Górny klocek zamieniono na cięższy: $m'=0{,}6\\,\\mathrm{kg}$. Oblicz nową największą amplitudę bez poślizgu w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A'_{max} =$",
+              "unit": "cm",
+              "key": "6.867",
+              "display": "≈ 6,87 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega'^2=\\frac{k}{M+m'}=\\frac{100}{1{,}4}\\approx 71{,}4$, $A'_{max}=\\frac{\\mu g}{\\omega'^2}=\\frac{\\mu g\\,(M+m')}{k}=\\frac{4{,}905\\cdot 1{,}4}{100}\\approx 0{,}0687\\,\\mathrm{m}\\approx 6{,}87\\,\\mathrm{cm}$. Amplituda graniczna rośnie, bo układ drga wolniej."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · puszczenie ciężarka ze sprężyną nierozciągniętą",
+      "cols": 1,
+      "prompt": "Ciężarek o masie $m=0{,}5\\,\\mathrm{kg}$ zawieszono na pionowej sprężynie o $k=100\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ (masa sprężyny pomijalna). Trzymano go ręką tak, że sprężyna miała długość swobodną, po czym puszczono swobodnie (bez prędkości początkowej).",
+      "parts": [
+        {
+          "q": "O ile sprężyna byłaby wydłużona, gdyby ciężarek spoczywał w położeniu równowagi? Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x_0 =$",
+              "unit": "cm",
+              "key": "4.905",
+              "display": "≈ 4,905 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$x_0=\\frac{mg}{k}=\\frac{0{,}5\\cdot 9{,}81}{100}=0{,}04905\\,\\mathrm{m}\\approx 4{,}91\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Oblicz amplitudę drgań w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A =$",
+              "unit": "cm",
+              "key": "4.905",
+              "display": "≈ 4,905 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "W chwili puszczenia ciężarek ma prędkość zero, więc to punkt zwrotny. Jest o $x_0$ nad położeniem równowagi, więc $A=x_0=\\frac{mg}{k}\\approx 4{,}91\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "O ile najwięcej sprężyna będzie wydłużona w czasie drgań? Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta l_{max} =$",
+              "unit": "cm",
+              "key": "9.81",
+              "display": "≈ 9,81 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Dolny punkt zwrotny leży o $A$ pod położeniem równowagi: $\\Delta l_{max}=x_0+A=2x_0=\\frac{2mg}{k}\\approx 9{,}81\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Oblicz maksymalną prędkość ciężarka.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "0.6936718",
+              "display": "≈ 0,694 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{k}{m}}=\\sqrt{200}\\approx 14{,}14\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $v_{max}=A\\omega=0{,}04905\\cdot 14{,}14\\approx 0{,}694\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Sprawdzenie z energii: $mg\\,x_0=\\frac12kx_0^2+\\frac12mv^2$ daje to samo."
+        },
+        {
+          "q": "Oblicz przyspieszenie ciężarka w najniższym punkcie. Podaj jego wartość.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "unit": "m/s²",
+              "key": "9.81"
+            }
+          ],
+          "solution": "W najniższym punkcie $F=k\\,\\Delta l_{max}-mg=2mg-mg=mg$, skierowana w górę. $a=\\frac{F}{m}=g=9{,}81\\,\\frac{\\mathrm{m}}{\\mathrm{s}^2}$. To tyle samo co na górze (tam $g$ w dół)."
+        },
+        {
+          "q": "Po jakim czasie od puszczenia ciężarek po raz pierwszy znajdzie się w najniższym punkcie?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$t =$",
+              "unit": "s",
+              "key": "0.2221441",
+              "display": "≈ 0,222 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "Z najwyższego punktu do najniższego mija pół okresu: $T=\\frac{2\\pi}{\\omega}\\approx 0{,}444\\,\\mathrm{s}$, więc $t=\\frac{T}{2}\\approx 0{,}222\\,\\mathrm{s}$."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · dwa klocki połączone sprężyną",
+      "cols": 1,
+      "prompt": "Dwa klocki o masach $m_1=0{,}3\\,\\mathrm{kg}$ i $m_2=0{,}6\\,\\mathrm{kg}$ połączono sprężyną o $k=90\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ i położono na gładkim stole. Rozciągnięto sprężynę o $\\Delta=6\\,\\mathrm{cm}$ i puszczono oba klocki bez prędkości początkowej. Na klocki nie działają siły zewnętrzne w kierunku poziomym, więc środek masy układu stoi w miejscu. Każdy klocek drga wokół niego.<svg class='kt-fig' viewBox='0 0 370 100' role='img' aria-label='Dwa klocki połączone sprężyną na gładkim stole'><path class='ax' d='M10 80H370'/><path class='ax' d='M30 44h56v36h-56z'/><text x='58.0' y='67.0' text-anchor='middle'>m₁</text><path class='c' d='M86.0 62.0H95.0L99.3 55.0L108.0 69.0L116.7 55.0L125.3 69.0L134.0 55.0L142.7 69.0L151.3 55.0L160.0 69.0L168.7 55.0L177.3 69.0L186.0 55.0L194.7 69.0L203.3 55.0L212.0 69.0L220.7 55.0L229.3 69.0L238.0 55.0L246.7 69.0L251.0 62.0H260.0'/><path class='ax' d='M260 32h76v48h-76z'/><text x='298.0' y='61.0' text-anchor='middle'>m₂</text><text x='173.0' y='40.0' text-anchor='middle'>k</text></svg>",
+      "parts": [
+        {
+          "q": "Podaj stosunek $d_1/d_2$ odległości klocków od środka masy ($m_1d_1=m_2d_2$).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$d_1/d_2 =$",
+              "key": "2"
+            }
+          ],
+          "solution": "Środek masy: $m_1d_1=m_2d_2$, więc $\\frac{d_1}{d_2}=\\frac{m_2}{m_1}=\\frac{0{,}6}{0{,}3}=2$. Lżejszy klocek jest dwa razy dalej od środka masy."
+        },
+        {
+          "q": "Część sprężyny między klockiem $m_1$ a środkiem masy ma długość $\\frac23$ całej sprężyny i działa jak osobna sprężyna, bo $k\\cdot l=\\text{const}$. Oblicz jej współczynnik sprężystości $k_1$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$k_1 =$",
+              "unit": "N/m",
+              "key": "135"
+            }
+          ],
+          "solution": "Krótsza sprężyna jest sztywniejsza: $k_1=k\\cdot\\frac{l}{l_1}=90\\cdot\\frac{3}{2}=135\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$."
+        },
+        {
+          "q": "Oblicz okres drgań klocków.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T =$",
+              "unit": "s",
+              "key": "0.2961922",
+              "display": "≈ 0,296 s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T=2\\pi\\sqrt{\\frac{m_1}{k_1}}=2\\pi\\sqrt{\\frac{0{,}3}{135}}\\approx 0{,}296\\,\\mathrm{s}$. Dla $m_2$ z $k_2=270\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ wychodzi to samo."
+        },
+        {
+          "q": "Oblicz amplitudy drgań klocków (odległości skrajnych położeń od środka masy). Podaj w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A_1 =$",
+              "unit": "cm",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$A_2 =$",
+              "unit": "cm",
+              "key": "2"
+            }
+          ],
+          "solution": "Na początku $d_1+d_2=\\Delta=6\\,\\mathrm{cm}$ i $d_1=2d_2$, więc $A_1=d_1=4\\,\\mathrm{cm}$, $A_2=d_2=2\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Oblicz maksymalne prędkości obu klocków.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{1,max} =$",
+              "unit": "m/s",
+              "key": "0.8485281",
+              "display": "≈ 0,849 m/s",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$v_{2,max} =$",
+              "unit": "m/s",
+              "key": "0.4242641",
+              "display": "≈ 0,424 m/s",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{k_1}{m_1}}=\\sqrt{450}\\approx 21{,}2\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$. $v_{1,max}=A_1\\omega\\approx 0{,}849\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$, $v_{2,max}=A_2\\omega\\approx 0{,}424\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$. Sprawdzenie: $m_1v_1=m_2v_2\\approx 0{,}255\\,\\mathrm{kg\\cdot m/s}$ (pęd całkowity równy zeru)."
+        }
+      ],
+      "star": true
+    },
+    {
+      "label": "Zadania złożone · kulka na klocku w dwóch momentach",
+      "cols": 1,
+      "prompt": "Klocek o masie $M=0{,}5\\,\\mathrm{kg}$ na sprężynie o $k=200\\,\\frac{\\mathrm{N}}{\\mathrm{m}}$ drga poziomo na gładkim stole z amplitudą $A=6\\,\\mathrm{cm}$. Z góry opada pionowo na klocek kulka plasteliny o masie $m=0{,}3\\,\\mathrm{kg}$ i przykleja się do niego. Tuż przed zderzeniem kulka nie ma prędkości poziomej.",
+      "parts": [
+        {
+          "q": "Oblicz maksymalną prędkość klocka przed zderzeniem.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v_{max} =$",
+              "unit": "m/s",
+              "key": "1.2"
+            }
+          ],
+          "solution": "$\\omega=\\sqrt{\\frac{200}{0{,}5}}=20\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $v_{max}=A\\omega=0{,}06\\cdot 20=1{,}2\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Kulka spada na klocek w chwili, gdy ten przechodzi przez położenie równowagi. Oblicz prędkość układu po przyklejeniu kulki.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$V =$",
+              "unit": "m/s",
+              "key": "0.75"
+            }
+          ],
+          "solution": "W poziomie pęd się zachowuje (kulka miała poziomy pęd zero): $Mv_{max}=(M+m)V$, $V=\\frac{0{,}5\\cdot 1{,}2}{0{,}8}=0{,}75\\,\\frac{\\mathrm{m}}{\\mathrm{s}}$."
+        },
+        {
+          "q": "Oblicz okres i amplitudę drgań po przyklejeniu kulki w tym przypadku (amplituda w centymetrach).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$T' =$",
+              "unit": "s",
+              "key": "0.3973835",
+              "display": "≈ 0,397 s",
+              "rtol": 0.01
+            },
+            {
+              "type": "num",
+              "label": "$A' =$",
+              "unit": "cm",
+              "key": "4.743416",
+              "display": "≈ 4,74 cm",
+              "rtol": 0.01
+            }
+          ],
+          "solution": "$T'=2\\pi\\sqrt{\\frac{0{,}8}{200}}\\approx 0{,}397\\,\\mathrm{s}$. $\\omega'=\\sqrt{\\frac{200}{0{,}8}}\\approx 15{,}8\\,\\frac{\\mathrm{rad}}{\\mathrm{s}}$, $A'=\\frac{V}{\\omega'}=\\frac{0{,}75}{15{,}8}\\approx 0{,}0474\\,\\mathrm{m}\\approx 4{,}74\\,\\mathrm{cm}$."
+        },
+        {
+          "q": "Kulka spadła zamiast tego w chwili największego wychylenia. Oblicz amplitudę drgań po przyklejeniu kulki w centymetrach.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$A'' =$",
+              "unit": "cm",
+              "key": "6"
+            }
+          ],
+          "solution": "W skrajnym punkcie prędkość klocka jest równa zeru, więc pęd się nie zmienia i położenie też nie. Amplituda pozostaje równa $6\\,\\mathrm{cm}$ (zmienia się tylko okres)."
+        },
+        {
+          "q": "Oblicz, ile energii drgań stracił układ w przypadku z kulką w położeniu równowagi.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$\\Delta E =$",
+              "unit": "J",
+              "key": "0.135"
+            }
+          ],
+          "solution": "Energia przed: $\\frac12Mv_{max}^2=\\frac12\\cdot 0{,}5\\cdot 1{,}44=0{,}36\\,\\mathrm{J}$ (=$\\frac12kA^2$). Po: $\\frac12(M+m)V^2=\\frac12\\cdot 0{,}8\\cdot 0{,}5625=0{,}225\\,\\mathrm{J}$. Strata $\\Delta E=0{,}135\\,\\mathrm{J}$."
+        }
+      ],
+      "star": true
+    }
+  ]
+}

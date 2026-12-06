@@ -1,11 +1,12 @@
 {
   "id": "fizyka-ruch-harmoniczny",
   "track": "fizyka",
+  "series": "ruch-drgajacy",
   "levels": [
     "PR"
   ],
   "order": 2,
-  "kicker": "Fizyka · Drgania i fale",
+  "kicker": "Fizyka · Ruch drgający · część 2/7",
   "title": "Ruch harmoniczny",
   "subtitle": "Równanie ruchu, prędkość, przyspieszenie · zadania maturalne – poziom rozszerzony",
   "description": "Czterdzieści trzy zadania z ruchu harmonicznego: równanie ruchu, prędkość i przyspieszenie, wykresy, siła zwracająca oraz zadania złożone.",
