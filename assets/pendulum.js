@@ -192,7 +192,7 @@
     dlg.setAttribute('aria-labelledby', 'pendTitle');
     var head = el('div', 'pend__head');
     var brand = el('a', 'pend__brand', EVANS_ICON + '<span>Evans</span>');
-    brand.href = '/evans/'; brand.setAttribute('aria-label', TX.brand);
+    brand.href = 'https://evans.leongorecki.eu/'; brand.setAttribute('aria-label', TX.brand);
     head.appendChild(brand);
     head.appendChild(el('h2', 'pend__title', TX.title)).id = 'pendTitle';
     var modes = el('div', 'pend__modes'); modes.setAttribute('role', 'group');
@@ -217,7 +217,7 @@
     cta = el('aside', 'pend__cta',
       '<div class="pend__cta-mark">' + EVANS_ICON + '</div>' +
       '<div class="pend__cta-text"><p class="pend__cta-title">' + TX.ctaTitle + '</p><p class="pend__cta-body">' + TX.ctaBody + '</p>' +
-      '<div class="pend__cta-actions"><a class="hp-btn hp-btn--primary hp-btn--sm" href="/evans/"><span>' + TX.ctaGo + '</span>' + ARROW + '</a>' +
+      '<div class="pend__cta-actions"><a class="hp-btn hp-btn--primary hp-btn--sm" href="https://evans.leongorecki.eu/"><span>' + TX.ctaGo + '</span>' + ARROW + '</a>' +
       '<button type="button" class="pend__btn pend__cta-later">' + TX.ctaLater + '</button></div></div>');
     cta.hidden = true;
     cta.querySelector('.pend__cta-later').addEventListener('click', hideCta);
