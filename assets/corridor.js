@@ -114,12 +114,16 @@
     var tlH = E.bg.offsetHeight;
 
     // Contact box: the last item of the timeline, same width. The timeline
-    // scroll ends with its bottom level with the parked Cedric.
+    // scroll ends with its bottom level with the bottom of the fixed
+    // "Talk to Cedric" launcher (unscaled, so real px -> virtual px).
     var ctH = E.contact.offsetHeight;
     var ctY0 = tlTopZ + tlH + 32;
     setv(m, "--ct-x", tlLeft + "px");
     setv(m, "--ct-y0", ctY0 + "px");
-    var endBottom = clamp(parked.cedBottom, navH + ctH + M, vh - M);
+    var launcher = document.querySelector(".cchat__launcher");
+    var lb = launcher ? parseFloat(getComputedStyle(launcher).bottom) : NaN;
+    if (!isFinite(lb)) lb = 28;
+    var endBottom = clamp((rvh - lb) / k, navH + ctH + M, vh);
     var len4 = Math.max(0, ctY0 + ctH - endBottom);
 
     // Dock line: right under the last of the leading "present" (green) entries.

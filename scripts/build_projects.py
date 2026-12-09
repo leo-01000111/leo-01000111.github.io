@@ -102,7 +102,7 @@ DEMO_LABEL = {"en": "Curious?", "fr": "Curieux ?"}
 
 def render_card(p, index, lang, tone=None, demo=False):
     """tone: None (default signal), 'plain', or 'hold'.
-    demo: the card carries the project's "Curious?" button (home page only, for
+    demo: the card carries the project's "Curious?" button (for
     projects with a "demo" key). A button may not sit inside a link, so that card
     is a div and its title link is stretched over it (see components.css)."""
     title = (p.get("title") or {}).get(lang) or (p.get("title") or {}).get("en") or ""
@@ -191,7 +191,7 @@ def render_list(projects, lang, alternate_plain=False, lead_hold=False):
             tone = "hold"
         elif alternate_plain and (i % 2 == 0):
             tone = "plain"
-        out.append(render_card(p, i, lang, tone, demo=lead_hold))
+        out.append(render_card(p, i, lang, tone, demo=True))
     return "\n".join(out)
 
 
