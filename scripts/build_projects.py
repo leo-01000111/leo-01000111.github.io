@@ -87,7 +87,7 @@ def esc(s):
 
 
 def project_href(p, lang):
-    # A project with its own site (e.g. Evans at /evans/) links there directly.
+    # A project with its own site (e.g. Evans at evans.leongorecki.eu) links there directly.
     if lang == "fr" and p.get("href_fr"):
         return p["href_fr"]
     if p.get("href"):
