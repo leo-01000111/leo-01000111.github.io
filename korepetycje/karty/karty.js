@@ -242,14 +242,15 @@ function ivPoint(s){ var e = endVal(s); return {lo:e.v, hi:e.v, lc:true, hc:true
 function ivParse(raw){
   var s = String(raw == null ? '' : raw).trim()
     .replace(/[−‒–—]/g, '-').replace(/[⟨〈]/g, '[').replace(/[⟩〉]/g, ']')
-    .replace(/\\infty/g, 'inf').replace(/\\cup/g, 'u').replace(/\s+/g, '');
+    .replace(/\\infty/g, 'inf').replace(/\\cup/g, 'u').replace(/\s+/g, '')
+    .replace(/\\mathbb\{R\}/g, 'R').replace(/\\setminus|∖/g, '\\').replace(/\\\{(.*)\\\}/, '{$1}');
   s = s.replace(/^x(∈|\\in|=)/i, '');
   if(/^(∅|\{\}|brak|brakrozwiązań|zbiórpusty)$/i.test(s)) return [];
   if(/^(r|ℝ)$/i.test(s)) return [{lo:-Infinity, hi:Infinity, lc:false, hc:false, los:'-\\infty', his:'+\\infty'}];
   var mm = s.match(/^(?:r|ℝ)[\\\-]\{(.*)\}$/i);
   if(mm){
     var out = [], lo = -Infinity, los = '-\\infty';
-    mm[1].split(';').map(ivPoint).sort(function(a, b){ return a.lo - b.lo; }).forEach(function(p){
+    mm[1].split(mm[1].indexOf(';') >= 0 ? ';' : ',').map(ivPoint).sort(function(a, b){ return a.lo - b.lo; }).forEach(function(p){
       out.push({lo:lo, hi:p.lo, lc:false, hc:false, los:los, his:p.los}); lo = p.lo; los = p.los;
     });
     out.push({lo:lo, hi:Infinity, lc:false, hc:false, los:los, his:'+\\infty'});
@@ -259,7 +260,7 @@ function ivParse(raw){
   s.split(/∪|u|U/).forEach(function(piece){
     if(!piece) throw new Error('piece');
     var m = piece.match(/^\{(.*)\}$/);
-    if(m){ m[1].split(';').forEach(function(x){ res.push(ivPoint(x)); }); return; }
+    if(m){ m[1].split(m[1].indexOf(';') >= 0 ? ';' : ',').forEach(function(x){ res.push(ivPoint(x)); }); return; }
     m = piece.match(/^([(\[<])(.*)([)\]>])$/);
     if(!m) throw new Error('piece');
     var inner = m[2], ends = inner.indexOf(';') >= 0 ? inner.split(';') : inner.split(',');

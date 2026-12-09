@@ -1,0 +1,1614 @@
+{
+  "id": "matura-funkcja-wymierna-4-parametr",
+  "track": "matura",
+  "series": "funkcja-wymierna",
+  "levels": [
+    "PR"
+  ],
+  "order": 4,
+  "kicker": "Matematyka · Funkcja wymierna · część 4/4",
+  "title": "Parametr i powtórka maturalna",
+  "subtitle": "Równania, funkcje i nierówności z parametrem · zadania maturalne z całej serii",
+  "description": "Zadania z parametrem dla funkcji i równań wymiernych oraz powtórka maturalna z całej serii, od zadań zamkniętych po zadania złożone.",
+  "date": "2026-12-09",
+  "intro": "Pierwsza część karty to zadania z parametrem $m$, druga to powtórka z całej serii. W zadaniach z parametrem zawsze zaczynaj od dziedziny i od pytań: czy po pomnożeniu przez mianownik równanie nie staje się liniowe, i czy któryś pierwiastek nie wypada poza dziedzinę? Odpowiedzi dla $m$ wpisuj jako przedziały, np. <code>(-inf; 0) u (0; 4)</code>, albo wszystkie liczby oprócz kilku: <code>R\\{-1; 2}</code>. Gdy odpowiedzią są pojedyncze wartości, wpisz je po średniku, np. <code>-2; 3</code>. Brak takich wartości: <code>brak</code>. W tekście zadań domknięty koniec przedziału zapisano jako $\\langle a, b\\rangle$. Ostatnie dwa zadania są złożone w stylu matury rozszerzonej, każdy podpunkt korzysta z poprzednich.",
+  "tasks": [
+    {
+      "label": "Zadania z parametrem",
+      "prompt": "Rozważ równanie $\\dfrac{x^2-m}{x-1}=0$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=4$ rozwiąż równanie.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "{2; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dziedzina: $x\\neq1$. Licznik zeruje się dla $x^2=4$, czyli $x=-2$ lub $x=2$. Obie liczby należą do dziedziny."
+        },
+        {
+          "q": "Dla $m=1$ rozwiąż równanie.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "{-1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1; 1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Licznik: $x^2-1=0$, więc $x=-1$ lub $x=1$. Liczba $1$ nie należy do dziedziny ($x\\neq1$), zostaje tylko $x=-1$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie jedno rozwiązanie?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "0",
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "{1; 0}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Równanie sprowadza się do $x^2=m$ przy $x\\neq1$. Dla $m<0$ brak rozwiązań, dla $m=0$ jest $x=0$ (jedno), dla $m>0$ mamy $x=\\pm\\sqrt m$. Gdy $m=1$, to $x=1$ odpada i zostaje jedno rozwiązanie $x=-1$. Dla pozostałych $m>0$ są dwa. Odpowiedź: $m=0$ lub $m=1$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie dwa rozwiązania?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(0;1)u(1;inf)",
+              "tests": [
+                {
+                  "in": "(0, 1) ∪ (1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(0;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dwa rozwiązania $x=\\pm\\sqrt m$ wymagają $m>0$, a żadne z nich nie może być równe $1$, więc $m\\neq1$. Zatem $m\\in(0,1)\\cup(1,+\\infty)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie nie ma rozwiązań?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)",
+              "tests": [
+                {
+                  "in": "(−∞, 0)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Równanie $x^2=m$ nie ma rozwiązań tylko dla $m<0$. Dla $m=0$ jest $x=0$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $\\dfrac{m}{x-2}=x$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=3$ rozwiąż równanie.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-1",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "{3; -1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dziedzina: $x\\neq2$. Mnożymy przez $x-2$: $3=x(x-2)$, czyli $x^2-2x-3=0$, $(x+1)(x-3)=0$. Rozwiązania $-1$ i $3$ należą do dziedziny."
+        },
+        {
+          "q": "Dla $m=0$ rozwiąż równanie.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "0"
+              ],
+              "tests": [
+                {
+                  "in": "{0}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Po pomnożeniu przez $x-2$: $x^2-2x=0$, więc $x=0$ lub $x=2$. Liczba $2$ nie należy do dziedziny. Zostaje $x=0$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie dwa rozwiązania?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-1;0)u(0;inf)",
+              "tests": [
+                {
+                  "in": "(−1, 0) ∪ (0, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Po pomnożeniu przez $x-2$: $x^2-2x-m=0$, $\\Delta=4+4m$. Dwa pierwiastki dla $\\Delta>0$, czyli $m>-1$. Pierwiastkiem jest $x=2$, gdy $4-4-m=0$, czyli $m=0$. Wtedy $x=2$ odpada i zostaje jedno rozwiązanie. Odpowiedź: $m\\in(-1,0)\\cup(0,+\\infty)$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie jedno rozwiązanie?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-1",
+                "0"
+              ],
+              "tests": [
+                {
+                  "in": "{0; -1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Jedno rozwiązanie: albo $\\Delta=0$, czyli $m=-1$ (podwójny pierwiastek $x=1$, należy do dziedziny), albo $m=0$ (jeden z dwóch pierwiastków wypada z dziedziny). Odpowiedź: $m=-1$ lub $m=0$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie nie ma rozwiązań?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-1)",
+              "tests": [
+                {
+                  "in": "(−∞, −1)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Brak rozwiązań dla $\\Delta<0$, czyli $m<-1$. Dla $m=-1$ jest jedno rozwiązanie $x=1$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $\\dfrac{mx+1}{x-1}=2$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=5$ rozwiąż równanie.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x=$",
+              "key": "-1"
+            }
+          ],
+          "solution": "Dziedzina: $x\\neq1$. $5x+1=2(x-1)$, $3x=-3$, $x=-1$. To liczba z dziedziny."
+        },
+        {
+          "q": "Dla $x\\neq1$ przekształć równanie do postaci $(m-2)x=c$. Podaj $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$c=$",
+              "key": "-3"
+            }
+          ],
+          "solution": "Mnożymy przez $x-1$: $mx+1=2x-2$. Przenosimy: $mx-2x=-2-1$, czyli $(m-2)x=-3$."
+        },
+        {
+          "q": "Dla jakiej wartości $m$ rozwiązanie równania $(m-2)x=-3$ jest równe $1$, a więc nie należy do dziedziny?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m=$",
+              "key": "-1"
+            }
+          ],
+          "solution": "Dla $x=1$: $m-2=-3$, stąd $m=-1$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie nie ma rozwiązań?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "{2; -1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $m=2$ równanie $(m-2)x=-3$ to $0=-3$, brak rozwiązań. Dla $m=-1$ jedyne rozwiązanie liniowego równania to $x=1$, spoza dziedziny. Dla pozostałych $m$ jest $x=\\frac{3}{2-m}\\neq1$. Odpowiedź: $m=-1$ lub $m=2$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie jedno rozwiązanie?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "R\\{-1;2}",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (−1, 2) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R\\{2}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Równanie ma jedno rozwiązanie we wszystkich przypadkach poza tymi z poprzedniego podpunktu: $m\\in\\mathbb{R}\\setminus\\{-1,2\\}$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dana jest funkcja $f(x)=\\dfrac{x+m}{x-2}$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=1$ zapisz $f$ w postaci $f(x)=\\dfrac{a}{x-p}+q$. Podaj $a$, $p$, $q$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a=$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$p=$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$q=$",
+              "key": "1"
+            }
+          ],
+          "solution": "$\\dfrac{x+1}{x-2}=\\dfrac{(x-2)+3}{x-2}=1+\\dfrac{3}{x-2}$, więc $a=3$, $p=2$, $q=1$."
+        },
+        {
+          "q": "Dla jakich $m$ funkcja $f$ jest malejąca w każdym z przedziałów $(-\\infty,2)$ i $(2,+\\infty)$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;inf)",
+              "tests": [
+                {
+                  "in": "(−2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$f(x)=\\dfrac{(x-2)+(m+2)}{x-2}=1+\\dfrac{m+2}{x-2}$. Funkcja $\\frac{a}{x-p}+q$ maleje w każdym przedziale, gdy $a>0$. Zatem $m+2>0$, czyli $m>-2$."
+        },
+        {
+          "q": "Dla $m=-2$ podaj zbiór wartości funkcji $f$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW=$",
+              "key": "{1}",
+              "tests": [
+                {
+                  "in": "<1;1>",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R\\{1}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $m=-2$: $f(x)=\\dfrac{x-2}{x-2}=1$ dla $x\\neq2$. Funkcja jest stała, zbiór wartości to $\\{1\\}$."
+        },
+        {
+          "q": "Dla jakich $m$ zbiór wartości funkcji $f$ jest równy $\\mathbb{R}\\setminus\\{1\\}$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "R\\{-2}",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (−2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Zbiór wartości $\\mathbb{R}\\setminus\\{1\\}$ ma funkcja $\\frac{a}{x-2}+1$ tylko dla $a\\neq0$, czyli $m+2\\neq0$, $m\\neq-2$."
+        },
+        {
+          "q": "Dla jakiej wartości $m$ wykres funkcji $f$ przechodzi przez punkt $(0,3)$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m=$",
+              "key": "-6"
+            }
+          ],
+          "solution": "$f(0)=\\dfrac{m}{-2}=3$, stąd $m=-6$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dana jest funkcja $f(x)=\\dfrac{2}{x-1}+3$. Prosta $y=m$ jest pozioma.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=5$ podaj odciętą punktu wspólnego prostej $y=m$ i wykresu funkcji $f$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x=$",
+              "key": "2"
+            }
+          ],
+          "solution": "$\\dfrac{2}{x-1}+3=5$, więc $\\dfrac{2}{x-1}=2$, $x-1=1$, $x=2$."
+        },
+        {
+          "q": "Ile punktów wspólnych ma prosta $y=3$ z wykresem funkcji $f$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "liczba punktów:",
+              "key": "0"
+            }
+          ],
+          "solution": "Prosta $y=3$ jest asymptotą poziomą. Równanie $\\frac{2}{x-1}+3=3$ daje $\\frac{2}{x-1}=0$, co jest niemożliwe."
+        },
+        {
+          "q": "Dla jakich $m$ prosta $y=m$ ma z wykresem funkcji $f$ dokładnie jeden punkt wspólny?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "R\\{3}",
+              "tests": [
+                {
+                  "in": "(−∞, 3) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Równanie $\\frac{2}{x-1}=m-3$ ma dokładnie jedno rozwiązanie $x=1+\\frac{2}{m-3}$ dla $m\\neq3$. Dla $m=3$ nie ma żadnego."
+        },
+        {
+          "q": "Dla jakich $m$ punkt wspólny prostej $y=m$ i wykresu $f$ ma ujemną odciętą?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(1;3)",
+              "tests": [
+                {
+                  "in": "(1, 3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<1;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x=1+\\dfrac{2}{m-3}<0\\iff\\dfrac{2}{m-3}<-1$. Nierówność może być spełniona tylko dla $m-3<0$. Mnożymy przez $m-3$ (liczba ujemna, zmiana znaku): $2>-(m-3)$, czyli $m>1$. Razem $m\\in(1,3)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dany jest wykres funkcji $f(x)=\\dfrac1x$ oraz prosta $y=-x+m$. Liczba punktów wspólnych zależy od $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Ile punktów wspólnych mają te wykresy dla $m=3$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "liczba punktów:",
+              "key": "2"
+            }
+          ],
+          "solution": "Równanie $\\frac1x=-x+3$ po pomnożeniu przez $x$ daje $x^2-3x+1=0$, $\\Delta=5>0$: dwa rozwiązania (żadne nie jest zerem)."
+        },
+        {
+          "q": "Dla $m=2$ podaj odciętą punktu wspólnego.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x=$",
+              "key": "1"
+            }
+          ],
+          "solution": "$x^2-2x+1=0$, $(x-1)^2=0$, $x=1$. Prosta jest styczna do hiperboli w punkcie $(1,1)$."
+        },
+        {
+          "q": "Dla jakich $m$ te wykresy mają dokładnie jeden punkt wspólny?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-2",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "{2; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Z $\\frac1x=-x+m$ otrzymujemy $x^2-mx+1=0$ ($x=0$ nie jest pierwiastkiem). $\\Delta=m^2-4$. Jedno rozwiązanie dla $\\Delta=0$, czyli $m=-2$ lub $m=2$."
+        },
+        {
+          "q": "Dla jakich $m$ te wykresy mają dokładnie dwa punkty wspólne?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-2)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-2;2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=m^2-4>0$, więc $m<-2$ lub $m>2$."
+        },
+        {
+          "q": "Dla jakich $m$ te wykresy nie mają punktów wspólnych?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;2)",
+              "tests": [
+                {
+                  "in": "(−2, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;2>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=m^2-4<0$, więc $-2<m<2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $\\dfrac{(x-1)(x-m)}{x-3}=0$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=3$ rozwiąż równanie.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "{1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dziedzina: $x\\neq3$. Równanie $\\frac{(x-1)(x-3)}{x-3}=0$ upraszcza się do $x-1=0$. Rozwiązanie: $x=1$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie dwa różne rozwiązania?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "R\\{1;3}",
+              "tests": [
+                {
+                  "in": "(−∞, 1) ∪ (1, 3) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R\\{1}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Rozwiązania licznika to $x=1$ i $x=m$. Dwa różne rozwiązania: $m\\neq1$ (inaczej tylko $x=1$) oraz $m\\neq3$ (wtedy $x=m=3$ jest spoza dziedziny). Zatem $m\\in\\mathbb{R}\\setminus\\{1,3\\}$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dokładnie jedno rozwiązanie?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "1",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "{3; 1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Jedno rozwiązanie jest dla $m=1$ (dwa razy $x=1$) i dla $m=3$ ($x=3$ odpada)."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne rozwiązania, których suma jest mniejsza od $5$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;1)u(1;3)u(3;4)",
+              "tests": [
+                {
+                  "in": "(−∞, 1) ∪ (1, 3) ∪ (3, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Warunki: $m\\neq1$, $m\\neq3$ oraz $1+m<5$, czyli $m<4$. Część wspólna: $m\\in(-\\infty,1)\\cup(1,3)\\cup(3,4)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $x+\\dfrac4x=m$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne rozwiązania?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-4)u(4;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, −4) ∪ (4, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-4;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dziedzina: $x\\neq0$. Mnożymy przez $x$: $x^2-mx+4=0$. Zero nie jest pierwiastkiem ($c=4$). $\\Delta=m^2-16>0\\iff m<-4$ lub $m>4$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne rozwiązania dodatnie?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(4;inf)",
+              "tests": [
+                {
+                  "in": "(4, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-4)u(4;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Z wzorów Viète'a: $x_1x_2=4>0$ (ten sam znak) oraz $x_1+x_2=m>0$. Razem z $\\Delta>0$: $m>4$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne rozwiązania ujemne?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-4)",
+              "tests": [
+                {
+                  "in": "(−∞, −4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-4>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Iloczyn $x_1x_2=4>0$, suma $x_1+x_2=m<0$ i $\\Delta>0$: $m<-4$."
+        },
+        {
+          "q": "Dla $m=5$ oblicz $\\dfrac{1}{x_1}+\\dfrac{1}{x_2}$, gdzie $x_1$, $x_2$ są rozwiązaniami równania.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "wartość:",
+              "key": "5/4"
+            }
+          ],
+          "solution": "$\\dfrac{1}{x_1}+\\dfrac{1}{x_2}=\\dfrac{x_1+x_2}{x_1x_2}=\\dfrac{5}{4}$."
+        },
+        {
+          "q": "Dla jakich $m$ równanie ma dwa różne rozwiązania spełniające $x_1^2+x_2^2=17$?",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "-5",
+                "5"
+              ],
+              "tests": [
+                {
+                  "in": "{5; -5}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "5",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=m^2-8=17$, stąd $m^2=25$, $m=\\pm5$. Oba spełniają $\\Delta>0$ (bo $|m|>4$)."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ nierówność $\\dfrac{x^2-2x+m}{(x-1)^2}>0$ z parametrem $m$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $m=0$ podaj zbiór rozwiązań nierówności.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;0)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(−∞, 0) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0)u(2;inf)u{1}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dziedzina: $x\\neq1$. Mianownik $(x-1)^2>0$, więc znak ułamka to znak licznika: $x^2-2x>0$, $x(x-2)>0$, $x\\in(-\\infty,0)\\cup(2,+\\infty)$ (liczba $1$ i tak tu nie leży)."
+        },
+        {
+          "q": "Dla $m=1$ podaj zbiór rozwiązań nierówności.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "R\\{1}",
+              "tests": [
+                {
+                  "in": "(−∞, 1) ∪ (1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Licznik $x^2-2x+1=(x-1)^2$, więc ułamek jest równy $1>0$ dla każdego $x\\neq1$."
+        },
+        {
+          "q": "Dla jakich $m$ trójmian $x^2-2x+m$ jest dodatni dla każdej liczby rzeczywistej $x$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(1;inf)",
+              "tests": [
+                {
+                  "in": "(1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Współczynnik przy $x^2$ jest dodatni, więc potrzebne $\\Delta<0$: $4-4m<0$, $m>1$."
+        },
+        {
+          "q": "Dla jakich $m$ nierówność jest prawdziwa dla każdego $x$ z dziedziny?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "<1;inf)",
+              "tests": [
+                {
+                  "in": "⟨1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Mianownik jest dodatni dla $x\\neq1$, więc licznik ma być dodatni dla każdego $x\\neq1$. Dla $m>1$ trójmian jest dodatni dla wszystkich $x$. Dla $m=1$ licznik $(x-1)^2$ zeruje się tylko w $x=1$, a tej liczby nie ma w dziedzinie, więc nierówność jest prawdziwa. Dla $m<1$ licznik jest ujemny przy $x$ bliskim $1$. Odpowiedź: $m\\in\\langle1,+\\infty)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dana jest funkcja $f(x)=\\dfrac{x+m}{x-2}$ z parametrem $m$. Wyznacz wszystkie $m$ spełniające podane warunki.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla jakich $m$ funkcja $f$ jest malejąca w każdym z przedziałów $(-\\infty,2)$ i $(2,+\\infty)$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;inf)",
+              "tests": [
+                {
+                  "in": "(−2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$f(x)=1+\\dfrac{m+2}{x-2}$, malejąca dla $m+2>0$, czyli $m>-2$."
+        },
+        {
+          "q": "Dla jakich $m$ jest $f(0)>-\\dfrac12$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;1)",
+              "tests": [
+                {
+                  "in": "(−∞, 1)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;1>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$f(0)=\\dfrac{m}{-2}>-\\dfrac12$. Mnożymy przez $-2$ (zmiana znaku): $m<1$."
+        },
+        {
+          "q": "Dla jakich $m$ funkcja $f$ ma dodatnie miejsce zerowe?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;-2)u(-2;0)",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (−2, 0)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$f(x)=0\\iff x+m=0$ i $x\\neq2$, czyli $x_0=-m$ oraz $-m\\neq2$. Dodatnie: $-m>0$, $m<0$. Wyłączamy $m=-2$ (wtedy $x_0=2$ jest spoza dziedziny). Odpowiedź: $m\\in(-\\infty,-2)\\cup(-2,0)$."
+        },
+        {
+          "q": "Dla jakich $m$ spełnione są jednocześnie wszystkie trzy warunki z podpunktów a), b), c)?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-2;0)",
+              "tests": [
+                {
+                  "in": "(−2, 0)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-2;1)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Część wspólna: $m>-2$, $m<1$ oraz $m\\in(-\\infty,-2)\\cup(-2,0)$. Wspólne są liczby z przedziału $(-2,0)$."
+        }
+      ]
+    },
+    {
+      "label": "Powtórka maturalna",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $x\\neq3$ wyrażenie $\\dfrac{x^2-9}{x^2-6x+9}$ jest równe",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$\\frac{x-3}{x+3}$",
+                "$\\frac{x+3}{x-3}$",
+                "$\\frac{x+3}{3-x}$",
+                "$1$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$\\dfrac{(x-3)(x+3)}{(x-3)^2}=\\dfrac{x+3}{x-3}$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Asymptotami wykresu funkcji $f(x)=\\dfrac{2x+1}{x-3}$ są proste",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$x=-3$ i $y=2$",
+                "$x=3$ i $y=1$",
+                "$x=2$ i $y=3$",
+                "$x=3$ i $y=2$"
+              ],
+              "key": 3
+            }
+          ],
+          "solution": "$f(x)=\\dfrac{2(x-3)+7}{x-3}=2+\\dfrac{7}{x-3}$. Asymptota pionowa: $x=3$, pozioma: $y=2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dane jest wyrażenie $W(x)=\\left(\\dfrac{1}{x-1}+\\dfrac{1}{x+1}\\right):\\dfrac{x}{x+1}$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wyznacz dziedzinę wyrażenia $W(x)$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$D=$",
+              "key": "R\\{-1;0;1}",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (−1, 0) ∪ (0, 1) ∪ (1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R\\{-1;1}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Mianowniki: $x-1\\neq0$, $x+1\\neq0$. Dzielimy przez $\\frac{x}{x+1}$, więc ten ułamek nie może być zerem: $x\\neq0$. Dziedzina: $\\mathbb{R}\\setminus\\{-1,0,1\\}$."
+        },
+        {
+          "q": "Zapisz $W(x)$ w postaci $\\dfrac{a}{x-p}$ i podaj $a$, $p$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a=$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$p=$",
+              "key": "1"
+            }
+          ],
+          "solution": "$\\dfrac{1}{x-1}+\\dfrac{1}{x+1}=\\dfrac{2x}{(x-1)(x+1)}$. Dzielenie to mnożenie przez odwrotność: $\\dfrac{2x}{(x-1)(x+1)}\\cdot\\dfrac{x+1}{x}=\\dfrac{2}{x-1}$."
+        },
+        {
+          "q": "Podaj zbiór wartości funkcji $W$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW=$",
+              "key": "R\\{-2;-1;0}",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (−2, −1) ∪ (−1, 0) ∪ (0, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R\\{0}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Funkcja $\\frac{2}{x-1}$ przyjmuje wszystkie wartości poza $0$. Z dziedziny wyłączyliśmy jednak $x=-1$ i $x=0$, czyli odpada też $W(-1)=\\frac{2}{-2}=-1$ oraz $W(0)=\\frac{2}{-1}=-2$. Zbiór wartości: $\\mathbb{R}\\setminus\\{-2,-1,0\\}$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Na rysunku przedstawiono wykres funkcji $f(x)=\\dfrac{a}{x-p}+q$ wraz z asymptotami. Odczytaj z rysunku i podaj $a$, $p$, $q$.<svg class='kt-fig' viewBox='0 0 340 336' role='img' aria-label='Wykres funkcji f'><path class='g' d='M18.0 18.0V318.0M45.3 18.0V318.0M72.5 18.0V318.0M99.8 18.0V318.0M127.1 18.0V318.0M154.4 18.0V318.0M181.6 18.0V318.0M208.9 18.0V318.0M236.2 18.0V318.0M263.5 18.0V318.0M290.7 18.0V318.0M318.0 18.0V318.0M18.0 318.0H318.0M18.0 290.7H318.0M18.0 263.5H318.0M18.0 236.2H318.0M18.0 208.9H318.0M18.0 181.6H318.0M18.0 154.4H318.0M18.0 127.1H318.0M18.0 99.8H318.0M18.0 72.5H318.0M18.0 45.3H318.0M18.0 18.0H318.0'/><path class='ax' d='M18.0 154.4H330.0M330.0 154.4l-7 -3.5M330.0 154.4l-7 3.5M181.6 318.0V6.0M181.6 6.0l-3.5 7M181.6 6.0l3.5 7'/><text x='18.0' y='167.4' text-anchor='middle'>−6</text><text x='45.3' y='167.4' text-anchor='middle'>−5</text><text x='72.5' y='167.4' text-anchor='middle'>−4</text><text x='99.8' y='167.4' text-anchor='middle'>−3</text><text x='127.1' y='167.4' text-anchor='middle'>−2</text><text x='154.4' y='167.4' text-anchor='middle'>−1</text><text x='208.9' y='167.4' text-anchor='middle'>1</text><text x='236.2' y='167.4' text-anchor='middle'>2</text><text x='263.5' y='167.4' text-anchor='middle'>3</text><text x='290.7' y='167.4' text-anchor='middle'>4</text><text x='318.0' y='167.4' text-anchor='middle'>5</text><text x='177.6' y='322.0' text-anchor='end'>−6</text><text x='177.6' y='294.7' text-anchor='end'>−5</text><text x='177.6' y='267.5' text-anchor='end'>−4</text><text x='177.6' y='240.2' text-anchor='end'>−3</text><text x='177.6' y='212.9' text-anchor='end'>−2</text><text x='177.6' y='185.6' text-anchor='end'>−1</text><text x='177.6' y='131.1' text-anchor='end'>1</text><text x='177.6' y='103.8' text-anchor='end'>2</text><text x='177.6' y='76.5' text-anchor='end'>3</text><text x='177.6' y='49.3' text-anchor='end'>4</text><text x='177.6' y='22.0' text-anchor='end'>5</text><text x='177.6' y='167.4' text-anchor='end'>0</text><text x='330.0' y='147.4' text-anchor='end'>x</text><text x='188.6' y='12.0'>y</text><path class='ax' stroke-dasharray='4 3' d='M154.4 318.0V18.0'/><path class='ax' stroke-dasharray='4 3' d='M18.0 181.6H318.0'/><path class='c' d='M18.00 192.55L18.21 192.56L18.42 192.58L18.63 192.60L18.84 192.61L19.05 192.63L19.25 192.65L19.46 192.66L19.67 192.68L19.88 192.70L20.09 192.72L20.30 192.73L20.51 192.75L20.72 192.77L20.93 192.78L21.14 192.80L21.35 192.82L21.55 192.84L21.76 192.86L21.97 192.87L22.18 192.89L22.39 192.91L22.60 192.93L22.81 192.94L23.02 192.96L23.23 192.98L23.44 193.00L23.65 193.02L23.85 193.03L24.06 193.05L24.27 193.07L24.48 193.09L24.69 193.11L24.90 193.13L25.11 193.15L25.32 193.16L25.53 193.18L25.74 193.20L25.95 193.22L26.15 193.24L26.36 193.26L26.57 193.28L26.78 193.30L26.99 193.32L27.20 193.33L27.41 193.35L27.62 193.37L27.83 193.39L28.04 193.41L28.25 193.43L28.45 193.45L28.66 193.47L28.87 193.49L29.08 193.51L29.29 193.53L29.50 193.55L29.71 193.57L29.92 193.59L30.13 193.61L30.34 193.63L30.55 193.65L30.75 193.67L30.96 193.69L31.17 193.71L31.38 193.73L31.59 193.75L31.80 193.77L32.01 193.79L32.22 193.82L32.43 193.84L32.64 193.86L32.85 193.88L33.05 193.90L33.26 193.92L33.47 193.94L33.68 193.96L33.89 193.98L34.10 194.01L34.31 194.03L34.52 194.05L34.73 194.07L34.94 194.09L35.15 194.11L35.35 194.14L35.56 194.16L35.77 194.18L35.98 194.20L36.19 194.22L36.40 194.25L36.61 194.27L36.82 194.29L37.03 194.31L37.24 194.34L37.45 194.36L37.65 194.38L37.86 194.41L38.07 194.43L38.28 194.45L38.49 194.47L38.70 194.50L38.91 194.52L39.12 194.54L39.33 194.57L39.54 194.59L39.75 194.62L39.95 194.64L40.16 194.66L40.37 194.69L40.58 194.71L40.79 194.73L41.00 194.76L41.21 194.78L41.42 194.81L41.63 194.83L41.84 194.86L42.05 194.88L42.25 194.91L42.46 194.93L42.67 194.96L42.88 194.98L43.09 195.01L43.30 195.03L43.51 195.06L43.72 195.08L43.93 195.11L44.14 195.13L44.35 195.16L44.55 195.18L44.76 195.21L44.97 195.24L45.18 195.26L45.39 195.29L45.60 195.31L45.81 195.34L46.02 195.37L46.23 195.39L46.44 195.42L46.65 195.45L46.85 195.47L47.06 195.50L47.27 195.53L47.48 195.55L47.69 195.58L47.90 195.61L48.11 195.64L48.32 195.66L48.53 195.69L48.74 195.72L48.95 195.75L49.15 195.78L49.36 195.80L49.57 195.83L49.78 195.86L49.99 195.89L50.20 195.92L50.41 195.95L50.62 195.98L50.83 196.00L51.04 196.03L51.25 196.06L51.45 196.09L51.66 196.12L51.87 196.15L52.08 196.18L52.29 196.21L52.50 196.24L52.71 196.27L52.92 196.30L53.13 196.33L53.34 196.36L53.55 196.39L53.75 196.42L53.96 196.45L54.17 196.48L54.38 196.52L54.59 196.55L54.80 196.58L55.01 196.61L55.22 196.64L55.43 196.67L55.64 196.70L55.85 196.74L56.05 196.77L56.26 196.80L56.47 196.83L56.68 196.87L56.89 196.90L57.10 196.93L57.31 196.96L57.52 197.00L57.73 197.03L57.94 197.06L58.15 197.10L58.35 197.13L58.56 197.16L58.77 197.20L58.98 197.23L59.19 197.27L59.40 197.30L59.61 197.34L59.82 197.37L60.03 197.41L60.24 197.44L60.45 197.48L60.65 197.51L60.86 197.55L61.07 197.58L61.28 197.62L61.49 197.65L61.70 197.69L61.91 197.73L62.12 197.76L62.33 197.80L62.54 197.84L62.75 197.87L62.95 197.91L63.16 197.95L63.37 197.99L63.58 198.02L63.79 198.06L64.00 198.10L64.21 198.14L64.42 198.18L64.63 198.21L64.84 198.25L65.05 198.29L65.25 198.33L65.46 198.37L65.67 198.41L65.88 198.45L66.09 198.49L66.30 198.53L66.51 198.57L66.72 198.61L66.93 198.65L67.14 198.69L67.35 198.73L67.55 198.77L67.76 198.81L67.97 198.86L68.18 198.90L68.39 198.94L68.60 198.98L68.81 199.02L69.02 199.07L69.23 199.11L69.44 199.15L69.65 199.20L69.85 199.24L70.06 199.28L70.27 199.33L70.48 199.37L70.69 199.42L70.90 199.46L71.11 199.50L71.32 199.55L71.53 199.59L71.74 199.64L71.95 199.69L72.15 199.73L72.36 199.78L72.57 199.82L72.78 199.87L72.99 199.92L73.20 199.96L73.41 200.01L73.62 200.06L73.83 200.11L74.04 200.16L74.25 200.20L74.45 200.25L74.66 200.30L74.87 200.35L75.08 200.40L75.29 200.45L75.50 200.50L75.71 200.55L75.92 200.60L76.13 200.65L76.34 200.70L76.55 200.75L76.75 200.80L76.96 200.86L77.17 200.91L77.38 200.96L77.59 201.01L77.80 201.07L78.01 201.12L78.22 201.17L78.43 201.23L78.64 201.28L78.85 201.33L79.05 201.39L79.26 201.44L79.47 201.50L79.68 201.56L79.89 201.61L80.10 201.67L80.31 201.72L80.52 201.78L80.73 201.84L80.94 201.90L81.15 201.95L81.35 202.01L81.56 202.07L81.77 202.13L81.98 202.19L82.19 202.25L82.40 202.31L82.61 202.37L82.82 202.43L83.03 202.49L83.24 202.55L83.45 202.61L83.65 202.67L83.86 202.74L84.07 202.80L84.28 202.86L84.49 202.93L84.70 202.99L84.91 203.05L85.12 203.12L85.33 203.18L85.54 203.25L85.75 203.32L85.95 203.38L86.16 203.45L86.37 203.52L86.58 203.58L86.79 203.65L87.00 203.72L87.21 203.79L87.42 203.86L87.63 203.93L87.84 204.00L88.05 204.07L88.25 204.14L88.46 204.21L88.67 204.28L88.88 204.35L89.09 204.43L89.30 204.50L89.51 204.57L89.72 204.65L89.93 204.72L90.14 204.80L90.35 204.87L90.55 204.95L90.76 205.03L90.97 205.10L91.18 205.18L91.39 205.26L91.60 205.34L91.81 205.42L92.02 205.50L92.23 205.58L92.44 205.66L92.65 205.74L92.85 205.82L93.06 205.90L93.27 205.99L93.48 206.07L93.69 206.15L93.90 206.24L94.11 206.33L94.32 206.41L94.53 206.50L94.74 206.58L94.95 206.67L95.15 206.76L95.36 206.85L95.57 206.94L95.78 207.03L95.99 207.12L96.20 207.21L96.41 207.30L96.62 207.40L96.83 207.49L97.04 207.59L97.25 207.68L97.45 207.78L97.66 207.87L97.87 207.97L98.08 208.07L98.29 208.17L98.50 208.27L98.71 208.37L98.92 208.47L99.13 208.57L99.34 208.67L99.55 208.77L99.75 208.88L99.96 208.98L100.17 209.09L100.38 209.19L100.59 209.30L100.80 209.41L101.01 209.52L101.22 209.63L101.43 209.74L101.64 209.85L101.85 209.96L102.05 210.08L102.26 210.19L102.47 210.30L102.68 210.42L102.89 210.54L103.10 210.66L103.31 210.77L103.52 210.89L103.73 211.01L103.94 211.14L104.15 211.26L104.35 211.38L104.56 211.51L104.77 211.63L104.98 211.76L105.19 211.89L105.40 212.02L105.61 212.15L105.82 212.28L106.03 212.41L106.24 212.55L106.45 212.68L106.65 212.82L106.86 212.95L107.07 213.09L107.28 213.23L107.49 213.37L107.70 213.52L107.91 213.66L108.12 213.80L108.33 213.95L108.54 214.10L108.75 214.25L108.95 214.40L109.16 214.55L109.37 214.70L109.58 214.86L109.79 215.01L110.00 215.17L110.21 215.33L110.42 215.49L110.63 215.65L110.84 215.81L111.05 215.98L111.25 216.14L111.46 216.31L111.67 216.48L111.88 216.65L112.09 216.83L112.30 217.00L112.51 217.18L112.72 217.36L112.93 217.54L113.14 217.72L113.35 217.90L113.55 218.09L113.76 218.28L113.97 218.47L114.18 218.66L114.39 218.85L114.60 219.05L114.81 219.25L115.02 219.45L115.23 219.65L115.44 219.85L115.65 220.06L115.85 220.27L116.06 220.48L116.27 220.69L116.48 220.91L116.69 221.12L116.90 221.34L117.11 221.57L117.32 221.79L117.53 222.02L117.74 222.25L117.95 222.48L118.15 222.72L118.36 222.96L118.57 223.20L118.78 223.44L118.99 223.69L119.20 223.94L119.41 224.19L119.62 224.45L119.83 224.71L120.04 224.97L120.25 225.24L120.45 225.51L120.66 225.78L120.87 226.05L121.08 226.33L121.29 226.62L121.50 226.90L121.71 227.19L121.92 227.49L122.13 227.78L122.34 228.08L122.55 228.39L122.75 228.70L122.96 229.01L123.17 229.33L123.38 229.65L123.59 229.98L123.80 230.31L124.01 230.64L124.22 230.98L124.43 231.33L124.64 231.68L124.85 232.03L125.05 232.39L125.26 232.76L125.47 233.13L125.68 233.50L125.89 233.88L126.10 234.27L126.31 234.66L126.52 235.06L126.73 235.46L126.94 235.87L127.15 236.29L127.35 236.71L127.56 237.14L127.77 237.58L127.98 238.02L128.19 238.47L128.40 238.93L128.61 239.40L128.82 239.87L129.03 240.35L129.24 240.84L129.45 241.34L129.65 241.84L129.86 242.35L130.07 242.88L130.28 243.41L130.49 243.95L130.70 244.50L130.91 245.06L131.12 245.63L131.33 246.21L131.54 246.80L131.75 247.41L131.95 248.02L132.16 248.65L132.37 249.28L132.58 249.93L132.79 250.59L133.00 251.27L133.21 251.96L133.42 252.66L133.63 253.38L133.84 254.11L134.05 254.85L134.25 255.61L134.46 256.39L134.67 257.18L134.88 257.99L135.09 258.82L135.30 259.67L135.51 260.54L135.72 261.42L135.93 262.32L136.14 263.25L136.35 264.20L136.55 265.17L136.76 266.16L136.97 267.18L137.18 268.22L137.39 269.28L137.60 270.38L137.81 271.50L138.02 272.65L138.23 273.83L138.44 275.04L138.65 276.28L138.85 277.55L139.06 278.87L139.27 280.21L139.48 281.60L139.69 283.02L139.90 284.49L140.11 286.00L140.32 287.55L140.53 289.15L140.74 290.80L140.95 292.50L141.15 294.26L141.36 296.07L141.57 297.94L141.78 299.87L141.99 301.87L142.20 303.94L142.41 306.07L142.62 308.29L142.83 310.59L143.04 312.97L143.25 315.44L143.45 318.00'/><path class='c' d='M165.27 45.27L165.53 48.38L165.78 51.35L166.04 54.19L166.29 56.91L166.55 59.52L166.80 62.02L167.05 64.42L167.31 66.72L167.56 68.94L167.82 71.07L168.07 73.12L168.33 75.10L168.58 77.01L168.84 78.85L169.09 80.63L169.35 82.34L169.60 84.00L169.85 85.61L170.11 87.16L170.36 88.66L170.62 90.12L170.87 91.53L171.13 92.90L171.38 94.22L171.64 95.51L171.89 96.76L172.15 97.98L172.40 99.16L172.65 100.31L172.91 101.42L173.16 102.51L173.42 103.57L173.67 104.59L173.93 105.60L174.18 106.57L174.44 107.53L174.69 108.45L174.95 109.36L175.20 110.24L175.45 111.10L175.71 111.94L175.96 112.77L176.22 113.57L176.47 114.35L176.73 115.12L176.98 115.87L177.24 116.60L177.49 117.31L177.75 118.01L178.00 118.70L178.25 119.37L178.51 120.03L178.76 120.67L179.02 121.30L179.27 121.92L179.53 122.52L179.78 123.11L180.04 123.69L180.29 124.26L180.55 124.82L180.80 125.37L181.05 125.90L181.31 126.43L181.56 126.95L181.82 127.45L182.07 127.95L182.33 128.44L182.58 128.92L182.84 129.39L183.09 129.85L183.35 130.31L183.60 130.75L183.85 131.19L184.11 131.63L184.36 132.05L184.62 132.47L184.87 132.88L185.13 133.28L185.38 133.68L185.64 134.07L185.89 134.45L186.15 134.83L186.40 135.20L186.65 135.57L186.91 135.93L187.16 136.28L187.42 136.63L187.67 136.98L187.93 137.31L188.18 137.65L188.44 137.98L188.69 138.30L188.95 138.62L189.20 138.93L189.45 139.24L189.71 139.55L189.96 139.85L190.22 140.15L190.47 140.44L190.73 140.73L190.98 141.01L191.24 141.29L191.49 141.57L191.75 141.84L192.00 142.11L192.25 142.38L192.51 142.64L192.76 142.90L193.02 143.15L193.27 143.40L193.53 143.65L193.78 143.90L194.04 144.14L194.29 144.38L194.55 144.61L194.80 144.85L195.05 145.08L195.31 145.31L195.56 145.53L195.82 145.75L196.07 145.97L196.33 146.19L196.58 146.40L196.84 146.61L197.09 146.82L197.35 147.03L197.60 147.23L197.85 147.43L198.11 147.63L198.36 147.83L198.62 148.02L198.87 148.21L199.13 148.40L199.38 148.59L199.64 148.78L199.89 148.96L200.15 149.14L200.40 149.32L200.65 149.50L200.91 149.68L201.16 149.85L201.42 150.02L201.67 150.19L201.93 150.36L202.18 150.53L202.44 150.69L202.69 150.85L202.95 151.02L203.20 151.18L203.45 151.33L203.71 151.49L203.96 151.64L204.22 151.80L204.47 151.95L204.73 152.10L204.98 152.25L205.24 152.39L205.49 152.54L205.75 152.68L206.00 152.83L206.25 152.97L206.51 153.11L206.76 153.25L207.02 153.38L207.27 153.52L207.53 153.65L207.78 153.79L208.04 153.92L208.29 154.05L208.55 154.18L208.80 154.31L209.05 154.44L209.31 154.56L209.56 154.69L209.82 154.81L210.07 154.93L210.33 155.05L210.58 155.18L210.84 155.29L211.09 155.41L211.35 155.53L211.60 155.65L211.85 155.76L212.11 155.87L212.36 155.99L212.62 156.10L212.87 156.21L213.13 156.32L213.38 156.43L213.64 156.54L213.89 156.65L214.15 156.75L214.40 156.86L214.65 156.96L214.91 157.07L215.16 157.17L215.42 157.27L215.67 157.37L215.93 157.47L216.18 157.57L216.44 157.67L216.69 157.77L216.95 157.87L217.20 157.96L217.45 158.06L217.71 158.15L217.96 158.25L218.22 158.34L218.47 158.43L218.73 158.52L218.98 158.61L219.24 158.71L219.49 158.79L219.75 158.88L220.00 158.97L220.25 159.06L220.51 159.15L220.76 159.23L221.02 159.32L221.27 159.40L221.53 159.49L221.78 159.57L222.04 159.65L222.29 159.74L222.55 159.82L222.80 159.90L223.05 159.98L223.31 160.06L223.56 160.14L223.82 160.22L224.07 160.30L224.33 160.37L224.58 160.45L224.84 160.53L225.09 160.60L225.35 160.68L225.60 160.75L225.85 160.83L226.11 160.90L226.36 160.98L226.62 161.05L226.87 161.12L227.13 161.19L227.38 161.26L227.64 161.33L227.89 161.40L228.15 161.47L228.40 161.54L228.65 161.61L228.91 161.68L229.16 161.75L229.42 161.82L229.67 161.88L229.93 161.95L230.18 162.02L230.44 162.08L230.69 162.15L230.95 162.21L231.20 162.28L231.45 162.34L231.71 162.40L231.96 162.47L232.22 162.53L232.47 162.59L232.73 162.65L232.98 162.71L233.24 162.78L233.49 162.84L233.75 162.90L234.00 162.96L234.25 163.02L234.51 163.08L234.76 163.13L235.02 163.19L235.27 163.25L235.53 163.31L235.78 163.37L236.04 163.42L236.29 163.48L236.55 163.53L236.80 163.59L237.05 163.65L237.31 163.70L237.56 163.76L237.82 163.81L238.07 163.87L238.33 163.92L238.58 163.97L238.84 164.03L239.09 164.08L239.35 164.13L239.60 164.18L239.85 164.24L240.11 164.29L240.36 164.34L240.62 164.39L240.87 164.44L241.13 164.49L241.38 164.54L241.64 164.59L241.89 164.64L242.15 164.69L242.40 164.74L242.65 164.79L242.91 164.84L243.16 164.88L243.42 164.93L243.67 164.98L243.93 165.03L244.18 165.07L244.44 165.12L244.69 165.17L244.95 165.21L245.20 165.26L245.45 165.31L245.71 165.35L245.96 165.40L246.22 165.44L246.47 165.49L246.73 165.53L246.98 165.57L247.24 165.62L247.49 165.66L247.75 165.71L248.00 165.75L248.25 165.79L248.51 165.84L248.76 165.88L249.02 165.92L249.27 165.96L249.53 166.00L249.78 166.05L250.04 166.09L250.29 166.13L250.55 166.17L250.80 166.21L251.05 166.25L251.31 166.29L251.56 166.33L251.82 166.37L252.07 166.41L252.33 166.45L252.58 166.49L252.84 166.53L253.09 166.57L253.35 166.61L253.60 166.65L253.85 166.68L254.11 166.72L254.36 166.76L254.62 166.80L254.87 166.84L255.13 166.87L255.38 166.91L255.64 166.95L255.89 166.98L256.15 167.02L256.40 167.06L256.65 167.09L256.91 167.13L257.16 167.17L257.42 167.20L257.67 167.24L257.93 167.27L258.18 167.31L258.44 167.34L258.69 167.38L258.95 167.41L259.20 167.45L259.45 167.48L259.71 167.52L259.96 167.55L260.22 167.58L260.47 167.62L260.73 167.65L260.98 167.68L261.24 167.72L261.49 167.75L261.75 167.78L262.00 167.82L262.25 167.85L262.51 167.88L262.76 167.91L263.02 167.95L263.27 167.98L263.53 168.01L263.78 168.04L264.04 168.07L264.29 168.10L264.55 168.14L264.80 168.17L265.05 168.20L265.31 168.23L265.56 168.26L265.82 168.29L266.07 168.32L266.33 168.35L266.58 168.38L266.84 168.41L267.09 168.44L267.35 168.47L267.60 168.50L267.85 168.53L268.11 168.56L268.36 168.59L268.62 168.62L268.87 168.65L269.13 168.67L269.38 168.70L269.64 168.73L269.89 168.76L270.15 168.79L270.40 168.82L270.65 168.84L270.91 168.87L271.16 168.90L271.42 168.93L271.67 168.96L271.93 168.98L272.18 169.01L272.44 169.04L272.69 169.06L272.95 169.09L273.20 169.12L273.45 169.15L273.71 169.17L273.96 169.20L274.22 169.22L274.47 169.25L274.73 169.28L274.98 169.30L275.24 169.33L275.49 169.36L275.75 169.38L276.00 169.41L276.25 169.43L276.51 169.46L276.76 169.48L277.02 169.51L277.27 169.53L277.53 169.56L277.78 169.58L278.04 169.61L278.29 169.63L278.55 169.66L278.80 169.68L279.05 169.71L279.31 169.73L279.56 169.75L279.82 169.78L280.07 169.80L280.33 169.83L280.58 169.85L280.84 169.87L281.09 169.90L281.35 169.92L281.60 169.94L281.85 169.97L282.11 169.99L282.36 170.01L282.62 170.04L282.87 170.06L283.13 170.08L283.38 170.11L283.64 170.13L283.89 170.15L284.15 170.17L284.40 170.20L284.65 170.22L284.91 170.24L285.16 170.26L285.42 170.29L285.67 170.31L285.93 170.33L286.18 170.35L286.44 170.37L286.69 170.39L286.95 170.42L287.20 170.44L287.45 170.46L287.71 170.48L287.96 170.50L288.22 170.52L288.47 170.54L288.73 170.56L288.98 170.59L289.24 170.61L289.49 170.63L289.75 170.65L290.00 170.67L290.25 170.69L290.51 170.71L290.76 170.73L291.02 170.75L291.27 170.77L291.53 170.79L291.78 170.81L292.04 170.83L292.29 170.85L292.55 170.87L292.80 170.89L293.05 170.91L293.31 170.93L293.56 170.95L293.82 170.97L294.07 170.99L294.33 171.01L294.58 171.03L294.84 171.05L295.09 171.07L295.35 171.08L295.60 171.10L295.85 171.12L296.11 171.14L296.36 171.16L296.62 171.18L296.87 171.20L297.13 171.22L297.38 171.23L297.64 171.25L297.89 171.27L298.15 171.29L298.40 171.31L298.65 171.33L298.91 171.34L299.16 171.36L299.42 171.38L299.67 171.40L299.93 171.42L300.18 171.43L300.44 171.45L300.69 171.47L300.95 171.49L301.20 171.51L301.45 171.52L301.71 171.54L301.96 171.56L302.22 171.58L302.47 171.59L302.73 171.61L302.98 171.63L303.24 171.64L303.49 171.66L303.75 171.68L304.00 171.69L304.25 171.71L304.51 171.73L304.76 171.75L305.02 171.76L305.27 171.78L305.53 171.80L305.78 171.81L306.04 171.83L306.29 171.84L306.55 171.86L306.80 171.88L307.05 171.89L307.31 171.91L307.56 171.93L307.82 171.94L308.07 171.96L308.33 171.97L308.58 171.99L308.84 172.01L309.09 172.02L309.35 172.04L309.60 172.05L309.85 172.07L310.11 172.08L310.36 172.10L310.62 172.12L310.87 172.13L311.13 172.15L311.38 172.16L311.64 172.18L311.89 172.19L312.15 172.21L312.40 172.22L312.65 172.24L312.91 172.25L313.16 172.27L313.42 172.28L313.67 172.30L313.93 172.31L314.18 172.33L314.44 172.34L314.69 172.36L314.95 172.37L315.20 172.39L315.45 172.40L315.71 172.42L315.96 172.43L316.22 172.45L316.47 172.46L316.73 172.47L316.98 172.49L317.24 172.50L317.49 172.52L317.75 172.53L318.00 172.55'/><circle cx='181.6' cy='127.1' r='3.2' fill='currentColor'/><circle cx='208.9' cy='154.4' r='3.2' fill='currentColor'/><circle cx='127.1' cy='236.2' r='3.2' fill='currentColor'/><circle cx='99.8' cy='208.9' r='3.2' fill='currentColor'/></svg>",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a=$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$p=$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$q=$",
+              "key": "-1"
+            }
+          ],
+          "solution": "Asymptoty: $x=-1$ i $y=-1$, więc $p=-1$, $q=-1$. Punkt $(0,1)$: $\\frac{a}{0+1}-1=1$, stąd $a=2$. Sprawdzenie: $f(1)=\\frac22-1=0$."
+        },
+        {
+          "q": "Podaj dziedzinę funkcji $f$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$D=$",
+              "key": "R\\{-1}",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (−1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Asymptota pionowa $x=-1$, więc $D=\\mathbb{R}\\setminus\\{-1\\}$."
+        },
+        {
+          "q": "Podaj zbiór wartości funkcji $f$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$ZW=$",
+              "key": "R\\{-1}",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (−1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Asymptota pozioma $y=-1$, więc $ZW=\\mathbb{R}\\setminus\\{-1\\}$."
+        },
+        {
+          "q": "Rozwiąż nierówność $f(x)\\ge0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-1;1>",
+              "tests": [
+                {
+                  "in": "(−1, 1⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-1;1)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $x<-1$ wykres leży poniżej $y=-1$, więc $f<0$. Dla $x>-1$ wykres jest nad osią $Ox$ aż do miejsca zerowego $x=1$ i na tym punkcie $f(1)=0$. Zatem $x\\in(-1,1\\rangle$. Rachunek: $\\frac{2}{x+1}\\ge1$ dla $x+1>0$ daje $x+1\\le2$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Rozwiązaniem równania $\\dfrac{x}{x-1}=\\dfrac{1}{x-1}$ jest",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$x=1$",
+                "$x=0$",
+                "brak rozwiązań",
+                "dwa rozwiązania"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "Dziedzina: $x\\neq1$. Mnożymy przez $x-1$: $x=1$. Ta liczba nie należy do dziedziny, więc równanie nie ma rozwiązań."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Zbiorem rozwiązań nierówności $\\dfrac{x+1}{x-2}\\le0$ jest",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$\\langle-1,2\\rangle$",
+                "$(-1,2)$",
+                "$(-\\infty,-1\\rangle\\cup(2,+\\infty)$",
+                "$\\langle-1,2)$"
+              ],
+              "key": 3
+            }
+          ],
+          "solution": "Znak ilorazu jest taki jak znaku iloczynu $(x+1)(x-2)$, ale $x\\neq2$. Rozwiązanie: $-1\\le x<2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozważ równanie $\\dfrac{1}{x-1}+\\dfrac{2}{x+1}=1$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj dziedzinę równania.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$D=$",
+              "key": "R\\{-1;1}",
+              "tests": [
+                {
+                  "in": "(−∞, −1) ∪ (−1, 1) ∪ (1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R\\{1}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x-1\\neq0$ i $x+1\\neq0$."
+        },
+        {
+          "q": "Rozwiąż równanie.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "0",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "{3; 0}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Mnożymy przez $(x-1)(x+1)$: $(x+1)+2(x-1)=x^2-1$, czyli $3x-1=x^2-1$, $x^2-3x=0$, $x=0$ lub $x=3$. Oba należą do dziedziny."
+        },
+        {
+          "q": "Rozwiąż nierówność $\\dfrac{1}{x-1}+\\dfrac{2}{x+1}\\ge1$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-1;0>u(1;3>",
+              "tests": [
+                {
+                  "in": "(−1, 0⟩ ∪ (1, 3⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<0;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Przenosimy $1$ na lewą stronę i sprowadzamy do wspólnego mianownika: $\\dfrac{3x-1-(x^2-1)}{x^2-1}=\\dfrac{x(3-x)}{(x-1)(x+1)}\\ge0$. Równoważnie $\\dfrac{x(x-3)}{(x-1)(x+1)}\\le0$. Miejsca zerowe $0$, $3$ (domknięte), bieguny $-1$, $1$ (otwarte). Znaki od prawej: $+$ na $(3,+\\infty)$, $-$ na $(1,3)$, $+$ na $(0,1)$, $-$ na $(-1,0)$, $+$ na $(-\\infty,-1)$. Odpowiedź: $x\\in(-1,0\\rangle\\cup(1,3\\rangle$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Pociąg przejechał trasę $180$ km ze stałą prędkością $v$ km/h. Gdyby jechał o $15$ km/h szybciej, jechałby o $1$ godzinę krócej. Równanie $\\dfrac{180}{v}-\\dfrac{180}{v+15}=1$ sprowadź do postaci $v^2+bv+c=0$. Podaj $b$ i $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b=$",
+              "key": "15"
+            },
+            {
+              "type": "num",
+              "label": "$c=$",
+              "key": "-2700"
+            }
+          ],
+          "solution": "Mnożymy przez $v(v+15)$: $180(v+15)-180v=v(v+15)$, czyli $2700=v^2+15v$. Stąd $v^2+15v-2700=0$."
+        },
+        {
+          "q": "Oblicz prędkość pociągu $v$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$v=$",
+              "key": "45",
+              "unit": "km/h"
+            }
+          ],
+          "solution": "$\\Delta=225+10800=11025=105^2$, $v=\\dfrac{-15\\pm105}{2}$. Ujemna wartość odpada, więc $v=45$ km/h."
+        },
+        {
+          "q": "Ile godzin trwałaby jazda z prędkością o $15$ km/h większą?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "czas:",
+              "key": "3",
+              "unit": "h"
+            }
+          ],
+          "solution": "$\\dfrac{180}{45+15}=3$ h. To o godzinę mniej niż $\\frac{180}{45}=4$ h."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Pierwszy robotnik wykonuje pewną pracę w $x$ godzin, drugi w $x+3$ godzin. Pracując razem, wykonują ją w $2$ godziny. Sprowadź równanie $\\dfrac1x+\\dfrac1{x+3}=\\dfrac12$ do postaci $x^2+bx+c=0$. Podaj $b$ i $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b=$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$c=$",
+              "key": "-6"
+            }
+          ],
+          "solution": "Mnożymy przez $2x(x+3)$: $2(x+3)+2x=x(x+3)$, czyli $4x+6=x^2+3x$, stąd $x^2-x-6=0$."
+        },
+        {
+          "q": "W ciągu ilu godzin pierwszy robotnik wykona całą pracę sam?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "czas:",
+              "key": "3",
+              "unit": "h"
+            }
+          ],
+          "solution": "$x^2-x-6=(x-3)(x+2)=0$, czas jest dodatni, więc $x=3$. Sprawdzenie: $\\frac13+\\frac16=\\frac12$."
+        },
+        {
+          "q": "W ciągu ilu godzin obaj robotnicy razem wykonają $\\dfrac34$ całej pracy?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "czas:",
+              "key": "3/2",
+              "unit": "h"
+            }
+          ],
+          "solution": "Całą pracę razem wykonują w $2$ h, więc $\\frac34$ pracy w $2\\cdot\\frac34=\\frac32=1{,}5$ h."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dla $x>0$ rozważ $f(x)=x+\\dfrac9x$. Podaj najmniejszą wartość $f$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f_{\\min}=$",
+              "key": "6"
+            }
+          ],
+          "solution": "Dla $x>0$: $x+\\dfrac9x\\ge6\\iff x^2-6x+9\\ge0\\iff(x-3)^2\\ge0$. Równość zachodzi dla $x=3$. Najmniejsza wartość to $6$."
+        },
+        {
+          "q": "Dla jakiej liczby $x>0$ funkcja $f$ osiąga tę wartość?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x=$",
+              "key": "3"
+            }
+          ],
+          "solution": "Równość w $(x-3)^2\\ge0$ tylko dla $x=3$."
+        },
+        {
+          "q": "Prostokąt ma pole $25$. Jeden bok ma długość $x$. Oblicz najmniejszy możliwy obwód prostokąta.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "obwód:",
+              "key": "20"
+            }
+          ],
+          "solution": "Drugi bok to $\\frac{25}{x}$, obwód $2\\left(x+\\frac{25}{x}\\right)$. Z nierówności $x+\\frac{25}{x}\\ge10$ (równość dla $x=5$, czyli dla kwadratu) obwód $\\ge20$."
+        },
+        {
+          "q": "Podaj największą wartość $f(x)=x+\\dfrac9x$ dla $x<0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$f_{\\max}=$",
+              "key": "-6"
+            }
+          ],
+          "solution": "Dla $x<0$ zapisujemy $f(x)=-\\left((-x)+\\dfrac{9}{-x}\\right)$, a w nawiasie jest liczba $\\ge6$. Zatem $f(x)\\le-6$, równość dla $x=-3$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dana jest funkcja $f(x)=\\dfrac{2x+3}{x+1}$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj $a$, $p$, $q$ takie, że $f(x)=\\dfrac{a}{x-p}+q$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a=$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$p=$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$q=$",
+              "key": "2"
+            }
+          ],
+          "solution": "$\\dfrac{2x+3}{x+1}=\\dfrac{2(x+1)+1}{x+1}=2+\\dfrac{1}{x+1}$, więc $a=1$, $p=-1$, $q=2$."
+        },
+        {
+          "q": "Podaj miejsce zerowe $f$ oraz $f(0)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "miejsce zerowe:",
+              "key": "-3/2"
+            },
+            {
+              "type": "num",
+              "label": "$f(0)=$",
+              "key": "3"
+            }
+          ],
+          "solution": "$2x+3=0\\Rightarrow x=-\\frac32$ (należy do dziedziny). $f(0)=\\frac31=3$."
+        },
+        {
+          "q": "Rozwiąż równanie $f(x)=x+3$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2",
+                "0"
+              ],
+              "tests": [
+                {
+                  "in": "{0; -2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $x\\neq-1$: $2x+3=(x+3)(x+1)=x^2+4x+3$, czyli $x^2+2x=0$, $x=-2$ lub $x=0$. Obie liczby należą do dziedziny."
+        },
+        {
+          "q": "Rozwiąż nierówność $f(x)>x+3$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-2)u(-1;0)",
+              "tests": [
+                {
+                  "in": "(−∞, −2) ∪ (−1, 0)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-2;0)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Niech $t=x+1$. Nierówność $2+\\frac1t>t+2$ to $\\frac1t>t$, czyli $\\frac{1-t^2}{t}>0$. Znaki: dla $t<-1$ licznik ujemny i mianownik ujemny, więc $+$; dla $-1<t<0$: $-$; dla $0<t<1$: $+$; dla $t>1$: $-$. Zatem $t<-1$ lub $0<t<1$, czyli $x<-2$ lub $-1<x<0$."
+        },
+        {
+          "q": "Dla jakiej wartości $m$ równanie $f(x)=m$ nie ma rozwiązań?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m=$",
+              "key": "2"
+            }
+          ],
+          "solution": "Prosta $y=m$ nie przecina wykresu tylko dla $m=q=2$ (asymptota pozioma). Sprawdzenie: $2x+3=m(x+1)\\Rightarrow(2-m)x=m-3$. Dla $m=2$ jest $0=-1$, brak rozwiązań. Dla $m\\neq2$ jest $x=\\frac{m-3}{2-m}\\neq-1$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "W naczyniu jest $10$ kg roztworu soli o stężeniu $20\\%$. Do naczynia dosypano $x$ kg soli, która całkowicie się rozpuściła. Stężenie (ułamek) nowego roztworu to $c(x)=\\dfrac{2+x}{10+x}$. Oblicz $c(2)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$c(2)=$",
+              "key": "1/3"
+            }
+          ],
+          "solution": "W roztworze było $0{,}2\\cdot10=2$ kg soli. Po dosypaniu $x$ kg soli masa soli to $2+x$, masa roztworu $10+x$. $c(2)=\\frac{4}{12}=\\frac13$."
+        },
+        {
+          "q": "Ile soli trzeba dosypać, żeby stężenie wyniosło $50\\%$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x=$",
+              "key": "6",
+              "unit": "kg"
+            }
+          ],
+          "solution": "$\\dfrac{2+x}{10+x}=\\dfrac12\\Rightarrow4+2x=10+x\\Rightarrow x=6$."
+        },
+        {
+          "q": "Zapisz $c(x)$ w postaci $\\dfrac{a}{x-p}+q$. Podaj $a$, $p$, $q$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a=$",
+              "key": "-8"
+            },
+            {
+              "type": "num",
+              "label": "$p=$",
+              "key": "-10"
+            },
+            {
+              "type": "num",
+              "label": "$q=$",
+              "key": "1"
+            }
+          ],
+          "solution": "$\\dfrac{x+2}{x+10}=\\dfrac{(x+10)-8}{x+10}=1-\\dfrac{8}{x+10}$. Stężenie rośnie z $x$ i zbliża się do $1$ ($100\\%$), ale nigdy tej wartości nie osiąga."
+        },
+        {
+          "q": "Dla jakich $x\\ge0$ stężenie wynosi co najmniej $80\\%$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "<30;inf)",
+              "tests": [
+                {
+                  "in": "⟨30, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(30;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\dfrac{2+x}{10+x}\\ge\\dfrac45$. Mianownik dodatni, więc $5(2+x)\\ge4(10+x)$, $10+5x\\ge40+4x$, $x\\ge30$."
+        },
+        {
+          "q": "Z początkowego roztworu ($10$ kg, w tym $2$ kg soli) odparowano $y$ kg wody. Ile wody trzeba odparować, żeby stężenie wyniosło $40\\%$?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$y=$",
+              "key": "5",
+              "unit": "kg"
+            }
+          ],
+          "solution": "Masa soli nie zmienia się: $\\dfrac{2}{10-y}=\\dfrac25$, stąd $10-y=5$, $y=5$."
+        }
+      ]
+    }
+  ]
+}
