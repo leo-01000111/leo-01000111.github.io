@@ -12,5 +12,12 @@
     "title": "Ruch drgający",
     "description": "Seria 7 kart: prawo Hooke'a, ruch harmoniczny, wahadło sprężynowe, wahadło matematyczne, energia drgań, drgania tłumione i rezonans, powtórka maturalna.",
     "parts": 7
+  },
+  "funkcja-wymierna": {
+    "track": "matura",
+    "order": 2,
+    "title": "Funkcja wymierna",
+    "description": "Seria 4 kart (poziom rozszerzony): wyrażenia wymierne, funkcja a/x i jej przesunięcia, równania i nierówności wymierne, parametr i powtórka maturalna.",
+    "parts": 4
   }
 }
