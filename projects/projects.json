@@ -124,6 +124,8 @@
   {
     "id": 4,
     "slug": "f1predictor",
+    "href": "https://undercut.leongorecki.eu/",
+    "href_fr": "https://undercut.leongorecki.eu/fr/",
     "short": "F1 Predictor",
     "featuredOrder": 3,
     "code": "ML",
