@@ -22,6 +22,9 @@ export const PLACES = {
 PLACES.serre = { enter: (place, g) => g.places.serre.enter() };
 for (const id of ["serre-out", "serre-bed-free", "serre-bed-grow", "serre-bed-dry", "serre-bed-ready"]) PLACES[id] = { enter: (place, g) => g.places.serre.interact(place) };
 // --- end serre ---
+// --- mediatheque --- Space opens MACHINE in a new tab
+PLACES.mediatheque = { enter: () => { window.open("https://machine.leongorecki.eu", "_blank", "noopener"); } };
+// --- end mediatheque ---
 // --- aerodrome ---
 PLACES.aerodrome = { enter: (place, g) => g.flight && g.flight.openPanel(place) };
 // --- end aerodrome ---

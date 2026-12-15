@@ -25,6 +25,7 @@ export const T = {
     "serre-bed-free": { prompt: "Espace — planter" }, "serre-bed-grow": { prompt: "Espace — jardiner" },
     "serre-bed-dry": { prompt: "Espace — arroser" }, "serre-bed-ready": { prompt: "Espace — récolter" },
     // --- end serre ---
+    mediatheque: { name: "Médiathèque", prompt: "Espace — visiter MACHINE", sign: "MÉDIATHÈQUE", flavour: "Ouvre machine.leongorecki.eu." },
     gare: { name: "Gare de Cédric-sur-Mer", prompt: "", sign: "GARE" },
   },
   // La gare: guichet, tableau des départs, quais. Les destinations sont décrites dans places/destinations.js.
