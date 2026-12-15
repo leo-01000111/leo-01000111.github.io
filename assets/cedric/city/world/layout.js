@@ -215,6 +215,7 @@ export const places = [
 export const gare = place("gare", "n", "#35e0c8", { door: [169, 55.2], facing: -PI / 2, radius: 0, noEnter: true });
 places.push(gare);
 places.push(place("serre", "s", "#9bff8a")); // --- serre --- the glasshouse door, on the street side
+places.push(place("mediatheque", "w", "#b48cff")); // --- mediatheque --- Space opens machine.leongorecki.eu
 export const aquarium = Object.assign({ plot: "aquarium", side: "w" }, door(plotById("aquarium"), "w"));
 
 // ---- vistas ------------------------------------------------------------------------------------------
