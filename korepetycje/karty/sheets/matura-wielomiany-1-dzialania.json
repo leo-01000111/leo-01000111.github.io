@@ -1,0 +1,1669 @@
+{
+  "id": "matura-wielomiany-1-dzialania",
+  "track": "matura",
+  "series": "wielomiany",
+  "levels": [
+    "PR"
+  ],
+  "order": 1,
+  "kicker": "Matematyka · Wielomiany · część 1/4",
+  "title": "Działania i rozkład na czynniki",
+  "subtitle": "Działania na wielomianach, równość wielomianów, wzory skróconego mnożenia, krotność pierwiastka",
+  "description": "Stopień i współczynniki, działania, równość wielomianów, rozkład na czynniki możliwie najniższego stopnia i krotność pierwiastków.",
+  "date": "2026-12-16",
+  "intro": "W tej karcie ćwiczymy to, co jest podstawą wszystkich zadań o wielomianach: działania, równość wielomianów i rozkład na czynniki. Gdy polecenie brzmi „wykonaj działania” albo „rozłóż na czynniki”, wpisujesz tylko liczby brakujące w zadanej postaci. Rozkład na czynniki możliwie najniższego stopnia oznacza, że kończymy dopiero wtedy, gdy każdy czynnik jest liniowy albo jest trójmianem kwadratowym o $\\Delta<0$. Pierwiastki wpisuj po średniku, np. <code>-2; 1; 3</code>, a brak rozwiązań jako <code>brak</code>. W tekście zadań domknięty koniec przedziału zapisano jako $\\langle a, b\\rangle$. Przedziały: <code>(-inf; 0) u (0; 9)</code>.",
+  "tasks": [
+    {
+      "label": "Podstawowe pojęcia",
+      "prompt": "Wielomian $W(x)=2x^4-3x^3+x-5$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "Podaj stopień wielomianu $W$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "stopień:",
+              "key": "4"
+            }
+          ],
+          "solution": "Najwyższa potęga zmiennej to $x^4$, więc stopień jest równy $4$."
+        },
+        {
+          "q": "Podaj współczynnik przy $x^3$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "",
+              "key": "-3"
+            }
+          ],
+          "solution": "Wyraz z $x^3$ to $-3x^3$, więc współczynnik wynosi $-3$."
+        },
+        {
+          "q": "Podaj współczynnik przy $x^2$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "",
+              "key": "0"
+            }
+          ],
+          "solution": "Wyrazu z $x^2$ nie ma, więc współczynnik jest równy $0$."
+        },
+        {
+          "q": "Oblicz $W(-1)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$W(-1)=$",
+              "key": "-1"
+            }
+          ],
+          "solution": "$W(-1)=2\\cdot1-3\\cdot(-1)+(-1)-5=2+3-1-5=-1$."
+        }
+      ]
+    },
+    {
+      "prompt": "Suma współczynników wielomianu to $W(1)$, a jego wyraz wolny to $W(0)$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$W(x)=x^4-5x^3+2x^2+7$. Oblicz sumę współczynników wielomianu $W$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "suma:",
+              "key": "5"
+            }
+          ],
+          "solution": "Suma współczynników to $W(1)=1-5+2+7=5$."
+        },
+        {
+          "q": "$W(x)=x^4-5x^3+2x^2+7$. Podaj wyraz wolny.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "",
+              "key": "7"
+            }
+          ],
+          "solution": "Wyraz wolny to $W(0)=7$."
+        },
+        {
+          "q": "$W(x)=(x^2-3x+1)^3$. Oblicz sumę współczynników po wymnożeniu (nie wymnażaj).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "suma:",
+              "key": "-1"
+            }
+          ],
+          "solution": "Suma współczynników to $W(1)=(1-3+1)^3=(-1)^3=-1$."
+        },
+        {
+          "q": "$W(x)=(2x-1)^5(x+3)$. Podaj wyraz wolny po wymnożeniu (nie wymnażaj).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "wyraz wolny:",
+              "key": "-3"
+            }
+          ],
+          "solution": "Wyraz wolny to $W(0)=(-1)^5\\cdot3=-3$."
+        }
+      ]
+    },
+    {
+      "prompt": "Wybierz poprawną odpowiedź. Stopień iloczynu to suma stopni czynników, a stopień sumy może być mniejszy od stopni składników.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "Stopień wielomianu $(x^3-2x)(x^2+5)$ jest równy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$5$",
+                "$6$",
+                "$3$",
+                "$2$"
+              ],
+              "key": 0
+            }
+          ],
+          "solution": "Stopień iloczynu to suma stopni: $3+2=5$."
+        },
+        {
+          "q": "Stopień wielomianu $(x^3+x^2)+(-x^3+4x)$ jest równy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$3$",
+                "$0$",
+                "$1$",
+                "$2$"
+              ],
+              "key": 3
+            }
+          ],
+          "solution": "Wyrazy $x^3$ się redukują: $x^2+4x$. Stopień jest równy $2$."
+        },
+        {
+          "q": "Stopień wielomianu $(x^2+1)^4$ jest równy",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$6$",
+                "$8$",
+                "$4$",
+                "$16$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Najwyższy wyraz to $(x^2)^4=x^8$. Stopień $8$."
+        }
+      ]
+    },
+    {
+      "prompt": "Wyznacz wartość parametru. Liczba $x_0$ jest pierwiastkiem wielomianu $W$, gdy $W(x_0)=0$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$W(x)=x^3+mx^2-2x+3$, $W(2)=15$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$m =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$W(2)=8+4m-4+3=4m+7=15$, więc $m=2$."
+        },
+        {
+          "q": "$W(x)=x^3+ax^2-x-4$ ma pierwiastek $-1$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "4"
+            }
+          ],
+          "solution": "$W(-1)=-1+a+1-4=a-4=0$, więc $a=4$."
+        }
+      ]
+    },
+    {
+      "label": "Działania na wielomianach",
+      "prompt": "Dane są wielomiany $P(x)=2x^3-x+4$ i $Q(x)=x^3+3x^2-5x-1$. Wykonaj działania i podaj współczynniki wyniku.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$P(x)+Q(x)=ax^3+bx^2+cx+d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "-6"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "3"
+            }
+          ],
+          "solution": "$P+Q=(2+1)x^3+3x^2+(-1-5)x+(4-1)=3x^3+3x^2-6x+3$."
+        },
+        {
+          "q": "$P(x)-Q(x)=ax^3+bx^2+cx+d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-3"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "5"
+            }
+          ],
+          "solution": "$P-Q=(2-1)x^3-3x^2+(-1+5)x+(4+1)=x^3-3x^2+4x+5$. Uwaga na znaki przy odejmowaniu."
+        },
+        {
+          "q": "$2P(x)-3Q(x)=ax^3+bx^2+cx+d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-9"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "13"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "11"
+            }
+          ],
+          "solution": "$2P=4x^3-2x+8$, $3Q=3x^3+9x^2-15x-3$. Różnica: $x^3-9x^2+13x+11$."
+        }
+      ]
+    },
+    {
+      "prompt": "Wymnóż wielomiany i podaj współczynniki wyniku (także zerowe).",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$(x-2)(x^2+3x-1)=ax^3+bx^2+cx+d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "-7"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$x^3+3x^2-x-2x^2-6x+2=x^3+x^2-7x+2$."
+        },
+        {
+          "q": "$(2x+1)(x^2-x+3)=ax^3+bx^2+cx+d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "5"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "3"
+            }
+          ],
+          "solution": "$2x^3-2x^2+6x+x^2-x+3=2x^3-x^2+5x+3$."
+        },
+        {
+          "q": "$(x^2+x-1)(x^2-x+2)=ax^4+bx^3+cx^2+dx+e$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "0"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "0"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$e =$",
+              "key": "-2"
+            }
+          ],
+          "solution": "$x^4-x^3+2x^2+x^3-x^2+2x-x^2+x-2=x^4+0x^3+0x^2+3x-2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Stopień wielomianu",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$W$ ma stopień $4$, $P$ ma stopień $3$. Podaj stopień wielomianu $W\\cdot P$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "stopień:",
+              "key": "7"
+            }
+          ],
+          "solution": "Stopnie się dodają: $4+3=7$."
+        },
+        {
+          "q": "$W$ ma stopień $4$, $P$ ma stopień $3$. Podaj stopień wielomianu $W+P$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "stopień:",
+              "key": "4"
+            }
+          ],
+          "solution": "Składnik stopnia $4$ nie ma z czym się zredukować, więc stopień sumy to $4$."
+        },
+        {
+          "q": "$W(x)=x^4+x$, $P(x)=-x^4+x^3$. Podaj stopień wielomianu $W+P$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "stopień:",
+              "key": "3"
+            }
+          ],
+          "solution": "$W+P=x^3+x$, stopień $3$."
+        }
+      ]
+    },
+    {
+      "prompt": "Dwa wielomiany są równe, gdy mają ten sam stopień i równe współczynniki przy odpowiednich potęgach. Wyznacz liczby $a$, $b$, $c$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$W(x)=2x^3+(a-1)x^2+5$ i $P(x)=2x^3+3x^2+(b+1)x+5$. Dla jakich $a$ i $b$ wielomiany są równe?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-1"
+            }
+          ],
+          "solution": "Porównujemy współczynniki: $a-1=3$, więc $a=4$; $0=b+1$, więc $b=-1$."
+        },
+        {
+          "q": "$(x-1)(ax^2+bx+c)=2x^3-x^2-3x+2$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "-2"
+            }
+          ],
+          "solution": "$(x-1)(ax^2+bx+c)=ax^3+(b-a)x^2+(c-b)x-c$. Stąd $a=2$, $b-a=-1\\Rightarrow b=1$, $c-b=-3\\Rightarrow c=-2$, $-c=2$ (zgadza się)."
+        },
+        {
+          "q": "$(x+2)^2(x+a)=x^3+bx^2+cx+4$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "5"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "8"
+            }
+          ],
+          "solution": "$(x^2+4x+4)(x+a)=x^3+(a+4)x^2+(4a+4)x+4a$. Z wyrazu wolnego $4a=4$, $a=1$, więc $b=5$, $c=8$."
+        }
+      ]
+    },
+    {
+      "prompt": "Wzory skróconego mnożenia: $(a\\pm b)^3=a^3\\pm3a^2b+3ab^2\\pm b^3$, $a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)$.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$(x+2)^3=x^3+bx^2+cx+d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "6"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "12"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "8"
+            }
+          ],
+          "solution": "$(a+b)^3=a^3+3a^2b+3ab^2+b^3$: $x^3+6x^2+12x+8$."
+        },
+        {
+          "q": "$(2x-3)^3=ax^3+bx^2+cx+d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "8"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-36"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "54"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "-27"
+            }
+          ],
+          "solution": "$(2x)^3-3(2x)^2\\cdot3+3\\cdot2x\\cdot9-27=8x^3-36x^2+54x-27$."
+        },
+        {
+          "q": "$(x^2-2)^2-(x^2+2)^2=ax^2+b$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "-8"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "0"
+            }
+          ],
+          "solution": "$(x^4-4x^2+4)-(x^4+4x^2+4)=-8x^2$, więc $a=-8$, $b=0$."
+        },
+        {
+          "q": "Oblicz $(x+3)(x^2-3x+9)-(x-3)(x^2+3x+9)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "wartość:",
+              "key": "54"
+            }
+          ],
+          "solution": "$(x+3)(x^2-3x+9)=x^3+27$, $(x-3)(x^2+3x+9)=x^3-27$. Różnica: $54$."
+        }
+      ]
+    },
+    {
+      "label": "Rozkład na czynniki",
+      "prompt": "Wyłącz wspólny czynnik przed nawias i uzupełnij.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$6x^3-9x^2=3x^2(ax+b)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-3"
+            }
+          ],
+          "solution": "Wyłączamy $3x^2$: $3x^2(2x-3)$."
+        },
+        {
+          "q": "$4x^5+8x^3-12x=4x(x^4+ax^2+b)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-3"
+            }
+          ],
+          "solution": "Wyłączamy $4x$: $4x(x^4+2x^2-3)$."
+        },
+        {
+          "q": "$x(x-2)^3+5x(x-2)^2=x(x-2)^2(x+a)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "3"
+            }
+          ],
+          "solution": "Wyłączamy $x(x-2)^2$: $x(x-2)^2\\big[(x-2)+5\\big]=x(x-2)^2(x+3)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozłóż na czynniki metodą grupowania wyrazów i uzupełnij brakujące liczby.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$x^3+2x^2-9x-18=(x+2)(x-p)(x+p)$, $p>0$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "3"
+            }
+          ],
+          "solution": "$x^2(x+2)-9(x+2)=(x+2)(x^2-9)=(x+2)(x-3)(x+3)$."
+        },
+        {
+          "q": "$x^3-4x^2-x+4=(x-4)(x-p)(x-q)$, $p<q$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "1"
+            }
+          ],
+          "solution": "$x^2(x-4)-(x-4)=(x-4)(x^2-1)=(x-4)(x-1)(x+1)$."
+        },
+        {
+          "q": "$2x^3+x^2-8x-4=(2x+1)(x-p)(x+p)$, $p>0$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$x^2(2x+1)-4(2x+1)=(2x+1)(x^2-4)$."
+        },
+        {
+          "q": "$x^4+x^3-x-1=(x+1)(x-1)(x^2+bx+c)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "1"
+            }
+          ],
+          "solution": "$x^3(x+1)-(x+1)=(x+1)(x^3-1)=(x+1)(x-1)(x^2+x+1)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozłóż na czynniki wzorami skróconego mnożenia. Uzupełnij liczby.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$x^3-27=(x-3)(x^2+bx+c)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "9"
+            }
+          ],
+          "solution": "$a^3-b^3=(a-b)(a^2+ab+b^2)$: $(x-3)(x^2+3x+9)$."
+        },
+        {
+          "q": "$8x^3+1=(2x+1)(ax^2+bx+c)$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "4"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-2"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "1"
+            }
+          ],
+          "solution": "$a^3+b^3=(a+b)(a^2-ab+b^2)$, $a=2x$, $b=1$: $(2x+1)(4x^2-2x+1)$."
+        },
+        {
+          "q": "$x^4-16=(x-p)(x+p)(x^2+q)$, $p>0$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "4"
+            }
+          ],
+          "solution": "$x^4-16=(x^2-4)(x^2+4)=(x-2)(x+2)(x^2+4)$. Czynnik $x^2+4$ nie rozkłada się dalej."
+        },
+        {
+          "q": "$x^6-64=(x-2)(x+2)(x^2+bx+4)(x^2+cx+4)$, $b<c$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-2"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$x^6-64=(x^3-8)(x^3+8)=(x-2)(x^2+2x+4)(x+2)(x^2-2x+4)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozłóż na czynniki, korzystając z $\\Delta$ lub podstawienia $t=x^2$. Uzupełnij liczby.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$2x^2-5x-3=a(x-x_1)(x-x_2)$, $x_1<x_2$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$x_1 =$",
+              "key": "-1/2"
+            },
+            {
+              "type": "num",
+              "label": "$x_2 =$",
+              "key": "3"
+            }
+          ],
+          "solution": "$\\Delta=25+24=49$, $x_1=\\frac{5-7}{4}=-\\frac12$, $x_2=\\frac{5+7}{4}=3$. $a=2$."
+        },
+        {
+          "q": "$x^3-x^2-6x=x(x-p)(x-q)$, $p<q$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "-2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "3"
+            }
+          ],
+          "solution": "$x(x^2-x-6)$, $\\Delta=25$, pierwiastki trójmianu: $-2$ i $3$."
+        },
+        {
+          "q": "$x^4-5x^2+4=(x-a)(x-b)(x-c)(x-d)$, $a<b<c<d$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "-2"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "2"
+            }
+          ],
+          "solution": "Podstawiamy $t=x^2$: $t^2-5t+4=(t-1)(t-4)$, czyli $(x^2-1)(x^2-4)=(x-1)(x+1)(x-2)(x+2)$."
+        },
+        {
+          "q": "$x^4-x^2-12=(x-p)(x+p)(x^2+q)$, $p>0$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "3"
+            }
+          ],
+          "solution": "$t=x^2$: $t^2-t-12=(t-4)(t+3)$. Zatem $(x^2-4)(x^2+3)=(x-2)(x+2)(x^2+3)$. Czynnik $x^2+3$ ma $\\Delta<0$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozkładamy, aż każdy czynnik jest liniowy albo jest trójmianem kwadratowym z $\\Delta<0$.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Rozkład wielomianu $x^4-5x^2-36$ na czynniki możliwie najniższego stopnia to",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$(x^2-9)(x^2+4)$",
+                "$(x-3)(x+3)(x^2+4)$",
+                "$(x-3)(x+3)(x-2)(x+2)$",
+                "$(x-3)^2(x^2+4)$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$t=x^2$: $t^2-5t-36=(t-9)(t+4)$, czyli $(x^2-9)(x^2+4)=(x-3)(x+3)(x^2+4)$. Czynnik $x^2+4$ nie rozkłada się dalej (opcja A nie jest do końca rozłożona)."
+        },
+        {
+          "q": "Ile czynników liniowych ma rozkład $x^4-1$ na czynniki możliwie najniższego stopnia?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "ile:",
+              "key": "2"
+            }
+          ],
+          "solution": "$x^4-1=(x-1)(x+1)(x^2+1)$. Czynnik $x^2+1$ jest nierozkładalny, więc czynniki liniowe są dwa."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż równanie. Podaj wszystkie rozwiązania rzeczywiste, oddzielone średnikiem.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$x^3-4x=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2",
+                "0",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "0; 2; -2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x(x-2)(x+2)=0$."
+        },
+        {
+          "q": "$x^4-9x^2=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-3",
+                "0",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 0; 3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3; -3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2(x-3)(x+3)=0$. Pierwiastek $0$ jest dwukrotny."
+        },
+        {
+          "q": "$x^3+x^2-4x-4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2",
+                "-1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "2; -1; -2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2(x+1)-4(x+1)=(x+1)(x-2)(x+2)$."
+        },
+        {
+          "q": "$x^3+8=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2"
+              ],
+              "tests": [
+                {
+                  "in": "-2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x+2)(x^2-2x+4)=0$. Trójmian ma $\\Delta=-12<0$, więc jedyny pierwiastek to $-2$."
+        },
+        {
+          "q": "$x^4+x^2=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "0"
+              ],
+              "tests": [
+                {
+                  "in": "0",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0; 1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2(x^2+1)=0$. Czynnik $x^2+1$ nie ma pierwiastków, więc jedyne rozwiązanie to $0$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Liczba $x_0$ jest pierwiastkiem $k$-krotnym wielomianu $W$, gdy $W(x)=(x-x_0)^k\\cdot Q(x)$, gdzie $Q(x_0)\\neq0$. Wielomian $W(x)=(x-2)^3(x+1)^2(x^2+1)$. Podaj zbiór pierwiastków.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "2; -1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1; 2; 1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Zerują go czynniki $x-2$ i $x+1$. Czynnik $x^2+1$ nie ma pierwiastków."
+        },
+        {
+          "q": "Dla $W(x)=(x-2)^3(x+1)^2(x^2+1)$ podaj krotność pierwiastka $2$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność:",
+              "key": "3"
+            }
+          ],
+          "solution": "Czynnik $(x-2)$ występuje w potędze $3$."
+        },
+        {
+          "q": "Dla $W(x)=(x-2)^3(x+1)^2(x^2+1)$ podaj stopień wielomianu $W$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "stopień:",
+              "key": "7"
+            }
+          ],
+          "solution": "$3+2+2=7$."
+        },
+        {
+          "q": "Który pierwiastek wielomianu $W(x)=(x-2)^3(x+1)^2(x^2+1)$ ma krotność parzystą?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "pierwiastek:",
+              "key": "-1"
+            }
+          ],
+          "solution": "Krotność $2$ ma pierwiastek $-1$."
+        }
+      ],
+      "label": "Pierwiastki i krotność"
+    },
+    {
+      "prompt": "Rozłóż wielomian na czynniki i podaj krotności jego pierwiastków.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$W(x)=x^4-6x^3+9x^2$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność pierwiastka $0$:",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "krotność pierwiastka $3$:",
+              "key": "2"
+            }
+          ],
+          "solution": "$x^2(x^2-6x+9)=x^2(x-3)^2$. Oba pierwiastki są dwukrotne."
+        },
+        {
+          "q": "$W(x)=x^3-3x^2+3x-1$ (wskazówka: wzór na $(a-b)^3$)",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność pierwiastka $1$:",
+              "key": "3"
+            }
+          ],
+          "solution": "$W(x)=(x-1)^3$, pierwiastek $1$ jest trzykrotny."
+        },
+        {
+          "q": "$W(x)=x^5-x^3$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność pierwiastka $0$:",
+              "key": "3"
+            },
+            {
+              "type": "num",
+              "label": "krotność pierwiastka $1$:",
+              "key": "1"
+            }
+          ],
+          "solution": "$x^3(x^2-1)=x^3(x-1)(x+1)$."
+        },
+        {
+          "q": "$W(x)=x^4-2x^2+1$",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność pierwiastka $1$:",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "krotność pierwiastka $-1$:",
+              "key": "2"
+            }
+          ],
+          "solution": "$(x^2-1)^2=(x-1)^2(x+1)^2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Na rysunku jest wykres wielomianu $W$ stopnia $3$ o współczynniku przy $x^3$ równym $1$. Wykres przechodzi przez punkty $(-2,0)$, $(1,0)$, $(0,2)$.<br><svg class='kt-fig' viewBox='0 0 211 336' role='img' aria-label='Wykres wielomianu W'><path class='g' d='M18.0 18.0V318.0M39.4 18.0V318.0M60.9 18.0V318.0M82.3 18.0V318.0M103.7 18.0V318.0M125.1 18.0V318.0M146.6 18.0V318.0M168.0 18.0V318.0M189.4 18.0V318.0M18.0 318.0H189.4M18.0 296.6H189.4M18.0 275.1H189.4M18.0 253.7H189.4M18.0 232.3H189.4M18.0 210.9H189.4M18.0 189.4H189.4M18.0 168.0H189.4M18.0 146.6H189.4M18.0 125.1H189.4M18.0 103.7H189.4M18.0 82.3H189.4M18.0 60.9H189.4M18.0 39.4H189.4M18.0 18.0H189.4'/><path class='ax' d='M18.0 210.9H201.4M201.4 210.9l-7 -3.5M201.4 210.9l-7 3.5M103.7 318.0V6.0M103.7 6.0l-3.5 7M103.7 6.0l3.5 7'/><text x='18.0' y='223.9' text-anchor='middle'>−4</text><text x='39.4' y='223.9' text-anchor='middle'>−3</text><text x='60.9' y='223.9' text-anchor='middle'>−2</text><text x='82.3' y='223.9' text-anchor='middle'>−1</text><text x='125.1' y='223.9' text-anchor='middle'>1</text><text x='146.6' y='223.9' text-anchor='middle'>2</text><text x='168.0' y='223.9' text-anchor='middle'>3</text><text x='189.4' y='223.9' text-anchor='middle'>4</text><text x='99.7' y='322.0' text-anchor='end'>−5</text><text x='99.7' y='300.6' text-anchor='end'>−4</text><text x='99.7' y='279.1' text-anchor='end'>−3</text><text x='99.7' y='257.7' text-anchor='end'>−2</text><text x='99.7' y='236.3' text-anchor='end'>−1</text><text x='99.7' y='193.4' text-anchor='end'>1</text><text x='99.7' y='172.0' text-anchor='end'>2</text><text x='99.7' y='150.6' text-anchor='end'>3</text><text x='99.7' y='129.1' text-anchor='end'>4</text><text x='99.7' y='107.7' text-anchor='end'>5</text><text x='99.7' y='86.3' text-anchor='end'>6</text><text x='99.7' y='64.9' text-anchor='end'>7</text><text x='99.7' y='43.4' text-anchor='end'>8</text><text x='99.7' y='22.0' text-anchor='end'>9</text><text x='99.7' y='223.9' text-anchor='end'>0</text><text x='201.4' y='203.9' text-anchor='end'>x</text><text x='110.7' y='12.0'>y</text><path class='c' d='M51.43 322.43L51.71 318.21L52.00 314.05L52.29 309.94L52.57 305.89L52.86 301.89L53.14 297.95L53.43 294.06L53.71 290.22L54.00 286.44L54.29 282.71L54.57 279.03L54.86 275.41L55.14 271.83L55.43 268.31L55.71 264.84L56.00 261.43L56.29 258.06L56.57 254.74L56.86 251.48L57.14 248.26L57.43 245.09L57.71 241.98L58.00 238.91L58.29 235.89L58.57 232.92L58.86 229.99L59.14 227.12L59.43 224.29L59.71 221.51L60.00 218.78L60.29 216.09L60.57 213.45L60.86 210.86L61.14 208.31L61.43 205.81L61.71 203.35L62.00 200.93L62.29 198.57L62.57 196.24L62.86 193.96L63.14 191.72L63.43 189.53L63.71 187.38L64.00 185.27L64.29 183.20L64.57 181.18L64.86 179.20L65.14 177.26L65.43 175.36L65.71 173.50L66.00 171.68L66.29 169.90L66.57 168.17L66.86 166.47L67.14 164.81L67.43 163.19L67.71 161.61L68.00 160.06L68.29 158.56L68.57 157.09L68.86 155.66L69.14 154.27L69.43 152.91L69.71 151.60L70.00 150.31L70.29 149.07L70.57 147.86L70.86 146.68L71.14 145.54L71.43 144.43L71.71 143.36L72.00 142.32L72.29 141.32L72.57 140.35L72.86 139.41L73.14 138.51L73.43 137.64L73.71 136.80L74.00 135.99L74.29 135.22L74.57 134.47L74.86 133.76L75.14 133.08L75.43 132.43L75.71 131.81L76.00 131.22L76.29 130.65L76.57 130.12L76.86 129.62L77.14 129.14L77.43 128.70L77.71 128.28L78.00 127.89L78.29 127.52L78.57 127.19L78.86 126.88L79.14 126.59L79.43 126.34L79.71 126.11L80.00 125.90L80.29 125.72L80.57 125.57L80.86 125.43L81.14 125.33L81.43 125.25L81.71 125.19L82.00 125.15L82.29 125.14L82.57 125.15L82.86 125.19L83.14 125.24L83.43 125.32L83.71 125.42L84.00 125.54L84.29 125.69L84.57 125.85L84.86 126.03L85.14 126.23L85.43 126.46L85.71 126.70L86.00 126.96L86.29 127.24L86.57 127.54L86.86 127.86L87.14 128.20L87.43 128.55L87.71 128.92L88.00 129.31L88.29 129.71L88.57 130.13L88.86 130.57L89.14 131.02L89.43 131.49L89.71 131.98L90.00 132.47L90.29 132.99L90.57 133.52L90.86 134.06L91.14 134.61L91.43 135.18L91.71 135.76L92.00 136.36L92.29 136.97L92.57 137.58L92.86 138.22L93.14 138.86L93.43 139.51L93.71 140.18L94.00 140.85L94.29 141.54L94.57 142.24L94.86 142.94L95.14 143.66L95.43 144.38L95.71 145.12L96.00 145.86L96.29 146.61L96.57 147.37L96.86 148.13L97.14 148.90L97.43 149.68L97.71 150.47L98.00 151.26L98.29 152.06L98.57 152.87L98.86 153.68L99.14 154.49L99.43 155.31L99.71 156.14L100.00 156.97L100.29 157.80L100.57 158.64L100.86 159.48L101.14 160.32L101.43 161.17L101.71 162.02L102.00 162.87L102.29 163.72L102.57 164.57L102.86 165.43L103.14 166.29L103.43 167.14L103.71 168.00L104.00 168.86L104.29 169.71L104.57 170.57L104.86 171.43L105.14 172.28L105.43 173.13L105.71 173.98L106.00 174.83L106.29 175.68L106.57 176.52L106.86 177.36L107.14 178.20L107.43 179.03L107.71 179.86L108.00 180.69L108.29 181.51L108.57 182.32L108.86 183.13L109.14 183.94L109.43 184.74L109.71 185.53L110.00 186.32L110.29 187.10L110.57 187.87L110.86 188.63L111.14 189.39L111.43 190.14L111.71 190.88L112.00 191.62L112.29 192.34L112.57 193.06L112.86 193.76L113.14 194.46L113.43 195.15L113.71 195.82L114.00 196.49L114.29 197.14L114.57 197.78L114.86 198.42L115.14 199.03L115.43 199.64L115.71 200.24L116.00 200.82L116.29 201.39L116.57 201.94L116.86 202.48L117.14 203.01L117.43 203.53L117.71 204.02L118.00 204.51L118.29 204.98L118.57 205.43L118.86 205.87L119.14 206.29L119.43 206.69L119.71 207.08L120.00 207.45L120.29 207.80L120.57 208.14L120.86 208.46L121.14 208.76L121.43 209.04L121.71 209.30L122.00 209.54L122.29 209.77L122.57 209.97L122.86 210.15L123.14 210.31L123.43 210.46L123.71 210.58L124.00 210.68L124.29 210.76L124.57 210.81L124.86 210.85L125.14 210.86L125.43 210.85L125.71 210.81L126.00 210.75L126.29 210.67L126.57 210.57L126.86 210.43L127.14 210.28L127.43 210.10L127.71 209.89L128.00 209.66L128.29 209.41L128.57 209.12L128.86 208.81L129.14 208.48L129.43 208.11L129.71 207.72L130.00 207.30L130.29 206.86L130.57 206.38L130.86 205.88L131.14 205.35L131.43 204.78L131.71 204.19L132.00 203.57L132.29 202.92L132.57 202.24L132.86 201.53L133.14 200.78L133.43 200.01L133.71 199.20L134.00 198.36L134.29 197.49L134.57 196.59L134.86 195.65L135.14 194.68L135.43 193.68L135.71 192.64L136.00 191.57L136.29 190.46L136.57 189.32L136.86 188.14L137.14 186.93L137.43 185.69L137.71 184.40L138.00 183.09L138.29 181.73L138.57 180.34L138.86 178.91L139.14 177.44L139.43 175.94L139.71 174.39L140.00 172.81L140.29 171.19L140.57 169.53L140.86 167.83L141.14 166.10L141.43 164.32L141.71 162.50L142.00 160.64L142.29 158.74L142.57 156.80L142.86 154.82L143.14 152.80L143.43 150.73L143.71 148.62L144.00 146.47L144.29 144.28L144.57 142.04L144.86 139.76L145.14 137.43L145.43 135.07L145.71 132.65L146.00 130.19L146.29 127.69L146.57 125.14L146.86 122.55L147.14 119.91L147.43 117.22L147.71 114.49L148.00 111.71L148.29 108.88L148.57 106.01L148.86 103.08L149.14 100.11L149.43 97.09L149.71 94.02L150.00 90.91L150.29 87.74L150.57 84.52L150.86 81.26L151.14 77.94L151.43 74.57L151.71 71.16L152.00 67.69L152.29 64.17L152.57 60.59L152.86 56.97L153.14 53.29L153.43 49.56L153.71 45.78L154.00 41.94L154.29 38.05L154.57 34.11L154.86 30.11L155.14 26.06L155.43 21.95L155.71 17.79L156.00 13.57'/><circle cx='60.9' cy='210.9' r='3.2' fill='currentColor'/><circle cx='125.1' cy='210.9' r='3.2' fill='currentColor'/><circle cx='103.7' cy='168.0' r='3.2' fill='currentColor'/></svg>",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj zbiór pierwiastków wielomianu $W$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2",
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "1; -2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres przecina oś $Ox$ w punkcie $-2$ i dotyka jej w punkcie $1$."
+        },
+        {
+          "q": "Podaj krotność pierwiastka $1$ (wykres dotyka osi i nie przechodzi na drugą stronę).",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność:",
+              "key": "2"
+            }
+          ],
+          "solution": "Wykres nie zmienia tu znaku, więc krotność jest parzysta. Stopień $W$ to $3$, a pierwiastek $-2$ jest jednokrotny, więc krotność $1$ to $2$."
+        },
+        {
+          "q": "Wiadomo, że $W(x)=(x+2)(x-1)^2$. Oblicz $W(3)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$W(3)=$",
+              "key": "20"
+            }
+          ],
+          "solution": "$5\\cdot4=20$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania trudniejsze",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wielomian $W(x)=x^3+ax^2+bx-6$ ma pierwiastki $1$ i $2$. Wyznacz $a$ i $b$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "-6"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "11"
+            }
+          ],
+          "solution": "$W(1)=a+b-5=0$, $W(2)=4a+2b+2=0$. Stąd $a+b=5$ i $2a+b=-1$, więc $a=-6$, $b=11$."
+        },
+        {
+          "q": "Dla tych $a$, $b$ wielomian ma jeszcze trzeci pierwiastek. Podaj go.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x_3 =$",
+              "key": "3"
+            }
+          ],
+          "solution": "$W(x)=x^3-6x^2+11x-6=(x-1)(x-2)(x-3)$. Można też podzielić przez $(x-1)(x-2)=x^2-3x+2$."
+        },
+        {
+          "q": "Podaj $W(0)$ i $W(4)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$W(0)=$",
+              "key": "-6"
+            },
+            {
+              "type": "num",
+              "label": "$W(4)=$",
+              "key": "6"
+            }
+          ],
+          "solution": "$W(0)=-6$. $W(4)=3\\cdot2\\cdot1=6$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wielomiany $P(x)=x^3+2x^2-5x-6$ i $Q(x)=(x+1)(x^2+ax+b)$ są równe. Wyznacz $a$ i $b$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-6"
+            }
+          ],
+          "solution": "$Q(x)=x^3+(a+1)x^2+(a+b)x+b$. Z wyrazu wolnego $b=-6$, z $x^2$: $a+1=2$, $a=1$. Sprawdzenie $x$: $a+b=-5$."
+        },
+        {
+          "q": "Rozwiąż równanie $x^2+x-6=0$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-3",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "2; -3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=25$, $x=\\frac{-1\\pm5}{2}$, czyli $-3$ i $2$."
+        },
+        {
+          "q": "Rozwiąż równanie $P(x)=0$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-3",
+                "-1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "2; -1; -3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$P(x)=(x+1)(x+3)(x-2)$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wielomian $W$ stopnia $3$ ma pierwiastki $-2$, $1$, $3$ i $W(0)=12$. Zapisz $W(x)=c\\,(x+2)(x-1)(x-3)$ i podaj $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$W(0)=c\\cdot2\\cdot(-1)\\cdot(-3)=6c=12$, więc $c=2$."
+        },
+        {
+          "q": "Podaj współczynniki $W(x)=2x^3+bx^2+cx+d$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-4"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "-10"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "12"
+            }
+          ],
+          "solution": "$(x+2)(x-1)(x-3)=(x+2)(x^2-4x+3)=x^3-2x^2-5x+6$. Po pomnożeniu przez $2$: $2x^3-4x^2-10x+12$."
+        },
+        {
+          "q": "Oblicz $W(4)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$W(4)=$",
+              "key": "36"
+            }
+          ],
+          "solution": "$2\\cdot6\\cdot3\\cdot1=36$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$W(x)=x^5-x^3-8x^2+8$. Zapisz $W(x)=(x^2-p)(x^3-q)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$p =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$q =$",
+              "key": "8"
+            }
+          ],
+          "solution": "$x^3(x^2-1)-8(x^2-1)=(x^2-1)(x^3-8)$."
+        },
+        {
+          "q": "Zapisz $W(x)=(x-1)(x+1)(x-2)(x^2+bx+c)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "2"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "4"
+            }
+          ],
+          "solution": "$x^3-8=(x-2)(x^2+2x+4)$, $x^2-1=(x-1)(x+1)$."
+        },
+        {
+          "q": "Podaj zbiór pierwiastków rzeczywistych wielomianu $W$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-1",
+                "1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "2; 1; -1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1; 1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Trójmian $x^2+2x+4$ ma $\\Delta=-12<0$, więc pierwiastki to $-1$, $1$, $2$."
+        },
+        {
+          "q": "Ile pierwiastków rzeczywistych ma $W$, licząc z krotnościami?",
+          "answers": [
+            {
+              "type": "num",
+              "label": "ile:",
+              "key": "3"
+            }
+          ],
+          "solution": "Każdy z trzech pierwiastków jest jednokrotny, więc łącznie $3$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $n^3-n$ jest podzielna przez $6$. Najpierw uzupełnij: $n^3-n=(n-a)\\,n\\,(n+b)$, $a>0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$a =$",
+              "key": "1"
+            },
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "1"
+            }
+          ],
+          "solution": "$n^3-n=n(n^2-1)=(n-1)n(n+1)$."
+        },
+        {
+          "q": "Dokończ dowód: uzasadnij podzielność przez $6$ i sprawdź swoje rozumowanie z rozwiązaniem.",
+          "answers": [
+            {
+              "type": "self"
+            }
+          ],
+          "solution": "$(n-1)n(n+1)$ to iloczyn trzech kolejnych liczb całkowitych. Wśród nich jest co najmniej jedna liczba parzysta, więc iloczyn dzieli się przez $2$. Dokładnie jedna z trzech kolejnych liczb dzieli się przez $3$, więc iloczyn dzieli się przez $3$. Liczby $2$ i $3$ są względnie pierwsze, więc iloczyn dzieli się przez $6$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dany jest wielomian $W(x)=x(x^2-6x+m)$. Dla $m=8$ podaj zbiór pierwiastków.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "0",
+                "2",
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "4; 2; 0",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2-6x+8=(x-2)(x-4)$."
+        },
+        {
+          "q": "Dla $m=0$ podaj krotność pierwiastka $0$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność:",
+              "key": "2"
+            }
+          ],
+          "solution": "$W(x)=x^2(x-6)$. Pierwiastek $0$ jest dwukrotny."
+        },
+        {
+          "q": "Dla $m=9$ podaj krotność pierwiastka $3$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "krotność:",
+              "key": "2"
+            }
+          ],
+          "solution": "$W(x)=x(x-3)^2$."
+        },
+        {
+          "q": "Podaj wszystkie wartości $m$, dla których $W$ ma dokładnie dwa różne pierwiastki rzeczywiste.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$m\\in$",
+              "key": [
+                "0",
+                "9"
+              ],
+              "tests": [
+                {
+                  "in": "9; 0",
+                  "expect": "ok"
+                },
+                {
+                  "in": "9",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dwa różne pierwiastki, gdy trójmian $x^2-6x+m$ ma pierwiastek $0$ ($m=0$, pierwiastki $0$, $6$) albo podwójny pierwiastek ($\\Delta=36-4m=0$, $m=9$, pierwiastki $0$, $3$)."
+        },
+        {
+          "q": "Dla jakich $m$ wielomian $W$ ma dokładnie trzy różne pierwiastki rzeczywiste?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$m\\in$",
+              "key": "(-inf;0)u(0;9)",
+              "tests": [
+                {
+                  "in": "(-inf;0)u(0;9)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;9)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Potrzeba $\\Delta>0$, czyli $m<9$, oraz $0$ nie może być pierwiastkiem trójmianu, czyli $m\\neq0$. Zatem $m\\in(-\\infty,0)\\cup(0,9)$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wielomian $W$ stopnia $3$ o współczynniku przy $x^3$ równym $1$ ma pierwiastek dwukrotny $1$ i $W(0)=-2$. Podaj trzeci pierwiastek.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$x_3 =$",
+              "key": "2"
+            }
+          ],
+          "solution": "$W(x)=(x-1)^2(x-r)$, $W(0)=-r=-2$, więc $r=2$."
+        },
+        {
+          "q": "Podaj współczynniki $W(x)=x^3+bx^2+cx+d$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-4"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "5"
+            },
+            {
+              "type": "num",
+              "label": "$d =$",
+              "key": "-2"
+            }
+          ],
+          "solution": "$(x^2-2x+1)(x-2)=x^3-4x^2+5x-2$."
+        },
+        {
+          "q": "Oblicz $W(3)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$W(3)=$",
+              "key": "4"
+            }
+          ],
+          "solution": "$(3-1)^2(3-2)=4$."
+        },
+        {
+          "q": "Podaj zbiór pierwiastków $W$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "2; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(x)=(x-1)^2(x-2)$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$W(x)=x^4-x^3-7x^2+x+6$. Oblicz $W(1)$ i $W(-1)$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$W(1)=$",
+              "key": "0"
+            },
+            {
+              "type": "num",
+              "label": "$W(-1)=$",
+              "key": "0"
+            }
+          ],
+          "solution": "$W(1)=1-1-7+1+6=0$, $W(-1)=1+1-7-1+6=0$."
+        },
+        {
+          "q": "Skoro $\\pm1$ są pierwiastkami, $W(x)=(x^2-1)(x^2+bx+c)$. Wyznacz $b$ i $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "label": "$b =$",
+              "key": "-1"
+            },
+            {
+              "type": "num",
+              "label": "$c =$",
+              "key": "-6"
+            }
+          ],
+          "solution": "$(x^2-1)(x^2+bx+c)=x^4+bx^3+(c-1)x^2-bx-c$. Stąd $b=-1$, $c-1=-7$, $c=-6$."
+        },
+        {
+          "q": "Podaj zbiór pierwiastków wielomianu $W$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2",
+                "-1",
+                "1",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "3; 1; -1; -2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1; 1; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2-x-6=(x-3)(x+2)$, więc pierwiastki to $-2$, $-1$, $1$, $3$."
+        }
+      ]
+    }
+  ]
+}

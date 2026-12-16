@@ -1,0 +1,1462 @@
+{
+ "id": "matura-wielomiany-4-parametr",
+ "track": "matura",
+ "series": "wielomiany",
+ "levels": [
+  "PR"
+ ],
+ "order": 4,
+ "kicker": "Matematyka · Wielomiany · część 4/4",
+ "title": "Parametr i powtórka maturalna",
+ "subtitle": "Równania z parametrem · zadania maturalne z całej serii",
+ "description": "Równania i nierówności wielomianowe z parametrem oraz powtórka maturalna z całej serii, od zadań zamkniętych po zadania złożone.",
+ "date": "2026-12-16",
+ "intro": "Pierwsza część karty to zadania z parametrem $m$ dla wielomianów, druga to powtórka maturalna z całej serii. Przy zadaniach z parametrem zawsze sprawdzaj, czy któryś pierwiastek nie pokrywa się z innym (liczymy go wtedy raz) i rozbijaj warunki na łatwe części: $\\Delta$, znak sumy i iloczynu pierwiastków trójmianu (wzory Viète'a dla trójmianu kwadratowego). W równaniach dwukwadratowych podstaw $t=x^2$ i pamiętaj, że $t\\ge0$. Odpowiedzi dla $m$ wpisuj jako przedziały, np. <code>(-inf; 0) u (0; 4)</code>, albo wszystkie liczby oprócz kilku: <code>R\\{-1; 2}</code>. Gdy odpowiedzią są pojedyncze wartości, wpisz je po średniku, np. <code>-2; 3</code>. Brak takich wartości: <code>brak</code>. W tekście zadań domknięty koniec przedziału zapisano jako $\\langle a, b\\rangle$. Dwa ostatnie zadania są złożone w stylu matury rozszerzonej, każdy podpunkt korzysta z poprzednich.",
+ "tasks": [
+  {
+   "label": "Zadania z parametrem",
+   "prompt": "Dane jest równanie $(x-1)(x^2+mx+4)=0$ z niewiadomą $x$. Wyznacz wszystkie wartości parametru $m$, dla których:",
+   "cols": 1,
+   "parts": [
+    {
+     "q": "równanie ma dokładnie trzy różne pierwiastki rzeczywiste",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-inf;-5)u(-5;-4)u(4;inf)",
+       "tests": [
+        {
+         "in": "(−∞, −5) ∪ (−5, −4) ∪ (4, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;-4)u(4;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastek $x=1$ jest zawsze. Trzy różne pierwiastki, gdy trójmian $x^2+mx+4$ ma dwa różne pierwiastki ($\\Delta=m^2-16>0$, czyli $m<-4$ lub $m>4$) i żaden z nich nie jest równy $1$. Dla $x=1$: $1+m+4=0$, $m=-5$. Odpowiedź: $m\\in(-\\infty,-5)\\cup(-5,-4)\\cup(4,+\\infty)$."
+    },
+    {
+     "q": "równanie ma dokładnie dwa różne pierwiastki rzeczywiste",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$m\\in$",
+       "key": [
+        "-5",
+        "-4",
+        "4"
+       ],
+       "tests": [
+        {
+         "in": "4; -4; -5",
+         "expect": "ok"
+        },
+        {
+         "in": "-4; 4",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dwa różne pierwiastki są w dwóch przypadkach. (1) Trójmian ma jeden pierwiastek podwójny: $\\Delta=0$, $m=\\pm4$. Pierwiastki to $x=2$ (dla $m=-4$) i $x=-2$ (dla $m=4$), oba różne od $1$, więc razem mamy dwa pierwiastki. (2) Trójmian ma dwa pierwiastki ($\\Delta>0$), z których jeden to $1$: $m=-5$, wtedy $x^2-5x+4=(x-1)(x-4)$, pierwiastki równania to $1$ i $4$. Odpowiedź: $m\\in\\{-5,-4,4\\}$."
+    },
+    {
+     "q": "równanie ma dokładnie jeden pierwiastek rzeczywisty",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-4;4)",
+       "tests": [
+        {
+         "in": "(−4, 4)",
+         "expect": "ok"
+        },
+        {
+         "in": "<-4;4>",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Jeden pierwiastek ($x=1$) jest wtedy, gdy trójmian nie ma pierwiastków: $\\Delta=m^2-16<0$, czyli $m\\in(-4,4)$. Dla $m=\\pm4$ trójmian ma pierwiastek $\\mp2$, więc końce nie należą do zbioru."
+    },
+    {
+     "q": "liczba $1$ jest dwukrotnym pierwiastkiem równania",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$m\\in$",
+       "key": "-5"
+      }
+     ],
+     "solution": "Dwukrotny pierwiastek $1$ oznacza, że $x=1$ jest pierwiastkiem trójmianu: $1+m+4=0$, $m=-5$. Wtedy równanie to $(x-1)^2(x-4)=0$."
+    }
+   ]
+  },
+  {
+   "prompt": "Dane jest równanie $x^3-(m+1)x^2+mx=0$ z niewiadomą $x$.",
+   "parts": [
+    {
+     "q": "Dla $m=3$ rozwiąż równanie.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "0",
+        "1",
+        "3"
+       ],
+       "tests": [
+        {
+         "in": "3; 0; 1",
+         "expect": "ok"
+        },
+        {
+         "in": "0; 3",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Wyłączamy $x$: $x\\bigl(x^2-(m+1)x+m\\bigr)=0$. Trójmian rozkłada się: $x^2-(m+1)x+m=(x-1)(x-m)$. Cały wielomian to $x(x-1)(x-m)$. Dla $m=3$ pierwiastki to $0,1,3$."
+    },
+    {
+     "q": "Dla jakich $m$ równanie ma dokładnie trzy różne pierwiastki?",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "R\\{0;1}",
+       "tests": [
+        {
+         "in": "(−∞, 0) ∪ (0, 1) ∪ (1, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "R\\{1}",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastki to $0$, $1$ i $m$. Są trzy różne, gdy $m\\ne0$ i $m\\ne1$: $m\\in\\mathbb{R}\\setminus\\{0,1\\}$."
+    },
+    {
+     "q": "Dla jakich $m$ równanie ma dokładnie dwa różne pierwiastki?",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$m\\in$",
+       "key": [
+        "0",
+        "1"
+       ],
+       "tests": [
+        {
+         "in": "1; 0",
+         "expect": "ok"
+        },
+        {
+         "in": "0",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dwa różne pierwiastki, gdy $m$ pokrywa się z $0$ albo z $1$: $m\\in\\{0,1\\}$."
+    },
+    {
+     "q": "Dla jakich $m$ równanie ma dokładnie jeden pierwiastek? (Gdy takich $m$ nie ma, wpisz <code>brak</code>.)",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$m\\in$",
+       "key": [],
+       "tests": [
+        {
+         "in": "brak",
+         "expect": "ok"
+        },
+        {
+         "in": "0",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Liczby $0$ i $1$ są pierwiastkami dla każdego $m$ i są różne, więc pierwiastków jest zawsze co najmniej dwa. Takich $m$ nie ma."
+    }
+   ]
+  },
+  {
+   "prompt": "Dane jest równanie $x^4+(m-2)x^2+m+1=0$ z niewiadomą $x$. Wyznacz wszystkie wartości parametru $m$, dla których:",
+   "parts": [
+    {
+     "q": "równanie ma dokładnie cztery różne pierwiastki rzeczywiste",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-1;0)",
+       "tests": [
+        {
+         "in": "(−1, 0)",
+         "expect": "ok"
+        },
+        {
+         "in": "<-1;0)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Podstawiamy $t=x^2$, $t\\ge0$: $t^2+(m-2)t+m+1=0$. Cztery różne pierwiastki $x$ to dwa różne dodatnie pierwiastki $t$. Warunki: $\\Delta=m(m-8)>0$, $t_1t_2=m+1>0$, $t_1+t_2=2-m>0$. Stąd $m<0$ lub $m>8$, oraz $m>-1$, oraz $m<2$. Część wspólna: $m\\in(-1,0)$."
+    },
+    {
+     "q": "równanie ma dokładnie trzy różne pierwiastki rzeczywiste",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$m\\in$",
+       "key": [
+        "-1"
+       ],
+       "tests": [
+        {
+         "in": "{-1}",
+         "expect": "ok"
+        },
+        {
+         "in": "0",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Trzy pierwiastki $x$: jedno $t$ równe $0$ (daje $x=0$) i drugie dodatnie (daje $\\pm\\sqrt t$). Iloczyn $t_1t_2=m+1=0$, czyli $m=-1$. Wtedy $t^2-3t=0$, $t=0$ lub $t=3>0$. Warunek spełnia $m=-1$."
+    },
+    {
+     "q": "równanie ma dokładnie dwa różne pierwiastki rzeczywiste",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-inf;-1)u{0}",
+       "tests": [
+        {
+         "in": "(−∞, −1) ∪ {0}",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;-1>u{0}",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dwa pierwiastki $x$ to dokładnie jedno dodatnie $t$. Możliwości: (1) $t$ o różnych znakach, $t_1t_2=m+1<0$, czyli $m<-1$ (wtedy $\\Delta>0$ automatycznie). (2) Jedno podwójne dodatnie $t$: $\\Delta=0$, $m=0$ lub $m=8$. Dla $m=0$: $t^2-2t+1=0$, $t=1>0$, dobrze. Dla $m=8$: $t=-3<0$, źle. (3) $t=0$ i druga ujemna: $m=-1$ daje $t=3$, więc nie. Odpowiedź: $m\\in(-\\infty,-1)\\cup\\{0\\}$."
+    },
+    {
+     "q": "równanie nie ma pierwiastków rzeczywistych",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(0;inf)",
+       "tests": [
+        {
+         "in": "(0, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(0;8)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Brak rozwiązań $x$, gdy równanie na $t$ nie ma pierwiastków dodatnich. (1) Brak pierwiastków $t$: $\\Delta<0$, $m\\in(0,8)$. (2) Pierwiastki są, ale oba ujemne (lub jeden podwójny ujemny): $\\Delta\\ge0$, $m+1>0$, $2-m<0$, czyli $m\\ge8$. Razem: $m\\in(0,8)\\cup\\langle8,+\\infty)=(0,+\\infty)$. Dla $m=0$ jest $x=\\pm1$, dla $m\\in(-1,0)$ i $m<-1$ pierwiastki są."
+    }
+   ]
+  },
+  {
+   "prompt": "Wielomian $W(x)=x^3+ax^2+bx-6$ jest podzielny przez $x^2+x-2$.",
+   "parts": [
+    {
+     "q": "Wyznacz $a$ i $b$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$a=$",
+       "key": "4"
+      },
+      {
+       "type": "num",
+       "label": "$b=$",
+       "key": "1"
+      }
+     ],
+     "solution": "Dzielność przez $x^2+x-2=(x-1)(x+2)$ oznacza $W(1)=0$ i $W(-2)=0$. $W(1)=a+b-5=0$, $W(-2)=4a-2b-14=0$. Z pierwszego $b=5-a$, więc $4a-10+2a-14=0$, $a=4$, $b=1$."
+    },
+    {
+     "q": "Oblicz resztę z dzielenia $W(x)$ przez $x-3$ dla wyznaczonych $a$, $b$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$r=$",
+       "key": "60"
+      }
+     ],
+     "solution": "$W(x)=x^3+4x^2+x-6$. Reszta to $W(3)=27+36+3-6=60$."
+    },
+    {
+     "q": "Rozwiąż równanie $W(x)=0$.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "-3",
+        "-2",
+        "1"
+       ],
+       "tests": [
+        {
+         "in": "1; -2; -3",
+         "expect": "ok"
+        },
+        {
+         "in": "-2; 1",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$W(x)=(x^2+x-2)(x+3)$, bo $x^3+4x^2+x-6$ podzielone przez $x^2+x-2$ daje $x+3$. Pierwiastki: $-3,-2,1$."
+    },
+    {
+     "q": "Iloraz dzielenia $W(x)$ przez $x^2+x-2$ ma postać $x+p$. Podaj $p$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$p=$",
+       "key": "3"
+      }
+     ],
+     "solution": "Z poprzedniego: iloraz to $x+3$."
+    }
+   ]
+  },
+  {
+   "prompt": "Dany jest wielomian $W(x)=x^3-(m+2)x^2+(2m+1)x-m$. Zauważ, że $W(1)=0$ dla każdego $m$.",
+   "parts": [
+    {
+     "q": "Dla $m=3$ podaj krotność pierwiastka $x=1$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "krotność:",
+       "key": "2"
+      }
+     ],
+     "solution": "$W(1)=1-(m+2)+2m+1-m=0$ dla każdego $m$. Dzielimy przez $x-1$: $W(x)=(x-1)\\bigl(x^2-(m+1)x+m\\bigr)=(x-1)^2(x-m)$. Dla $m=3$: $(x-1)^2(x-3)$, krotność $2$."
+    },
+    {
+     "q": "Dla jakiej wartości $m$ liczba $1$ jest pierwiastkiem trzykrotnym?",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$m\\in$",
+       "key": "1"
+      }
+     ],
+     "solution": "$W(x)=(x-1)^2(x-m)$. Trzykrotny pierwiastek $1$ wymaga $m=1$, wtedy $W(x)=(x-1)^3$."
+    },
+    {
+     "q": "Dla jakich $m$ równanie $W(x)=0$ ma dokładnie dwa różne pierwiastki?",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "R\\{1}",
+       "tests": [
+        {
+         "in": "(−∞, 1) ∪ (1, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(1;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Różne pierwiastki to $1$ i $m$. Są dwa, gdy $m\\ne1$: $m\\in\\mathbb{R}\\setminus\\{1\\}$."
+    },
+    {
+     "q": "Dla jakich $m$ suma kwadratów wszystkich różnych pierwiastków równania $W(x)=0$ jest równa $10$?",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$m\\in$",
+       "key": [
+        "-3",
+        "3"
+       ],
+       "tests": [
+        {
+         "in": "3; -3",
+         "expect": "ok"
+        },
+        {
+         "in": "3",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dwa różne pierwiastki ($m\\ne1$): $1^2+m^2=10$, $m^2=9$, $m=\\pm3$. Obie wartości są różne od $1$. Dla $m=1$ pierwiastek jest jeden i suma wynosi $1$, nie $10$."
+    }
+   ]
+  },
+  {
+   "prompt": "Wyznacz wszystkie wartości parametru $m$, dla których:",
+   "parts": [
+    {
+     "q": "nierówność $x^4+mx^2+9>0$ jest prawdziwa dla każdej liczby rzeczywistej $x$",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-6;inf)",
+       "tests": [
+        {
+         "in": "(−6, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "<-6;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Niech $t=x^2\\ge0$: $t^2+mt+9>0$ dla każdego $t\\ge0$. Dla $m\\ge0$ jest to oczywiste. Dla $m<0$ trójmian ma dodatnie pierwiastki, gdy $\\Delta\\ge0$, więc potrzeba $\\Delta=m^2-36<0$, $m>-6$. Dla $m=-6$: $(t-3)^2=0$ w $t=3$, nierówność ostra nie zachodzi. Razem $m\\in(-6,+\\infty)$."
+    },
+    {
+     "q": "nierówność $x^4+mx^2+9\\ge0$ jest prawdziwa dla każdej liczby rzeczywistej $x$",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "<-6;inf)",
+       "tests": [
+        {
+         "in": "⟨−6, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-6;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Jak wyżej, ale dla $m=-6$ mamy $(t-3)^2\\ge0$, zawsze prawda. Zatem $m\\in\\langle-6,+\\infty)$."
+    },
+    {
+     "q": "nierówność $x^4-4x^2+m>0$ jest prawdziwa dla każdej liczby rzeczywistej $x$",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(4;inf)",
+       "tests": [
+        {
+         "in": "(4, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "<4;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$t^2-4t+m>0$ dla $t\\ge0$. Najmniejsza wartość na $t\\ge0$ jest w wierzchołku $t=2$: $4-8+m=m-4$. Warunek $m-4>0$, $m>4$."
+    },
+    {
+     "q": "równanie $x^4+mx^2+9=0$ ma cztery różne pierwiastki rzeczywiste",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-inf;-6)",
+       "tests": [
+        {
+         "in": "(−∞, −6)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;-6>",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dwa różne dodatnie pierwiastki $t$: $\\Delta=m^2-36>0$, $t_1t_2=9>0$, $t_1+t_2=-m>0$. Stąd $m<-6$."
+    }
+   ]
+  },
+  {
+   "prompt": "Dane jest równanie $(x+1)(x^2-7x+m)=0$ z niewiadomą $x$.",
+   "parts": [
+    {
+     "q": "Dla $m=10$ rozwiąż równanie.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "-1",
+        "2",
+        "5"
+       ],
+       "tests": [
+        {
+         "in": "5; 2; -1",
+         "expect": "ok"
+        },
+        {
+         "in": "2; 5",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$x^2-7x+10=(x-2)(x-5)$. Pierwiastki: $-1,2,5$."
+    },
+    {
+     "q": "Dla jakich $m$ równanie ma trzy różne pierwiastki?",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-inf;-8)u(-8;49/4)",
+       "tests": [
+        {
+         "in": "(−∞, −8) ∪ (−8, 49/4)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;49/4)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Trójmian ma mieć dwa różne pierwiastki: $\\Delta=49-4m>0$, $m<\\tfrac{49}{4}$. Żaden nie może być równy $-1$: $1+7+m\\ne0$, $m\\ne-8$. Odpowiedź: $m\\in(-\\infty,-8)\\cup(-8,\\tfrac{49}{4})$."
+    },
+    {
+     "q": "Dla jakiego $m$ trzy różne pierwiastki równania tworzą (w pewnej kolejności) ciąg arytmetyczny?",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$m\\in$",
+       "key": "10"
+      }
+     ],
+     "solution": "Niech $r,s$ będą pierwiastkami trójmianu, $r+s=7$. Liczba $-1$ nie może być środkowa, bo wtedy $r+s=-2$. Niech środkowy będzie $r$: $2r=-1+s=-1+7-r$, $3r=6$, $r=2$, $s=5$. Iloczyn $m=rs=10$. Sprawdzenie: $-1,2,5$ to ciąg o różnicy $3$, a $m=10<\\tfrac{49}{4}$."
+    },
+    {
+     "q": "Dla $m$ z poprzedniego podpunktu oblicz sumę kwadratów pierwiastków równania.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "suma:",
+       "key": "30"
+      }
+     ],
+     "solution": "$(-1)^2+2^2+5^2=1+4+25=30$."
+    }
+   ]
+  },
+  {
+   "prompt": "Wielomian $W(x)=x^3+mx^2-5x+n$ przy dzieleniu przez $x-2$ daje resztę $6$, a przy dzieleniu przez $x+1$ daje resztę $3$.",
+   "parts": [
+    {
+     "q": "Wyznacz $m$ i $n$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$m=$",
+       "key": "3"
+      },
+      {
+       "type": "num",
+       "label": "$n=$",
+       "key": "-4"
+      }
+     ],
+     "solution": "$W(2)=8+4m-10+n=6$, czyli $4m+n=8$. $W(-1)=-1+m+5+n=3$, czyli $m+n=-1$. Odejmujemy: $3m=9$, $m=3$, $n=-4$. Sprawdzenie: $W(x)=x^3+3x^2-5x-4$, $W(2)=8+12-10-4=6$, $W(-1)=-1+3+5-4=3$."
+    },
+    {
+     "q": "Reszta z dzielenia $W(x)$ przez $(x-2)(x+1)$ ma postać $R(x)=px+q$. Podaj $p$ i $q$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$p=$",
+       "key": "1"
+      },
+      {
+       "type": "num",
+       "label": "$q=$",
+       "key": "4"
+      }
+     ],
+     "solution": "$W(x)=(x-2)(x+1)Q(x)+px+q$. Dla $x=2$: $2p+q=W(2)=6$. Dla $x=-1$: $-p+q=W(-1)=3$. Odejmujemy: $3p=3$, $p=1$, $q=4$."
+    },
+    {
+     "q": "Oblicz resztę z dzielenia $W(x)$ przez $x-1$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$r=$",
+       "key": "-5"
+      }
+     ],
+     "solution": "$W(1)=1+3-5-4=-5$."
+    }
+   ]
+  },
+  {
+   "prompt": "Wielomiany $W(x)=(x^2+mx-1)(x-2)$ i $P(x)=x^3-x^2+nx+2$ są równe.",
+   "parts": [
+    {
+     "q": "Wyznacz $m$ i $n$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$m=$",
+       "key": "1"
+      },
+      {
+       "type": "num",
+       "label": "$n=$",
+       "key": "-3"
+      }
+     ],
+     "solution": "$W(x)=(x^2+mx-1)(x-2)=x^3+(m-2)x^2-(2m+1)x+2$. Porównujemy współczynniki z $P(x)=x^3-x^2+nx+2$: $m-2=-1$, więc $m=1$; $n=-(2m+1)=-3$."
+    },
+    {
+     "q": "Dla wyznaczonych $m$ rozwiąż równanie $W(x)=0$.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "2",
+        "(-1+sqrt(5))/2",
+        "(-1-sqrt(5))/2"
+       ],
+       "tests": [
+        {
+         "in": "2; (−1−√5)/2; (−1+√5)/2",
+         "expect": "ok"
+        },
+        {
+         "in": "2",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$W(x)=(x^2+x-1)(x-2)$. Z czynnika $x-2$: $x=2$. Z $x^2+x-1=0$: $\\Delta=5$, $x=\\dfrac{-1\\pm\\sqrt5}{2}$."
+    },
+    {
+     "q": "Rozwiąż nierówność $W(x)\\ge0$.",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "<(-1-sqrt(5))/2;(-1+sqrt(5))/2>u<2;inf)",
+       "tests": [
+        {
+         "in": "⟨(−1−√5)/2, (−1+√5)/2⟩ ∪ ⟨2, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;(-1-sqrt(5))/2>u<(-1+sqrt(5))/2;2>",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastki jednokrotne: $\\tfrac{-1-\\sqrt5}{2}\\approx-1{,}62$, $\\tfrac{-1+\\sqrt5}{2}\\approx0{,}62$, $2$. Współczynnik przy $x^3$ jest dodatni, więc znak zmienia się na przemian, zaczynając od minusa z lewej: $W\\ge0$ na $\\langle\\tfrac{-1-\\sqrt5}{2},\\tfrac{-1+\\sqrt5}{2}\\rangle\\cup\\langle2,+\\infty)$."
+    }
+   ]
+  },
+  {
+   "prompt": "Dane jest równanie $(x+1)(x^2-2mx+m+2)=0$ z niewiadomą $x$. Wyznacz wszystkie wartości parametru $m$, dla których:",
+   "parts": [
+    {
+     "q": "równanie ma trzy różne pierwiastki, z których dokładnie dwa są dodatnie",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(2;inf)",
+       "tests": [
+        {
+         "in": "(2, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;-1)u(2;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastek $-1$ jest ujemny, więc oba pierwiastki trójmianu $x^2-2mx+m+2$ mają być różne i dodatnie. $\\Delta=4m^2-4m-8=4(m+1)(m-2)>0$: $m<-1$ lub $m>2$. $x_1+x_2=2m>0$. $x_1x_2=m+2>0$. Część wspólna: $m>2$. Wtedy pierwiastki są różne od $-1$ (są dodatnie), więc razem trzy różne."
+    },
+    {
+     "q": "równanie ma trzy różne pierwiastki ujemne",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "(-2;-1)",
+       "tests": [
+        {
+         "in": "(−2, −1)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-2;-1>",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Trójmian ma mieć dwa różne pierwiastki ujemne: $m<-1$ lub $m>2$, $2m<0$, $m+2>0$. Stąd $m\\in(-2,-1)$. Pierwiastek trójmianu równy $-1$ wymagałby $1+2m+m+2=0$, $m=-1$, a tego $m$ nie ma w zbiorze."
+    },
+    {
+     "q": "równanie ma dokładnie jeden pierwiastek",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "<-1;2)",
+       "tests": [
+        {
+         "in": "⟨−1, 2)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-1;2)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Jeden pierwiastek ($-1$), gdy trójmian nie ma pierwiastków ($\\Delta<0$, $m\\in(-1,2)$) albo ma tylko pierwiastek $-1$. Dla $m=-1$: $x^2+2x+1=(x+1)^2$, więc równanie to $(x+1)^3=0$, jedyny pierwiastek $-1$. Dla $m=2$: $\\Delta=0$, pierwiastek $2\\ne-1$, więc są dwa pierwiastki. Odpowiedź: $m\\in\\langle-1,2)$."
+    },
+    {
+     "q": "równanie ma dokładnie dwa różne pierwiastki",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "{2}",
+       "tests": [
+        {
+         "in": "{2}",
+         "expect": "ok"
+        },
+        {
+         "in": "{-1;2}",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dwa różne pierwiastki: (1) trójmian ma jeden pierwiastek podwójny różny od $-1$: $\\Delta=0$, $m=-1$ lub $m=2$. Dla $m=-1$ ten pierwiastek to $-1$, więc źle. Dla $m=2$ to $x=2\\ne-1$, dobrze. (2) Trójmian ma dwa pierwiastki, z czego jeden to $-1$: $m=-1$, ale wtedy $\\Delta=0$. Brak. Odpowiedź: $m=2$."
+    }
+   ]
+  },
+  {
+   "label": "Powtórka maturalna",
+   "parts": [
+    {
+     "q": "Wielomian $W(x)=(2x^2-3)(x^3+1)-2x^5$ jest stopnia:",
+     "answers": [
+      {
+       "type": "choice",
+       "options": [
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$"
+       ],
+       "key": 1
+      }
+     ],
+     "solution": "$W(x)=2x^5+2x^2-3x^3-3-2x^5=-3x^3+2x^2-3$. Składniki stopnia $5$ się skracają, stopień wynosi $3$."
+    }
+   ]
+  },
+  {
+   "prompt": "Wykonaj polecenia.",
+   "parts": [
+    {
+     "q": "Wykonaj działania: $W(x)=(x-2)^3+(x^2-2x+3)(x+1)$. Zapisz $W(x)=ax^3+bx^2+cx+d$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$a=$",
+       "key": "2"
+      },
+      {
+       "type": "num",
+       "label": "$b=$",
+       "key": "-7"
+      },
+      {
+       "type": "num",
+       "label": "$c=$",
+       "key": "13"
+      },
+      {
+       "type": "num",
+       "label": "$d=$",
+       "key": "-5"
+      }
+     ],
+     "solution": "$(x-2)^3=x^3-6x^2+12x-8$. $(x^2-2x+3)(x+1)=x^3-x^2+x+3$. Suma: $2x^3-7x^2+13x-5$."
+    },
+    {
+     "q": "Rozłóż na czynniki: $x^3-3x^2-4x+12=(x-p)(x-q)(x-r)$, gdzie $p<q<r$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$p=$",
+       "key": "-2"
+      },
+      {
+       "type": "num",
+       "label": "$q=$",
+       "key": "2"
+      },
+      {
+       "type": "num",
+       "label": "$r=$",
+       "key": "3"
+      }
+     ],
+     "solution": "Grupujemy: $x^2(x-3)-4(x-3)=(x-3)(x^2-4)=(x-3)(x-2)(x+2)$. Czyli $p=-2$, $q=2$, $r=3$."
+    },
+    {
+     "q": "Podziel $x^4-x^3+2x-3$ przez $x^2-x+1$. Iloraz: $x^2+bx+c$, reszta: $px+q$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$b=$",
+       "key": "0"
+      },
+      {
+       "type": "num",
+       "label": "$c=$",
+       "key": "-1"
+      },
+      {
+       "type": "num",
+       "label": "$p=$",
+       "key": "1"
+      },
+      {
+       "type": "num",
+       "label": "$q=$",
+       "key": "-2"
+      }
+     ],
+     "solution": "$x^4-x^3+2x-3=(x^2-x+1)(x^2-1)+(x-2)$. Sprawdzenie: $(x^2-1)(x^2-x+1)=x^4-x^3+x-1$, plus $x-2$ daje $x^4-x^3+2x-3$."
+    }
+   ]
+  },
+  {
+   "parts": [
+    {
+     "q": "Reszta z dzielenia wielomianu $W(x)=x^4-3x^3+2x-5$ przez dwumian $x-2$ jest równa:",
+     "answers": [
+      {
+       "type": "choice",
+       "options": [
+        "$31$",
+        "$-5$",
+        "$-9$",
+        "$7$"
+       ],
+       "key": 2
+      }
+     ],
+     "solution": "Z twierdzenia Bézouta reszta to $W(2)=16-24+4-5=-9$. Wartość $31$ to $W(-2)$."
+    }
+   ]
+  },
+  {
+   "prompt": "Pierwiastek wymierny wielomianu o współczynnikach całkowitych $\\tfrac{p}{q}$ spełnia: $p$ dzieli wyraz wolny, $q$ dzieli współczynnik przy najwyższej potędze.",
+   "parts": [
+    {
+     "q": "Rozwiąż równanie $2x^3-3x^2-11x+6=0$.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "-2",
+        "1/2",
+        "3"
+       ],
+       "tests": [
+        {
+         "in": "3; 1/2; -2",
+         "expect": "ok"
+        },
+        {
+         "in": "3; -2",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dzielniki wyrazu wolnego $6$ podzielone przez dzielniki $2$: próbujemy $x=3$: $54-27-33+6=0$. Dzielimy przez $x-3$: $2x^3-3x^2-11x+6=(x-3)(2x^2+3x-2)=(x-3)(2x-1)(x+2)$. Pierwiastki: $-2,\\tfrac12,3$."
+    },
+    {
+     "q": "Rozwiąż nierówność $2x^3-3x^2-11x+6\\ge0$.",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "<-2;1/2>u<3;inf)",
+       "tests": [
+        {
+         "in": "⟨−2, 1/2⟩ ∪ ⟨3, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;-2>u<1/2;3>",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastki jednokrotne $-2,\\tfrac12,3$, współczynnik przy $x^3$ dodatni. Znaki od prawej: $+$, $-$, $+$, $-$. Zatem $W\\ge0$ na $\\langle-2,\\tfrac12\\rangle\\cup\\langle3,+\\infty)$."
+    }
+   ]
+  },
+  {
+   "prompt": "Na rysunku przedstawiono fragment wykresu wielomianu $W$ stopnia trzeciego. Miejsca zerowe to $-1$, $0$ i $2$.<br><svg class='kt-fig' viewBox='0 0 176 336' role='img' aria-label='Wykres wielomianu W'><path class='g' d='M18.0 18.0V318.0M45.3 18.0V318.0M72.5 18.0V318.0M99.8 18.0V318.0M127.1 18.0V318.0M154.4 18.0V318.0M18.0 318.0H154.4M18.0 290.7H154.4M18.0 263.5H154.4M18.0 236.2H154.4M18.0 208.9H154.4M18.0 181.6H154.4M18.0 154.4H154.4M18.0 127.1H154.4M18.0 99.8H154.4M18.0 72.5H154.4M18.0 45.3H154.4M18.0 18.0H154.4'/><path class='ax' d='M18.0 236.2H166.4M166.4 236.2l-7 -3.5M166.4 236.2l-7 3.5M72.5 318.0V6.0M72.5 6.0l-3.5 7M72.5 6.0l3.5 7'/><text x='18.0' y='249.2' text-anchor='middle'>−2</text><text x='45.3' y='249.2' text-anchor='middle'>−1</text><text x='99.8' y='249.2' text-anchor='middle'>1</text><text x='127.1' y='249.2' text-anchor='middle'>2</text><text x='154.4' y='249.2' text-anchor='middle'>3</text><text x='68.5' y='322.0' text-anchor='end'>−3</text><text x='68.5' y='294.7' text-anchor='end'>−2</text><text x='68.5' y='267.5' text-anchor='end'>−1</text><text x='68.5' y='212.9' text-anchor='end'>1</text><text x='68.5' y='185.6' text-anchor='end'>2</text><text x='68.5' y='158.4' text-anchor='end'>3</text><text x='68.5' y='131.1' text-anchor='end'>4</text><text x='68.5' y='103.8' text-anchor='end'>5</text><text x='68.5' y='76.5' text-anchor='end'>6</text><text x='68.5' y='49.3' text-anchor='end'>7</text><text x='68.5' y='22.0' text-anchor='end'>8</text><text x='68.5' y='249.2' text-anchor='end'>0</text><text x='166.4' y='229.2' text-anchor='end'>x</text><text x='79.5' y='12.0'>y</text><path class='c' d='M29.66 323.90L29.86 322.15L30.07 320.43L30.27 318.72L30.48 317.03L30.68 315.36L30.89 313.70L31.09 312.06L31.30 310.44L31.50 308.83L31.70 307.25L31.91 305.67L32.11 304.12L32.32 302.58L32.52 301.06L32.73 299.56L32.93 298.07L33.14 296.60L33.34 295.14L33.55 293.70L33.75 292.28L33.95 290.87L34.16 289.48L34.36 288.11L34.57 286.75L34.77 285.41L34.98 284.08L35.18 282.77L35.39 281.48L35.59 280.20L35.80 278.93L36.00 277.68L36.20 276.45L36.41 275.23L36.61 274.03L36.82 272.84L37.02 271.67L37.23 270.51L37.43 269.37L37.64 268.24L37.84 267.13L38.05 266.03L38.25 264.95L38.45 263.88L38.66 262.83L38.86 261.79L39.07 260.76L39.27 259.75L39.48 258.76L39.68 257.77L39.89 256.81L40.09 255.85L40.30 254.91L40.50 253.99L40.70 253.08L40.91 252.18L41.11 251.29L41.32 250.42L41.52 249.57L41.73 248.72L41.93 247.89L42.14 247.08L42.34 246.27L42.55 245.48L42.75 244.70L42.95 243.94L43.16 243.19L43.36 242.45L43.57 241.73L43.77 241.02L43.98 240.32L44.18 239.63L44.39 238.96L44.59 238.30L44.80 237.65L45.00 237.01L45.20 236.39L45.41 235.78L45.61 235.18L45.82 234.59L46.02 234.01L46.23 233.45L46.43 232.90L46.64 232.36L46.84 231.83L47.05 231.32L47.25 230.81L47.45 230.32L47.66 229.84L47.86 229.37L48.07 228.91L48.27 228.47L48.48 228.03L48.68 227.61L48.89 227.19L49.09 226.79L49.30 226.40L49.50 226.02L49.70 225.65L49.91 225.29L50.11 224.94L50.32 224.61L50.52 224.28L50.73 223.96L50.93 223.66L51.14 223.36L51.34 223.08L51.55 222.80L51.75 222.54L51.95 222.28L52.16 222.04L52.36 221.80L52.57 221.58L52.77 221.36L52.98 221.16L53.18 220.96L53.39 220.78L53.59 220.60L53.80 220.43L54.00 220.28L54.20 220.13L54.41 219.99L54.61 219.86L54.82 219.74L55.02 219.63L55.23 219.53L55.43 219.43L55.64 219.35L55.84 219.27L56.05 219.20L56.25 219.15L56.45 219.09L56.66 219.05L56.86 219.02L57.07 219.00L57.27 218.98L57.48 218.97L57.68 218.97L57.89 218.98L58.09 218.99L58.30 219.02L58.50 219.05L58.70 219.09L58.91 219.14L59.11 219.19L59.32 219.25L59.52 219.32L59.73 219.40L59.93 219.49L60.14 219.58L60.34 219.68L60.55 219.79L60.75 219.90L60.95 220.02L61.16 220.15L61.36 220.28L61.57 220.42L61.77 220.57L61.98 220.73L62.18 220.89L62.39 221.06L62.59 221.23L62.80 221.41L63.00 221.60L63.20 221.80L63.41 222.00L63.61 222.20L63.82 222.41L64.02 222.63L64.23 222.86L64.43 223.09L64.64 223.32L64.84 223.56L65.05 223.81L65.25 224.06L65.45 224.32L65.66 224.59L65.86 224.86L66.07 225.13L66.27 225.41L66.48 225.70L66.68 225.99L66.89 226.28L67.09 226.58L67.30 226.89L67.50 227.20L67.70 227.51L67.91 227.83L68.11 228.16L68.32 228.48L68.52 228.82L68.73 229.15L68.93 229.50L69.14 229.84L69.34 230.19L69.55 230.55L69.75 230.91L69.95 231.27L70.16 231.64L70.36 232.01L70.57 232.38L70.77 232.76L70.98 233.14L71.18 233.53L71.39 233.91L71.59 234.31L71.80 234.70L72.00 235.10L72.20 235.50L72.41 235.91L72.61 236.32L72.82 236.73L73.02 237.14L73.23 237.56L73.43 237.98L73.64 238.41L73.84 238.83L74.05 239.26L74.25 239.69L74.45 240.12L74.66 240.56L74.86 241.00L75.07 241.44L75.27 241.88L75.48 242.33L75.68 242.77L75.89 243.22L76.09 243.67L76.30 244.13L76.50 244.58L76.70 245.04L76.91 245.50L77.11 245.96L77.32 246.42L77.52 246.88L77.73 247.34L77.93 247.81L78.14 248.27L78.34 248.74L78.55 249.21L78.75 249.68L78.95 250.15L79.16 250.62L79.36 251.10L79.57 251.57L79.77 252.04L79.98 252.52L80.18 252.99L80.39 253.47L80.59 253.95L80.80 254.42L81.00 254.90L81.20 255.38L81.41 255.85L81.61 256.33L81.82 256.81L82.02 257.29L82.23 257.76L82.43 258.24L82.64 258.72L82.84 259.19L83.05 259.67L83.25 260.14L83.45 260.62L83.66 261.09L83.86 261.57L84.07 262.04L84.27 262.51L84.48 262.98L84.68 263.45L84.89 263.92L85.09 264.39L85.30 264.86L85.50 265.32L85.70 265.79L85.91 266.25L86.11 266.71L86.32 267.17L86.52 267.63L86.73 268.09L86.93 268.54L87.14 268.99L87.34 269.44L87.55 269.89L87.75 270.34L87.95 270.79L88.16 271.23L88.36 271.67L88.57 272.11L88.77 272.55L88.98 272.98L89.18 273.41L89.39 273.84L89.59 274.27L89.80 274.69L90.00 275.11L90.20 275.53L90.41 275.95L90.61 276.36L90.82 276.77L91.02 277.17L91.23 277.58L91.43 277.98L91.64 278.37L91.84 278.77L92.05 279.16L92.25 279.54L92.45 279.92L92.66 280.30L92.86 280.68L93.07 281.05L93.27 281.42L93.48 281.78L93.68 282.14L93.89 282.50L94.09 282.85L94.30 283.19L94.50 283.54L94.70 283.88L94.91 284.21L95.11 284.54L95.32 284.86L95.52 285.19L95.73 285.50L95.93 285.81L96.14 286.12L96.34 286.42L96.55 286.72L96.75 287.01L96.95 287.29L97.16 287.57L97.36 287.85L97.57 288.12L97.77 288.39L97.98 288.65L98.18 288.90L98.39 289.15L98.59 289.39L98.80 289.63L99.00 289.86L99.20 290.09L99.41 290.31L99.61 290.52L99.82 290.73L100.02 290.93L100.23 291.12L100.43 291.31L100.64 291.50L100.84 291.67L101.05 291.84L101.25 292.00L101.45 292.16L101.66 292.31L101.86 292.45L102.07 292.59L102.27 292.72L102.48 292.84L102.68 292.96L102.89 293.07L103.09 293.17L103.30 293.26L103.50 293.35L103.70 293.43L103.91 293.50L104.11 293.56L104.32 293.62L104.52 293.67L104.73 293.71L104.93 293.74L105.14 293.77L105.34 293.79L105.55 293.80L105.75 293.80L105.95 293.79L106.16 293.78L106.36 293.75L106.57 293.72L106.77 293.68L106.98 293.63L107.18 293.58L107.39 293.51L107.59 293.44L107.80 293.36L108.00 293.26L108.20 293.16L108.41 293.05L108.61 292.93L108.82 292.81L109.02 292.67L109.23 292.52L109.43 292.37L109.64 292.20L109.84 292.03L110.05 291.85L110.25 291.65L110.45 291.45L110.66 291.24L110.86 291.01L111.07 290.78L111.27 290.54L111.48 290.29L111.68 290.02L111.89 289.75L112.09 289.47L112.30 289.18L112.50 288.87L112.70 288.56L112.91 288.23L113.11 287.90L113.32 287.55L113.52 287.20L113.73 286.83L113.93 286.45L114.14 286.06L114.34 285.67L114.55 285.25L114.75 284.83L114.95 284.40L115.16 283.96L115.36 283.50L115.57 283.03L115.77 282.55L115.98 282.07L116.18 281.56L116.39 281.05L116.59 280.53L116.80 279.99L117.00 279.44L117.20 278.88L117.41 278.31L117.61 277.72L117.82 277.13L118.02 276.52L118.23 275.90L118.43 275.26L118.64 274.62L118.84 273.96L119.05 273.29L119.25 272.60L119.45 271.91L119.66 271.20L119.86 270.48L120.07 269.74L120.27 268.99L120.48 268.23L120.68 267.46L120.89 266.67L121.09 265.87L121.30 265.06L121.50 264.23L121.70 263.39L121.91 262.54L122.11 261.67L122.32 260.79L122.52 259.89L122.73 258.98L122.93 258.06L123.14 257.13L123.34 256.17L123.55 255.21L123.75 254.23L123.95 253.24L124.16 252.23L124.36 251.21L124.57 250.17L124.77 249.12L124.98 248.06L125.18 246.98L125.39 245.88L125.59 244.77L125.80 243.65L126.00 242.51L126.20 241.36L126.41 240.19L126.61 239.00L126.82 237.80L127.02 236.59L127.23 235.36L127.43 234.12L127.64 232.85L127.84 231.58L128.05 230.29L128.25 228.98L128.45 227.66L128.66 226.32L128.86 224.96L129.07 223.59L129.27 222.20L129.48 220.80L129.68 219.38L129.89 217.95L130.09 216.50L130.30 215.03L130.50 213.54L130.70 212.04L130.91 210.53L131.11 208.99L131.32 207.44L131.52 205.87L131.73 204.29L131.93 202.69L132.14 201.07L132.34 199.43L132.55 197.78L132.75 196.11L132.95 194.43L133.16 192.72L133.36 191.00L133.57 189.26L133.77 187.50L133.98 185.73L134.18 183.94L134.39 182.13L134.59 180.30L134.80 178.46L135.00 176.59L135.20 174.71L135.41 172.81L135.61 170.90L135.82 168.96L136.02 167.01L136.23 165.03L136.43 163.04L136.64 161.04L136.84 159.01L137.05 156.96L137.25 154.90L137.45 152.81L137.66 150.71L137.86 148.59L138.07 146.45L138.27 144.29L138.48 142.11L138.68 139.91L138.89 137.70L139.09 135.46L139.30 133.20L139.50 130.93L139.70 128.63L139.91 126.32L140.11 123.98L140.32 121.63L140.52 119.26L140.73 116.86L140.93 114.45L141.14 112.02L141.34 109.56L141.55 107.09L141.75 104.60L141.95 102.08L142.16 99.55L142.36 96.99L142.57 94.42L142.77 91.82L142.98 89.20L143.18 86.57L143.39 83.91L143.59 81.23L143.80 78.53L144.00 75.81L144.20 73.07L144.41 70.30L144.61 67.52L144.82 64.71L145.02 61.89L145.23 59.04L145.43 56.17L145.64 53.28L145.84 50.37L146.05 47.43L146.25 44.48L146.45 41.50L146.66 38.50L146.86 35.48L147.07 32.43L147.27 29.37L147.48 26.28L147.68 23.17L147.89 20.04L148.09 16.88L148.30 13.70'/><circle cx='45.3' cy='236.2' r='3.2' fill='currentColor'/><circle cx='72.5' cy='236.2' r='3.2' fill='currentColor'/><circle cx='127.1' cy='236.2' r='3.2' fill='currentColor'/><circle cx='99.8' cy='290.7' r='3.2' fill='currentColor'/><text x='105.8' y='284.7'>A</text></svg>",
+   "parts": [
+    {
+     "q": "Rozwiąż nierówność $W(x)\\ge0$. Dla $x>3$ wykres dalej rośnie.",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "<-1;0>u<2;inf)",
+       "tests": [
+        {
+         "in": "⟨−1, 0⟩ ∪ ⟨2, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-1;0)u(2;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Z wykresu: miejsca zerowe to $-1,0,2$. Wykres leży na osi lub nad nią dla $x\\in\\langle-1,0\\rangle$ oraz $x\\ge2$."
+    },
+    {
+     "q": "Wzór wielomianu to $W(x)=a(x+1)x(x-2)$. Wyznacz $a$ (punkt $A=(1,-2)$ leży na wykresie).",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$a=$",
+       "key": "1"
+      }
+     ],
+     "solution": "$W(1)=a\\cdot2\\cdot1\\cdot(-1)=-2a=-2$, więc $a=1$."
+    }
+   ]
+  },
+  {
+   "parts": [
+    {
+     "q": "Liczba rozwiązań rzeczywistych równania $(x^2-x)(x^2+x+1)(x-1)=0$ jest równa:",
+     "answers": [
+      {
+       "type": "choice",
+       "options": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$"
+       ],
+       "key": 1
+      }
+     ],
+     "solution": "$x^2-x=x(x-1)$. Trójmian $x^2+x+1$ ma $\\Delta=-3<0$, nie daje pierwiastków. Równanie to $x(x-1)^2(x^2+x+1)=0$, pierwiastki $0$ i $1$. Liczba różnych rozwiązań to $2$ (pierwiastek $1$ liczymy raz)."
+    }
+   ]
+  },
+  {
+   "parts": [
+    {
+     "q": "Rozwiąż równanie $x^4-2x^3-7x^2+8x+12=0$.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "-2",
+        "-1",
+        "2",
+        "3"
+       ],
+       "tests": [
+        {
+         "in": "3; 2; -1; -2",
+         "expect": "ok"
+        },
+        {
+         "in": "-2; -1; 2",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dzielniki $12$: próbujemy $x=-1$: $1+2-7-8+12=0$. Dzielimy przez $x+1$: $x^3-3x^2-4x+12=(x-3)(x-2)(x+2)$ (grupowanie). Pierwiastki: $-2,-1,2,3$."
+    },
+    {
+     "q": "Rozwiąż nierówność $x^4-2x^3-7x^2+8x+12\\le0$.",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "<-2;-1>u<2;3>",
+       "tests": [
+        {
+         "in": "⟨−2, −1⟩ ∪ ⟨2, 3⟩",
+         "expect": "ok"
+        },
+        {
+         "in": "<-2;3>",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Cztery pierwiastki jednokrotne, współczynnik przy $x^4$ dodatni. Znaki od prawej: $+$, $-$, $+$, $-$, $+$. Wielomian jest niedodatni na $\\langle-2,-1\\rangle\\cup\\langle2,3\\rangle$."
+    }
+   ]
+  },
+  {
+   "parts": [
+    {
+     "q": "Zbiorem rozwiązań nierówności $(x-1)(x+2)^2(x-3)\\le0$ jest:",
+     "answers": [
+      {
+       "type": "choice",
+       "options": [
+        "$\\langle1,3\\rangle$",
+        "$\\langle1,3\\rangle\\cup\\{-2\\}$",
+        "$(-\\infty,-2\\rangle\\cup\\langle1,3\\rangle$",
+        "$(-\\infty,1\\rangle\\cup\\langle3,+\\infty)$"
+       ],
+       "key": 1
+      }
+     ],
+     "solution": "Pierwiastki: $1$, $3$ (jednokrotne) i $-2$ (dwukrotny, znak się nie zmienia). Znak: $+$ dla $x>3$, $-$ na $(1,3)$, $+$ na $(-\\infty,1)$ z zerem w $x=-2$. Nierówność niedodatnia: $\\langle1,3\\rangle$ oraz izolowany punkt $x=-2$."
+    }
+   ]
+  },
+  {
+   "parts": [
+    {
+     "q": "Rozwiąż równanie $x^4-5x^2+4=0$.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "-2",
+        "-1",
+        "1",
+        "2"
+       ],
+       "tests": [
+        {
+         "in": "2; 1; -1; -2",
+         "expect": "ok"
+        },
+        {
+         "in": "1; 2",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$t=x^2$: $t^2-5t+4=0$, $t=1$ lub $t=4$. Stąd $x=\\pm1$, $x=\\pm2$."
+    },
+    {
+     "q": "Rozwiąż nierówność $x^4-5x^2+4<0$.",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "(-2;-1)u(1;2)",
+       "tests": [
+        {
+         "in": "(−2, −1) ∪ (1, 2)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-2;2)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$(t-1)(t-4)<0$ dla $t\\in(1,4)$, czyli $1<x^2<4$, $1<|x|<2$. Zbiór: $(-2,-1)\\cup(1,2)$."
+    }
+   ]
+  },
+  {
+   "prompt": "Wykaż.",
+   "parts": [
+    {
+     "q": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $n^3+5n$ jest podzielna przez $6$.",
+     "answers": [
+      {
+       "type": "self"
+      }
+     ],
+     "solution": "$n^3+5n=n^3-n+6n=(n-1)n(n+1)+6n$. Iloczyn trzech kolejnych liczb całkowitych jest podzielny przez $2$ (jest wśród nich liczba parzysta) i przez $3$ (jedna z nich dzieli się przez $3$), więc przez $6$. Składnik $6n$ też jest podzielny przez $6$. Suma liczb podzielnych przez $6$ jest podzielna przez $6$."
+    },
+    {
+     "q": "Wykaż, że wielomian $W(x)=x^4-4x^3+6x^2-4x+2$ nie ma pierwiastków rzeczywistych.",
+     "answers": [
+      {
+       "type": "self"
+      }
+     ],
+     "solution": "$(x-1)^4=x^4-4x^3+6x^2-4x+1$, więc $W(x)=(x-1)^4+1\\ge1>0$ dla każdego $x$."
+    }
+   ]
+  },
+  {
+   "prompt": "Z kwadratowego arkusza blachy o boku $12$ cm wycięto w rogach cztery kwadraty o boku $x$ cm i zagięto brzegi, otrzymując pudełko bez pokrywki.",
+   "parts": [
+    {
+     "q": "Podaj dziedzinę funkcji $V$ (objętość pudełka jako funkcja $x$, w cm).",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "(0;6)",
+       "tests": [
+        {
+         "in": "(0, 6)",
+         "expect": "ok"
+        },
+        {
+         "in": "(0;12)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Bok podstawy to $12-2x>0$, więc $x<6$, a $x>0$. Dziedzina: $(0,6)$."
+    },
+    {
+     "q": "Objętość to $V(x)=x(12-2x)^2=ax^3+bx^2+cx$. Podaj $a$, $b$, $c$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$a=$",
+       "key": "4"
+      },
+      {
+       "type": "num",
+       "label": "$b=$",
+       "key": "-48"
+      },
+      {
+       "type": "num",
+       "label": "$c=$",
+       "key": "144"
+      }
+     ],
+     "solution": "$x(144-48x+4x^2)=4x^3-48x^2+144x$."
+    },
+    {
+     "q": "Dla jakiego $x$ objętość pudełka wynosi $128\\ \\text{cm}^3$?",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "2"
+       ],
+       "tests": [
+        {
+         "in": "2",
+         "expect": "ok"
+        },
+        {
+         "in": "2; 8",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$4x^3-48x^2+144x=128$, dzielimy przez $4$: $x^3-12x^2+36x-32=0$. Próba $x=2$: $8-48+72-32=0$. Dzielimy przez $x-2$: $(x-2)(x^2-10x+16)=(x-2)(x-2)(x-8)$. Pierwiastki $2$ i $8$, ale $8\\notin(0,6)$. Zostaje $x=2$."
+    },
+    {
+     "q": "Wykaż, że dla $x\\in(0,6)$ zachodzi $V(x)\\le128$. Wskazówka: rozważ $128-V(x)$.",
+     "answers": [
+      {
+       "type": "self"
+      }
+     ],
+     "solution": "Z poprzedniego: $V(x)-128=4(x-2)^2(x-8)$. Dla $x<6$ czynnik $x-8<0$, a $(x-2)^2\\ge0$. Zatem $V(x)-128\\le0$, czyli $V(x)\\le128$, z równością tylko dla $x=2$."
+    },
+    {
+     "q": "Jaka jest największa możliwa objętość pudełka?",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$V_{max}=$",
+       "key": "128",
+       "unit": "cm³"
+      }
+     ],
+     "solution": "Z poprzednich podpunktów: $V(x)\\le128$ i $V(2)=128$. Największa objętość to $128\\ \\text{cm}^3$."
+    }
+   ]
+  },
+  {
+   "prompt": "Wielomian $W(x)=x^3+ax^2+bx+24$ ma pierwiastek $x=2$, a przy dzieleniu przez $x-1$ daje resztę $12$.",
+   "parts": [
+    {
+     "q": "Wyznacz $a$ i $b$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$a=$",
+       "key": "-3"
+      },
+      {
+       "type": "num",
+       "label": "$b=$",
+       "key": "-10"
+      }
+     ],
+     "solution": "$W(2)=8+4a+2b+24=0$, czyli $2a+b=-16$. $W(1)=1+a+b+24=12$, czyli $a+b=-13$. Odejmujemy: $a=-3$, $b=-10$. $W(x)=x^3-3x^2-10x+24$."
+    },
+    {
+     "q": "Rozwiąż równanie $W(x)=0$.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "-3",
+        "2",
+        "4"
+       ],
+       "tests": [
+        {
+         "in": "4; 2; -3",
+         "expect": "ok"
+        },
+        {
+         "in": "2; 4",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dzielimy przez $x-2$: $W(x)=(x-2)(x^2-x-12)=(x-2)(x-4)(x+3)$. Pierwiastki: $-3,2,4$."
+    },
+    {
+     "q": "Rozwiąż nierówność $W(x)<0$.",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "(-inf;-3)u(2;4)",
+       "tests": [
+        {
+         "in": "(−∞, −3) ∪ (2, 4)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-3;2)u(4;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastki jednokrotne $-3,2,4$, współczynnik przy $x^3$ dodatni. Znaki od prawej: $+,-,+,-$. $W<0$ na $(-\\infty,-3)\\cup(2,4)$."
+    },
+    {
+     "q": "Reszta z dzielenia $W(x)$ przez $(x-1)(x-3)$ ma postać $R(x)=px+q$. Podaj $p$ i $q$.",
+     "answers": [
+      {
+       "type": "num",
+       "label": "$p=$",
+       "key": "-9"
+      },
+      {
+       "type": "num",
+       "label": "$q=$",
+       "key": "21"
+      }
+     ],
+     "solution": "$R(1)=W(1)=12$, $R(3)=W(3)=27-27-30+24=-6$. Układ: $p+q=12$, $3p+q=-6$. Stąd $2p=-18$, $p=-9$, $q=21$."
+    }
+   ]
+  },
+  {
+   "prompt": "Dany jest wielomian $W_m(x)=x^3-mx^2-4x+4m$, gdzie $m$ jest parametrem.",
+   "parts": [
+    {
+     "q": "Dla $m=3$ rozwiąż równanie $W_m(x)=0$.",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$x\\in$",
+       "key": [
+        "-2",
+        "2",
+        "3"
+       ],
+       "tests": [
+        {
+         "in": "3; 2; -2",
+         "expect": "ok"
+        },
+        {
+         "in": "2; 3",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "$W_m(x)=x^2(x-m)-4(x-m)=(x-m)(x^2-4)=(x-m)(x-2)(x+2)$. Dla $m=3$: pierwiastki $-2,2,3$."
+    },
+    {
+     "q": "Dla jakich $m$ równanie $W_m(x)=0$ ma dokładnie dwa różne pierwiastki?",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$m\\in$",
+       "key": [
+        "-2",
+        "2"
+       ],
+       "tests": [
+        {
+         "in": "2; -2",
+         "expect": "ok"
+        },
+        {
+         "in": "2",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastki to $-2,2,m$. Dwa różne, gdy $m\\in\\{-2,2\\}$."
+    },
+    {
+     "q": "Dla $m=3$ rozwiąż nierówność $W_m(x)\\ge0$.",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$x\\in$",
+       "key": "<-2;2>u<3;inf)",
+       "tests": [
+        {
+         "in": "⟨−2, 2⟩ ∪ ⟨3, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(-inf;-2>u<2;3>",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastki $-2,2,3$, współczynnik przy $x^3$ dodatni. Znaki od prawej: $+,-,+,-$. $W\\ge0$ na $\\langle-2,2\\rangle\\cup\\langle3,+\\infty)$."
+    },
+    {
+     "q": "Dla jakich $m$ zbiorem rozwiązań nierówności $W_m(x)\\ge0$ jest zbiór $\\langle-2,2\\rangle\\cup\\langle m,+\\infty)$?",
+     "answers": [
+      {
+       "type": "interval",
+       "label": "$m\\in$",
+       "key": "<2;inf)",
+       "tests": [
+        {
+         "in": "⟨2, +∞)",
+         "expect": "ok"
+        },
+        {
+         "in": "(2;inf)",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Dla $m>2$ pierwiastki w kolejności to $-2,2,m$ i rozwiązaniem jest $\\langle-2,2\\rangle\\cup\\langle m,+\\infty)$. Dla $m=2$ pierwiastek $2$ jest dwukrotny, $W_2(x)=(x-2)^2(x+2)\\ge0$ dla $x\\ge-2$, a $\\langle-2,2\\rangle\\cup\\langle2,+\\infty)=\\langle-2,+\\infty)$ to ten sam zbiór, więc $m=2$ też pasuje. Dla $m<2$ zbiór ma inną postać (np. $m<-2$: $\\langle m,-2\\rangle\\cup\\langle2,+\\infty)$, a dla $-2<m<2$: $\\langle-2,m\\rangle\\cup\\langle2,+\\infty)$). Odpowiedź: $m\\ge2$."
+    },
+    {
+     "q": "Dla jakich $m$ jeden z trzech pierwiastków jest średnią arytmetyczną dwóch pozostałych?",
+     "answers": [
+      {
+       "type": "set",
+       "label": "$m\\in$",
+       "key": [
+        "-6",
+        "0",
+        "6"
+       ],
+       "tests": [
+        {
+         "in": "6; 0; -6",
+         "expect": "ok"
+        },
+        {
+         "in": "0; 6",
+         "expect": "bad"
+        }
+       ]
+      }
+     ],
+     "solution": "Pierwiastki $-2,2,m$ (różne). (1) $m$ jest średnią $-2$ i $2$: $m=0$. (2) $2=\\tfrac{-2+m}{2}$: $m=6$. (3) $-2=\\tfrac{2+m}{2}$: $m=-6$. Odpowiedź: $m\\in\\{-6,0,6\\}$."
+    }
+   ]
+  }
+ ]
+}
