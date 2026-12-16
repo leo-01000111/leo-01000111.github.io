@@ -19,5 +19,12 @@
     "title": "Funkcja wymierna",
     "description": "Seria 4 kart (poziom rozszerzony): wyrażenia wymierne, funkcja a/x i jej przesunięcia, równania i nierówności wymierne, parametr i powtórka maturalna.",
     "parts": 4
+  },
+  "wielomiany": {
+    "track": "matura",
+    "order": 3,
+    "title": "Wielomiany",
+    "description": "Seria 4 kart (poziom rozszerzony): działania i rozkład na czynniki, dzielenie i twierdzenie Bézouta, równania i nierówności wielomianowe, parametr i powtórka maturalna.",
+    "parts": 4
   }
 }

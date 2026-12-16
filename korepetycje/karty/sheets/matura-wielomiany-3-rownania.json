@@ -1,0 +1,1965 @@
+{
+  "id": "matura-wielomiany-3-rownania",
+  "track": "matura",
+  "series": "wielomiany",
+  "levels": [
+    "PR"
+  ],
+  "order": 3,
+  "kicker": "Matematyka · Wielomiany · część 3/4",
+  "title": "Równania i nierówności wielomianowe",
+  "subtitle": "Rozkład na czynniki · wężyk · krotność pierwiastków · zadania z treścią",
+  "description": "Równania i nierówności wielomianowe: czynniki, schemat Hornera, równania dwukwadratowe, wężyk z krotnościami, wykresy i zadania z treścią o sześcianach.",
+  "date": "2026-12-16",
+  "intro": "Równanie wielomianowe rozwiązujemy tak: (1) przenieś wszystko na jedną stronę, (2) rozłóż na czynniki (wyłączanie, grupowanie, wzory, pierwiastek wymierny $\\frac pq$ z $p\\mid a_0$, $q\\mid a_n$ i schemat Hornera), (3) przyrównaj czynniki do zera. Nierówność: rozłóż, zaznacz pierwiastki na osi i narysuj wężyk od prawej strony, od znaku współczynnika przy najwyższej potędze. Przy pierwiastku <b>nieparzystej</b> krotności wężyk przechodzi na drugą stronę osi, przy <b>parzystej</b> odbija się. Przy $\\le$ i $\\ge$ dołącz pierwiastki, także te izolowane (np. $\\{1\\}$). Zbiór rozwiązań wpisuj jako przedziały, np. <code>(-inf; 2) u &lt;5; inf)</code>, pojedynczy punkt jako <code>{2}</code>, brak rozwiązań jako <code>brak</code>. Pierwiastki równania wpisuj po średnikach, np. <code>-2; 3</code>. W tekście zadań domknięty koniec przedziału zapisano jako $\\langle a,b\\rangle$.",
+  "tasks": [
+    {
+      "label": "Równania rozłożone i grupowanie",
+      "prompt": "Rozwiąż równanie.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$(x-1)(x+2)(x-5)=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1",
+                "-2",
+                "5"
+              ],
+              "tests": [
+                {
+                  "in": "5; -2; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1; -2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Iloczyn jest równy zero, gdy któryś czynnik jest zerem: $x=1$ lub $x=-2$ lub $x=5$."
+        },
+        {
+          "q": "$x(x-3)^2(x+4)=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "0",
+                "3",
+                "-4"
+              ],
+              "tests": [
+                {
+                  "in": "-4; 3; 0",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x=0$, $x=3$ (pierwiastek dwukrotny) lub $x=-4$. Pierwiastek dwukrotny wpisujemy raz."
+        },
+        {
+          "q": "$(2x-1)(x^2+9)(x+3)=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1/2",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 1/2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1/2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Czynnik $x^2+9$ nie jest zerem dla żadnego $x$. Zostaje $2x-1=0$, czyli $x=\\frac12$, oraz $x=-3$."
+        },
+        {
+          "q": "$x^3-9x=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "0",
+                "3",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 3; 0",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wyłączamy $x$ przed nawias: $x(x^2-9)=x(x-3)(x+3)=0$. Stąd $x=0$, $x=3$, $x=-3$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż równanie. Rozłóż lewą stronę na czynniki metodą grupowania wyrazów.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^3+2x^2-9x-18=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-2",
+                "3",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 3; -2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-2; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Grupujemy: $x^2(x+2)-9(x+2)=(x+2)(x^2-9)=(x+2)(x-3)(x+3)$. Pierwiastki: $-2$, $3$, $-3$."
+        },
+        {
+          "q": "$x^3-4x^2+x-4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "x = 4",
+                  "expect": "ok"
+                },
+                {
+                  "in": "99",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2(x-4)+(x-4)=(x-4)(x^2+1)$. Czynnik $x^2+1$ nie ma pierwiastków, więc tylko $x=4$."
+        },
+        {
+          "q": "$2x^3+x^2-8x-4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-1/2",
+                "2",
+                "-2"
+              ],
+              "tests": [
+                {
+                  "in": "-2; 2; -1/2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1/2; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2(2x+1)-4(2x+1)=(2x+1)(x^2-4)=(2x+1)(x-2)(x+2)$. Pierwiastki: $-\\frac12$, $2$, $-2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż równanie. Skorzystaj ze wzorów skróconego mnożenia lub wyłącz wspólny czynnik.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^4-16=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "-2"
+              ],
+              "tests": [
+                {
+                  "in": "-2; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^4-16=(x^2-4)(x^2+4)=(x-2)(x+2)(x^2+4)$. Czynnik $x^2+4$ nie ma pierwiastków. Zostaje $x=2$ lub $x=-2$."
+        },
+        {
+          "q": "$x^3-6x^2+9x=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "0",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "3; 0",
+                  "expect": "ok"
+                },
+                {
+                  "in": "0",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x(x^2-6x+9)=x(x-3)^2=0$, więc $x=0$ lub $x=3$."
+        },
+        {
+          "q": "$x^3-3x^2+3x-1=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "x = 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "99",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wzór $(a-b)^3=a^3-3a^2b+3ab^2-b^3$ daje $(x-1)^3=0$, czyli $x=1$ (pierwiastek trzykrotny)."
+        }
+      ]
+    },
+    {
+      "label": "Pierwiastki wymierne i schemat Hornera",
+      "parts": [
+        {
+          "q": "Które z liczb jest pierwiastkiem wielomianu $W(x)=x^3-2x^2-5x+6$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$2$",
+                "$1$",
+                "$-1$",
+                "$6$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "$W(1)=1-2-5+6=0$. Pozostałe: $W(2)=-4$, $W(-1)=8$, $W(6)=120$."
+        },
+        {
+          "q": "Liczba $2$ jest pierwiastkiem wielomianu $W(x)=x^3-3x^2+ax+2$. Oblicz $a$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "1",
+              "label": "$a=$"
+            }
+          ],
+          "solution": "$W(2)=8-12+2a+2=2a-2=0$, więc $a=1$."
+        },
+        {
+          "q": "Która liczba <b>nie może</b> być pierwiastkiem wymiernym wielomianu $W(x)=2x^3+5x^2-x-3$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$\\frac32$",
+                "$-\\frac12$",
+                "$\\frac23$",
+                "$-3$"
+              ],
+              "key": 2
+            }
+          ],
+          "solution": "Pierwiastek wymierny $\\frac pq$ (nieskracalny) ma $p$ będące dzielnikiem wyrazu wolnego $-3$, a $q$ dzielnikiem współczynnika $2$ przy $x^3$. Dozwolone: $p\\in\\{\\pm1,\\pm3\\}$, $q\\in\\{1,2\\}$. Liczba $\\frac23$ ma $p=2$, które nie dzieli $3$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż równanie. Znajdź pierwiastek całkowity wśród dzielników wyrazu wolnego, podziel wielomian schematem Hornera i rozwiąż resztę.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^3-6x^2+11x-6=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1",
+                "2",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "3; 2; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(1)=0$. Schemat Hornera dla $1$: $1,\\ -5,\\ 6,\\ 0$, czyli $W(x)=(x-1)(x^2-5x+6)=(x-1)(x-2)(x-3)$."
+        },
+        {
+          "q": "$x^3+2x^2-5x-6=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "-1",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; -1; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2; -1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dzielniki $-6$: $W(2)=8+8-10-6=0$. Horner: $1,\\ 4,\\ 3,\\ 0$. $W(x)=(x-2)(x^2+4x+3)=(x-2)(x+1)(x+3)$."
+        },
+        {
+          "q": "$2x^3-3x^2-11x+6=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "3",
+                "1/2",
+                "-2"
+              ],
+              "tests": [
+                {
+                  "in": "-2; 1/2; 3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3; 1/2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(3)=54-27-33+6=0$. Horner dla $3$: $2,\\ 3,\\ -2,\\ 0$. $W(x)=(x-3)(2x^2+3x-2)=(x-3)(2x-1)(x+2)$."
+        },
+        {
+          "q": "$x^3-3x^2+4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "-1",
+                "2"
+              ],
+              "tests": [
+                {
+                  "in": "2; -1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "-1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(-1)=-1-3+4=0$. Horner dla $-1$: $1,\\ -4,\\ 4,\\ 0$. $W(x)=(x+1)(x^2-4x+4)=(x+1)(x-2)^2$. Pierwiastki: $-1$ i $2$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż równanie. Podaj wszystkie pierwiastki rzeczywiste.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^3+x^2+x-3=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "x = 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "99",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(1)=0$. Horner: $1,\\ 2,\\ 3,\\ 0$. $W(x)=(x-1)(x^2+2x+3)$, a dla trójmianu $\\Delta=4-12<0$. Jedyny pierwiastek: $1$."
+        },
+        {
+          "q": "$x^4-5x^3+5x^2+5x-6=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1",
+                "-1",
+                "2",
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "3; 2; -1; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1; -1; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(1)=0$, Horner: $1,\\ -4,\\ 1,\\ 6,\\ 0$. Iloraz $x^3-4x^2+x+6$ ma pierwiastek $-1$, Horner: $1,\\ -5,\\ 6,\\ 0$. Zostaje $x^2-5x+6=(x-2)(x-3)$. Pierwiastki: $1,-1,2,3$."
+        },
+        {
+          "q": "$x^4-2x^3-3x^2+4x+4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "-1; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(2)=16-16-12+8+4=0$. Horner: $1,\\ 0,\\ -3,\\ -2,\\ 0$. Iloraz $x^3-3x-2$ ma pierwiastek $2$ (Horner: $1,\\ 2,\\ 1,\\ 0$) i $x^2+2x+1=(x+1)^2$. Stąd $W(x)=(x-2)^2(x+1)^2$."
+        },
+        {
+          "q": "$x^4-x^3-x^2-x-2=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "-1; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(2)=0$ i $W(-1)=0$. Dzielimy przez $(x-2)(x+1)=x^2-x-2$: iloraz $x^2+1$. Czynnik $x^2+1$ nie ma pierwiastków. Odpowiedź: $2$ i $-1$."
+        }
+      ]
+    },
+    {
+      "label": "Równania dwukwadratowe i podstawienia",
+      "prompt": "Rozwiąż równanie. Równanie dwukwadratowe: podstawiamy $t=x^2$, gdzie $t\\ge0$. Ujemne $t$ odrzucamy.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^4-5x^2+4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1",
+                "-1",
+                "2",
+                "-2"
+              ],
+              "tests": [
+                {
+                  "in": "-2; 2; -1; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1; -1; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$t=x^2\\ge0$: $t^2-5t+4=0$, $t=1$ lub $t=4$. Stąd $x=\\pm1$ lub $x=\\pm2$."
+        },
+        {
+          "q": "$x^4-13x^2+36=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "-2",
+                "3",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 3; -2; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2; -2; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$t^2-13t+36=0$, $\\Delta=169-144=25$, $t=4$ lub $t=9$. Stąd $x=\\pm2$ lub $x=\\pm3$."
+        },
+        {
+          "q": "$x^4+3x^2-4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1",
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "-1; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$t^2+3t-4=0$, $t=1$ lub $t=-4$. Odrzucamy $t=-4<0$. Zostaje $x^2=1$, czyli $x=\\pm1$."
+        },
+        {
+          "q": "$4x^4-17x^2+4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "-2",
+                "1/2",
+                "-1/2"
+              ],
+              "tests": [
+                {
+                  "in": "-1/2; 1/2; -2; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2; -2; 1/2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$4t^2-17t+4=0$, $\\Delta=289-64=225$, $t=\\frac{17\\pm15}{8}$, czyli $t=4$ lub $t=\\frac14$. Stąd $x=\\pm2$ lub $x=\\pm\\frac12$."
+        }
+      ]
+    },
+    {
+      "prompt": "Ile rozwiązań rzeczywistych ma równanie?",
+      "cols": 3,
+      "parts": [
+        {
+          "q": "$x^4-6x^2+9=0$",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2",
+              "label": "liczba rozwiązań:"
+            }
+          ],
+          "solution": "$(x^2-3)^2=0$, więc $x^2=3$, czyli $x=\\pm\\sqrt3$. Dwa rozwiązania."
+        },
+        {
+          "q": "$x^4-2x^2-8=0$",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2",
+              "label": "liczba rozwiązań:"
+            }
+          ],
+          "solution": "$t^2-2t-8=0$, $t=4$ lub $t=-2$. Odrzucamy $t=-2$. Zostaje $x^2=4$, dwa rozwiązania."
+        },
+        {
+          "q": "$x^6-7x^3-8=0$",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2",
+              "label": "liczba rozwiązań:"
+            }
+          ],
+          "solution": "$t=x^3$ (tu $t$ może być ujemne): $t^2-7t-8=0$, $t=8$ lub $t=-1$. Stąd $x=2$ lub $x=-1$. Dwa rozwiązania."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż równanie, stosując podstawienie.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$(x^2+x)^2-8(x^2+x)+12=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "1",
+                "-2",
+                "2",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 2; -2; 1",
+                  "expect": "ok"
+                },
+                {
+                  "in": "1; -2; 2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$t=x^2+x$: $t^2-8t+12=0$, $t=2$ lub $t=6$. Dla $t=2$: $x^2+x-2=0$, $x=1$ lub $x=-2$. Dla $t=6$: $x^2+x-6=0$, $x=2$ lub $x=-3$."
+        },
+        {
+          "q": "$(x^2-2x)^2-2(x^2-2x)-3=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "3",
+                "-1",
+                "1"
+              ],
+              "tests": [
+                {
+                  "in": "1; -1; 3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3; -1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$t=x^2-2x$: $t^2-2t-3=0$, $t=3$ lub $t=-1$. Dla $t=3$: $x^2-2x-3=0$, $x=3$ lub $x=-1$. Dla $t=-1$: $(x-1)^2=0$, $x=1$."
+        },
+        {
+          "q": "$(x-1)^4-5(x-1)^2+4=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "0",
+                "3",
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "-1; 3; 0; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2; 0; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$t=(x-1)^2\\ge0$: $t^2-5t+4=0$, $t=1$ lub $t=4$. Stąd $x-1=\\pm1$ lub $x-1=\\pm2$, czyli $x\\in\\{2,0,3,-1\\}$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż równanie z wartością bezwzględną.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$x^2-5|x|+6=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "-2",
+                "3",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 3; -2; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2; -2; 3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ponieważ $x^2=|x|^2$, podstawiamy $t=|x|\\ge0$: $t^2-5t+6=0$, $t=2$ lub $t=3$. Stąd $x=\\pm2$ lub $x=\\pm3$."
+        },
+        {
+          "q": "$x^2+|x|-12=0$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "3",
+                "-3"
+              ],
+              "tests": [
+                {
+                  "in": "-3; 3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$t=|x|\\ge0$: $t^2+t-12=0$, $t=3$ lub $t=-4$. Odrzucamy $t=-4$. Zostaje $|x|=3$, czyli $x=\\pm3$."
+        },
+        {
+          "q": "$|x^2-4|=3$",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "sqrt(7)",
+                "-sqrt(7)",
+                "1",
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "-1; 1; -sqrt(7); sqrt(7)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "sqrt(7); -sqrt(7); 1",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2-4=3$ lub $x^2-4=-3$. Pierwsze daje $x^2=7$, $x=\\pm\\sqrt7$. Drugie daje $x^2=1$, $x=\\pm1$."
+        }
+      ]
+    },
+    {
+      "prompt": "Równanie zwrotne (symetryczne) stopnia 4. Zadanie dodatkowe, dla chętnych.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Dzielimy obie strony równania $2x^4-x^3-6x^2-x+2=0$ przez $x^2$ (to wolno, bo $x=0$ nie jest pierwiastkiem) i podstawiamy $t=x+\\frac1x$. Wtedy $x^2+\\frac1{x^2}=t^2-2$ i równanie ma postać $2t^2+bt+c=0$. Podaj $b$ i $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "-1",
+              "label": "$b=$"
+            },
+            {
+              "type": "num",
+              "key": "-10",
+              "label": "$c=$"
+            }
+          ],
+          "solution": "$2x^2-x-6-\\frac1x+\\frac2{x^2}=2\\left(x^2+\\frac1{x^2}\\right)-\\left(x+\\frac1x\\right)-6=2(t^2-2)-t-6=2t^2-t-10$. Stąd $b=-1$, $c=-10$."
+        },
+        {
+          "q": "Rozwiąż równanie $2t^2-t-10=0$ (niewiadoma $t$).",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$t\\in$",
+              "key": [
+                "5/2",
+                "-2"
+              ],
+              "tests": [
+                {
+                  "in": "-2; 5/2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "5/2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\Delta=1+80=81$, $t=\\frac{1\\pm9}{4}$, czyli $t=\\frac52$ lub $t=-2$."
+        },
+        {
+          "q": "Rozwiąż równanie $2x^4-x^3-6x^2-x+2=0$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "2",
+                "1/2",
+                "-1"
+              ],
+              "tests": [
+                {
+                  "in": "-1; 1/2; 2",
+                  "expect": "ok"
+                },
+                {
+                  "in": "2; 1/2",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x+\\frac1x=\\frac52$ daje $2x^2-5x+2=0$, $x=2$ lub $x=\\frac12$. $x+\\frac1x=-2$ daje $(x+1)^2=0$, $x=-1$."
+        }
+      ]
+    },
+    {
+      "label": "Nierówności wielomianowe: wężyk",
+      "prompt": "Rozwiąż nierówność. Zbiór rozwiązań zapisz w postaci przedziałów. Wężyk: znaki zaczynamy od prawej strony, od znaku współczynnika przy najwyższej potędze.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$(x+1)(x-2)(x-4)>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-1;2)u(4;inf)",
+              "tests": [
+                {
+                  "in": "(-1, 2) ∪ (4, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;2)u(4;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pierwiastki $-1,2,4$, współczynnik przy $x^3$ dodatni, więc wężyk zaczyna się od prawej strony od góry: $+$ dla $x>4$, $-$ na $(2,4)$, $+$ na $(-1,2)$, $-$ dla $x<-1$. Szukamy $>0$: $(-1,2)\\cup(4,+\\infty)$."
+        },
+        {
+          "q": "$(x+3)(x-1)(x-5)\\le0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-3>u<1;5>",
+              "tests": [
+                {
+                  "in": "(-∞, -3⟩ ∪ ⟨1, 5⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-3)u<1;5>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Znaki od prawej: $+,-,+,-$. Szukamy $\\le0$, więc bierzemy obszary pod osią razem z pierwiastkami: $(-\\infty,-3\\rangle\\cup\\langle1,5\\rangle$."
+        },
+        {
+          "q": "$x(x-2)(x+3)(x-4)<0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-3;0)u(2;4)",
+              "tests": [
+                {
+                  "in": "(-3, 0) ∪ (2, 4)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-3;0)u(2;4)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Stopień $4$, współczynnik dodatni: od prawej $+,-,+,-,+$ (pierwiastki $4,2,0,-3$). Ujemne na $(2,4)$ i $(-3,0)$."
+        },
+        {
+          "q": "$(1-x)(x+2)(x-3)>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-2)u(1;3)",
+              "tests": [
+                {
+                  "in": "(-∞, -2) ∪ (1, 3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2>u(1;3)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$1-x=-(x-1)$, więc $-(x-1)(x+2)(x-3)>0 \\iff (x-1)(x+2)(x-3)<0$. Wężyk dla $(x-1)(x+2)(x-3)$ od prawej: $+,-,+,-$ (pierwiastki $3,1,-2$). Ujemne na $(1,3)$ i $(-\\infty,-2)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż nierówność. Zbiór rozwiązań zapisz w postaci przedziałów. Pamiętaj: przy pierwiastku parzystej krotności wężyk się odbija.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$(x-1)^2(x+2)>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-2;1)u(1;inf)",
+              "tests": [
+                {
+                  "in": "(-2, 1) ∪ (1, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;1)u(1;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pierwiastek $1$ jest dwukrotny, więc wężyk odbija się od osi i znak się nie zmienia: $+$ dla $x>1$, $+$ na $(-2,1)$, $-$ dla $x<-2$. W punkcie $1$ wielomian jest zerem, więc go wyłączamy: $(-2,1)\\cup(1,+\\infty)$."
+        },
+        {
+          "q": "$(x-1)^2(x+2)\\le0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-2>u{1}",
+              "tests": [
+                {
+                  "in": "(-∞, -2⟩ ∪ {1}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2)u{1}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ujemne dla $x<-2$, zero dla $x=-2$ i $x=1$. Zbiór: $(-\\infty,-2\\rangle\\cup\\{1\\}$. Punkt $1$ jest izolowany."
+        },
+        {
+          "q": "$x^2(x-3)(x+1)\\ge0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-1>u{0}u<3;inf)",
+              "tests": [
+                {
+                  "in": "(-∞, -1⟩ ∪ {0} ∪ ⟨3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1)u{0}u<3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pierwiastki: $3$, $0$ (dwukrotny), $-1$. Od prawej: $+$ dla $x>3$, $-$ na $(0,3)$, $-$ na $(-1,0)$ (odbicie w $0$), $+$ dla $x<-1$. Do tego pierwiastek $0$: $(-\\infty,-1\\rangle\\cup\\{0\\}\\cup\\langle3,+\\infty)$."
+        },
+        {
+          "q": "$(x-2)^3(x+1)^2<0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-1)u(-1;2)",
+              "tests": [
+                {
+                  "in": "(-∞, -1) ∪ (-1, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1>u(-1;2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pierwiastek $2$ jest trzykrotny (nieparzysta krotność, znak się zmienia), pierwiastek $-1$ dwukrotny (znak się nie zmienia). Od prawej: $+$ dla $x>2$, $-$ na $(-1,2)$ i $-$ dla $x<-1$. Wyłączamy $x=-1$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podaj krotność pierwiastka $2$ wielomianu $W(x)=(x-2)^2(x+1)^3(x-3)$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2"
+            }
+          ],
+          "solution": "Czynnik $(x-2)$ występuje w drugiej potędze."
+        },
+        {
+          "q": "Podaj krotność pierwiastka $-1$ tego samego wielomianu.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3"
+            }
+          ],
+          "solution": "Czynnik $(x+1)$ występuje w trzeciej potędze."
+        },
+        {
+          "q": "W ilu punktach wykres $W$ przecina oś $x$ (zmienia znak)?",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2"
+            }
+          ],
+          "solution": "Znak zmienia się tylko przy pierwiastkach nieparzystej krotności: $-1$ (trzykrotny) i $3$ (jednokrotny). Przy $2$ wykres tylko dotyka osi."
+        }
+      ]
+    },
+    {
+      "label": "Nierówności: najpierw rozłóż na czynniki",
+      "prompt": "Rozwiąż nierówność. Zbiór rozwiązań zapisz w postaci przedziałów.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^3-4x\\ge0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "<-2;0>u<2;inf)",
+              "tests": [
+                {
+                  "in": "⟨-2, 0⟩ ∪ ⟨2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-2;0>u<2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x(x-2)(x+2)\\ge0$. Od prawej: $+,-,+,-$ (pierwiastki $2,0,-2$). Wynik: $\\langle-2,0\\rangle\\cup\\langle2,+\\infty)$."
+        },
+        {
+          "q": "$x^3+x^2-6x<0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-3)u(0;2)",
+              "tests": [
+                {
+                  "in": "(-∞, -3) ∪ (0, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-3>u(0;2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x(x^2+x-6)=x(x+3)(x-2)<0$. Od prawej: $+,-,+,-$. Wynik: $(-\\infty,-3)\\cup(0,2)$."
+        },
+        {
+          "q": "$x^3-3x^2-x+3>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-1;1)u(3;inf)",
+              "tests": [
+                {
+                  "in": "(-1, 1) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-1;1)u(3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Grupujemy: $x^2(x-3)-(x-3)=(x-3)(x-1)(x+1)>0$. Wynik: $(-1,1)\\cup(3,+\\infty)$."
+        },
+        {
+          "q": "$x^3-2x^2-5x+6>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-2;1)u(3;inf)",
+              "tests": [
+                {
+                  "in": "(-2, 1) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;1)u(3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$W(1)=0$, Horner: $1,\\ -1,\\ -6,\\ 0$. $W(x)=(x-1)(x^2-x-6)=(x-1)(x-3)(x+2)>0$. Wynik: $(-2,1)\\cup(3,+\\infty)$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż nierówność. Zbiór rozwiązań zapisz w postaci przedziałów. Sprawdź, czy któryś czynnik kwadratowy ma pierwiastki.",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$(x^2+x+1)(x-2)>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(2;inf)",
+              "tests": [
+                {
+                  "in": "(2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $x^2+x+1$: $\\Delta=1-4<0$ i ramiona w górę, więc ten czynnik jest zawsze dodatni. Nierówność sprowadza się do $x-2>0$."
+        },
+        {
+          "q": "$(x^2+4)(x+1)(x-3)\\le0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "<-1;3>",
+              "tests": [
+                {
+                  "in": "⟨-1, 3⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-1;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2+4>0$ zawsze, więc zostaje $(x+1)(x-3)\\le0$, czyli $x\\in\\langle-1,3\\rangle$."
+        },
+        {
+          "q": "$x^3-8<0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;2)",
+              "tests": [
+                {
+                  "in": "(-∞, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;2>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^3-8=(x-2)(x^2+2x+4)$, a $\\Delta=4-16<0$, więc $x^2+2x+4>0$. Zostaje $x-2<0$."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż nierówność. Zbiór rozwiązań zapisz w postaci przedziałów.",
+      "cols": 2,
+      "parts": [
+        {
+          "q": "$x^4-5x^2+4<0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-2;-1)u(1;2)",
+              "tests": [
+                {
+                  "in": "(-2, -1) ∪ (1, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;-1)u(1;2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x^2-1)(x^2-4)=(x-1)(x+1)(x-2)(x+2)<0$. Pierwiastki $-2,-1,1,2$, od prawej $+,-,+,-,+$. Ujemne na $(1,2)$ i $(-2,-1)$."
+        },
+        {
+          "q": "$x^4-5x^2+4\\ge0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-2>u<-1;1>u<2;inf)",
+              "tests": [
+                {
+                  "in": "(-∞, -2⟩ ∪ ⟨-1, 1⟩ ∪ ⟨2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2)u<-1;1>u<2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Z poprzedniego wężyka: $+$ dla $x>2$, $+$ na $(-1,1)$, $+$ dla $x<-2$, razem z pierwiastkami."
+        },
+        {
+          "q": "$x^4+x^2-6>0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-sqrt(2))u(sqrt(2);inf)",
+              "tests": [
+                {
+                  "in": "(-∞, -√2) ∪ (√2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-sqrt(2)>u(sqrt(2);inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x^2+3)(x^2-2)>0$. Pierwszy czynnik jest dodatni, więc $x^2>2$, czyli $|x|>\\sqrt2$."
+        },
+        {
+          "q": "$x^4+3x^2+2\\le0$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "brak",
+              "tests": [
+                {
+                  "in": "∅",
+                  "expect": "ok"
+                },
+                {
+                  "in": "R",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^4+3x^2+2=(x^2+1)(x^2+2)>0$ dla każdego $x$. Brak rozwiązań."
+        }
+      ]
+    },
+    {
+      "prompt": "Rozwiąż układ nierówności (lub odpowiedz na pytanie).",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "$\\begin{cases}(x+2)(x-1)(x-3)>0\\\\ x^2-4\\le0\\end{cases}$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-2;1)",
+              "tests": [
+                {
+                  "in": "(-2, 1)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;1)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pierwsza: $(-2,1)\\cup(3,+\\infty)$. Druga: $\\langle-2,2\\rangle$. Część wspólna: $(-2,1)$."
+        },
+        {
+          "q": "$\\begin{cases}x(x-2)(x+3)\\ge0\\\\ x^2>1\\end{cases}$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "<-3;-1)u<2;inf)",
+              "tests": [
+                {
+                  "in": "⟨-3, -1) ∪ ⟨2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-3;-1)u<2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pierwsza: $\\langle-3,0\\rangle\\cup\\langle2,+\\infty)$. Druga: $(-\\infty,-1)\\cup(1,+\\infty)$. Część wspólna: $\\langle-3,-1)\\cup\\langle2,+\\infty)$."
+        },
+        {
+          "q": "Ile liczb całkowitych spełnia nierówność $x(x-2)(x+3)(x-5)<0$?",
+          "answers": [
+            {
+              "type": "num",
+              "key": "4",
+              "label": "liczba:"
+            }
+          ],
+          "solution": "Pierwiastki $-3,0,2,5$, od prawej $+,-,+,-,+$. Ujemne na $(2,5)$ i $(-3,0)$. Całkowite: $3,4$ oraz $-2,-1$, razem $4$."
+        }
+      ]
+    },
+    {
+      "label": "Wykres i znak wielomianu",
+      "prompt": "Na rysunku jest wykres wielomianu $W$ stopnia trzeciego, z miejscami zerowymi $-2$, $1$ i $3$. <svg class='kt-fig' viewBox='0 0 215 336' role='img' aria-label='Wykres wielomianu W'><path class='g' d='M18.0 18.0V318.0M43.0 18.0V318.0M68.0 18.0V318.0M93.0 18.0V318.0M118.0 18.0V318.0M143.0 18.0V318.0M168.0 18.0V318.0M193.0 18.0V318.0M18.0 318.0H193.0M18.0 293.0H193.0M18.0 268.0H193.0M18.0 243.0H193.0M18.0 218.0H193.0M18.0 193.0H193.0M18.0 168.0H193.0M18.0 143.0H193.0M18.0 118.0H193.0M18.0 93.0H193.0M18.0 68.0H193.0M18.0 43.0H193.0M18.0 18.0H193.0'/><path class='ax' d='M18.0 168.0H205.0M205.0 168.0l-7 -3.5M205.0 168.0l-7 3.5M93.0 318.0V6.0M93.0 6.0l-3.5 7M93.0 6.0l3.5 7'/><text x='18.0' y='181.0' text-anchor='middle'>−3</text><text x='43.0' y='181.0' text-anchor='middle'>−2</text><text x='68.0' y='181.0' text-anchor='middle'>−1</text><text x='118.0' y='181.0' text-anchor='middle'>1</text><text x='143.0' y='181.0' text-anchor='middle'>2</text><text x='168.0' y='181.0' text-anchor='middle'>3</text><text x='193.0' y='181.0' text-anchor='middle'>4</text><text x='89.0' y='322.0' text-anchor='end'>−6</text><text x='89.0' y='297.0' text-anchor='end'>−5</text><text x='89.0' y='272.0' text-anchor='end'>−4</text><text x='89.0' y='247.0' text-anchor='end'>−3</text><text x='89.0' y='222.0' text-anchor='end'>−2</text><text x='89.0' y='197.0' text-anchor='end'>−1</text><text x='89.0' y='147.0' text-anchor='end'>1</text><text x='89.0' y='122.0' text-anchor='end'>2</text><text x='89.0' y='97.0' text-anchor='end'>3</text><text x='89.0' y='72.0' text-anchor='end'>4</text><text x='89.0' y='47.0' text-anchor='end'>5</text><text x='89.0' y='22.0' text-anchor='end'>6</text><text x='89.0' y='181.0' text-anchor='end'>0</text><text x='205.0' y='161.0' text-anchor='end'>x</text><text x='100.0' y='12.0'>y</text><path class='c' d='M18.00 318.00L18.29 315.53L18.58 313.08L18.88 310.65L19.17 308.23L19.46 305.84L19.75 303.46L20.04 301.10L20.33 298.76L20.62 296.44L20.92 294.13L21.21 291.85L21.50 289.58L21.79 287.33L22.08 285.10L22.37 282.88L22.67 280.69L22.96 278.51L23.25 276.35L23.54 274.21L23.83 272.08L24.13 269.97L24.42 267.88L24.71 265.81L25.00 263.75L25.29 261.71L25.58 259.69L25.88 257.69L26.17 255.70L26.46 253.73L26.75 251.78L27.04 249.84L27.33 247.92L27.62 246.02L27.92 244.14L28.21 242.27L28.50 240.41L28.79 238.58L29.08 236.76L29.38 234.96L29.67 233.17L29.96 231.40L30.25 229.65L30.54 227.91L30.83 226.19L31.12 224.48L31.42 222.79L31.71 221.12L32.00 219.46L32.29 217.82L32.58 216.20L32.87 214.59L33.17 212.99L33.46 211.41L33.75 209.85L34.04 208.30L34.33 206.77L34.62 205.25L34.92 203.75L35.21 202.26L35.50 200.79L35.79 199.34L36.08 197.90L36.38 196.47L36.67 195.06L36.96 193.66L37.25 192.28L37.54 190.92L37.83 189.57L38.12 188.23L38.42 186.91L38.71 185.60L39.00 184.31L39.29 183.03L39.58 181.76L39.88 180.51L40.17 179.28L40.46 178.05L40.75 176.85L41.04 175.65L41.33 174.47L41.62 173.31L41.92 172.16L42.21 171.02L42.50 169.90L42.79 168.78L43.08 167.69L43.38 166.60L43.67 165.54L43.96 164.48L44.25 163.44L44.54 162.41L44.83 161.39L45.12 160.39L45.42 159.40L45.71 158.42L46.00 157.46L46.29 156.51L46.58 155.57L46.88 154.65L47.17 153.73L47.46 152.84L47.75 151.95L48.04 151.08L48.33 150.21L48.62 149.37L48.92 148.53L49.21 147.71L49.50 146.90L49.79 146.10L50.08 145.31L50.38 144.53L50.67 143.77L50.96 143.02L51.25 142.28L51.54 141.56L51.83 140.84L52.12 140.14L52.42 139.45L52.71 138.77L53.00 138.10L53.29 137.44L53.58 136.80L53.88 136.17L54.17 135.54L54.46 134.93L54.75 134.33L55.04 133.75L55.33 133.17L55.62 132.60L55.92 132.05L56.21 131.50L56.50 130.97L56.79 130.45L57.08 129.94L57.38 129.44L57.67 128.95L57.96 128.47L58.25 128.00L58.54 127.54L58.83 127.09L59.12 126.66L59.42 126.23L59.71 125.81L60.00 125.40L60.29 125.01L60.58 124.62L60.88 124.25L61.17 123.88L61.46 123.52L61.75 123.18L62.04 122.84L62.33 122.51L62.62 122.19L62.92 121.89L63.21 121.59L63.50 121.30L63.79 121.02L64.08 120.75L64.38 120.49L64.67 120.24L64.96 119.99L65.25 119.76L65.54 119.54L65.83 119.32L66.12 119.12L66.42 118.92L66.71 118.73L67.00 118.55L67.29 118.38L67.58 118.22L67.88 118.06L68.17 117.92L68.46 117.78L68.75 117.65L69.04 117.53L69.33 117.42L69.62 117.32L69.92 117.22L70.21 117.14L70.50 117.06L70.79 116.99L71.08 116.92L71.38 116.87L71.67 116.82L71.96 116.78L72.25 116.75L72.54 116.72L72.83 116.71L73.12 116.70L73.42 116.70L73.71 116.70L74.00 116.71L74.29 116.73L74.58 116.76L74.88 116.80L75.17 116.84L75.46 116.89L75.75 116.94L76.04 117.00L76.33 117.07L76.62 117.15L76.92 117.23L77.21 117.32L77.50 117.42L77.79 117.52L78.08 117.63L78.38 117.75L78.67 117.87L78.96 118.00L79.25 118.13L79.54 118.27L79.83 118.42L80.12 118.58L80.42 118.73L80.71 118.90L81.00 119.07L81.29 119.25L81.58 119.43L81.88 119.62L82.17 119.81L82.46 120.01L82.75 120.22L83.04 120.43L83.33 120.65L83.62 120.87L83.92 121.10L84.21 121.33L84.50 121.57L84.79 121.81L85.08 122.06L85.38 122.31L85.67 122.57L85.96 122.83L86.25 123.10L86.54 123.37L86.83 123.65L87.12 123.93L87.42 124.21L87.71 124.50L88.00 124.80L88.29 125.10L88.58 125.40L88.88 125.71L89.17 126.02L89.46 126.34L89.75 126.66L90.04 126.99L90.33 127.32L90.62 127.65L90.92 127.99L91.21 128.33L91.50 128.67L91.79 129.02L92.08 129.37L92.38 129.73L92.67 130.09L92.96 130.45L93.25 130.81L93.54 131.18L93.83 131.56L94.12 131.93L94.42 132.31L94.71 132.69L95.00 133.08L95.29 133.46L95.58 133.86L95.88 134.25L96.17 134.65L96.46 135.05L96.75 135.45L97.04 135.85L97.33 136.26L97.62 136.67L97.92 137.08L98.21 137.50L98.50 137.91L98.79 138.33L99.08 138.75L99.38 139.18L99.67 139.60L99.96 140.03L100.25 140.46L100.54 140.89L100.83 141.33L101.12 141.76L101.42 142.20L101.71 142.64L102.00 143.08L102.29 143.52L102.58 143.96L102.88 144.41L103.17 144.86L103.46 145.30L103.75 145.75L104.04 146.20L104.33 146.65L104.62 147.11L104.92 147.56L105.21 148.01L105.50 148.47L105.79 148.92L106.08 149.38L106.38 149.84L106.67 150.30L106.96 150.76L107.25 151.22L107.54 151.68L107.83 152.14L108.12 152.60L108.42 153.06L108.71 153.52L109.00 153.98L109.29 154.44L109.58 154.91L109.88 155.37L110.17 155.83L110.46 156.29L110.75 156.75L111.04 157.21L111.33 157.67L111.62 158.13L111.92 158.59L112.21 159.05L112.50 159.51L112.79 159.97L113.08 160.43L113.38 160.89L113.67 161.34L113.96 161.80L114.25 162.26L114.54 162.71L114.83 163.16L115.12 163.61L115.42 164.07L115.71 164.51L116.00 164.96L116.29 165.41L116.58 165.86L116.88 166.30L117.17 166.74L117.46 167.18L117.75 167.62L118.04 168.06L118.33 168.50L118.63 168.93L118.92 169.37L119.21 169.80L119.50 170.23L119.79 170.65L120.08 171.08L120.38 171.50L120.67 171.92L120.96 172.34L121.25 172.76L121.54 173.17L121.83 173.58L122.12 173.99L122.42 174.40L122.71 174.80L123.00 175.20L123.29 175.60L123.58 175.99L123.88 176.39L124.17 176.78L124.46 177.16L124.75 177.55L125.04 177.93L125.33 178.30L125.62 178.68L125.92 179.05L126.21 179.42L126.50 179.78L126.79 180.14L127.08 180.50L127.38 180.85L127.67 181.20L127.96 181.55L128.25 181.89L128.54 182.23L128.83 182.57L129.12 182.90L129.42 183.23L129.71 183.55L130.00 183.87L130.29 184.18L130.58 184.49L130.88 184.80L131.17 185.10L131.46 185.40L131.75 185.69L132.04 185.98L132.33 186.27L132.62 186.55L132.92 186.82L133.21 187.09L133.50 187.36L133.79 187.62L134.08 187.87L134.38 188.12L134.67 188.37L134.96 188.61L135.25 188.85L135.54 189.08L135.83 189.30L136.12 189.52L136.42 189.73L136.71 189.94L137.00 190.15L137.29 190.34L137.58 190.54L137.88 190.72L138.17 190.90L138.46 191.08L138.75 191.25L139.04 191.41L139.33 191.57L139.62 191.72L139.92 191.86L140.21 192.00L140.50 192.13L140.79 192.26L141.08 192.38L141.38 192.49L141.67 192.60L141.96 192.70L142.25 192.79L142.54 192.88L142.83 192.96L143.12 193.03L143.42 193.10L143.71 193.16L144.00 193.21L144.29 193.26L144.58 193.29L144.88 193.33L145.17 193.35L145.46 193.37L145.75 193.38L146.04 193.38L146.33 193.37L146.62 193.36L146.92 193.34L147.21 193.31L147.50 193.28L147.79 193.24L148.08 193.18L148.38 193.13L148.67 193.06L148.96 192.98L149.25 192.90L149.54 192.81L149.83 192.71L150.12 192.61L150.42 192.49L150.71 192.37L151.00 192.24L151.29 192.09L151.58 191.95L151.88 191.79L152.17 191.62L152.46 191.45L152.75 191.26L153.04 191.07L153.33 190.87L153.62 190.66L153.92 190.44L154.21 190.21L154.50 189.98L154.79 189.73L155.08 189.47L155.38 189.21L155.67 188.94L155.96 188.65L156.25 188.36L156.54 188.06L156.83 187.75L157.12 187.42L157.42 187.09L157.71 186.75L158.00 186.40L158.29 186.04L158.58 185.67L158.88 185.29L159.17 184.90L159.46 184.50L159.75 184.09L160.04 183.66L160.33 183.23L160.62 182.79L160.92 182.34L161.21 181.88L161.50 181.40L161.79 180.92L162.08 180.42L162.38 179.92L162.67 179.40L162.96 178.88L163.25 178.34L163.54 177.79L163.83 177.23L164.12 176.66L164.42 176.08L164.71 175.48L165.00 174.88L165.29 174.27L165.58 173.64L165.88 173.00L166.17 172.35L166.46 171.69L166.75 171.02L167.04 170.33L167.33 169.64L167.62 168.93L167.92 168.21L168.21 167.48L168.50 166.73L168.79 165.98L169.08 165.21L169.38 164.43L169.67 163.64L169.96 162.83L170.25 162.02L170.54 161.19L170.83 160.35L171.12 159.49L171.42 158.63L171.71 157.75L172.00 156.85L172.29 155.95L172.58 155.03L172.88 154.10L173.17 153.16L173.46 152.20L173.75 151.23L174.04 150.25L174.33 149.26L174.62 148.25L174.92 147.23L175.21 146.19L175.50 145.14L175.79 144.08L176.08 143.01L176.38 141.92L176.67 140.82L176.96 139.70L177.25 138.57L177.54 137.43L177.83 136.27L178.12 135.10L178.42 133.91L178.71 132.71L179.00 131.50L179.29 130.27L179.58 129.03L179.88 127.77L180.17 126.50L180.46 125.22L180.75 123.92L181.04 122.60L181.33 121.27L181.62 119.93L181.92 118.57L182.21 117.20L182.50 115.81L182.79 114.41L183.08 112.99L183.38 111.56L183.67 110.11L183.96 108.65L184.25 107.17L184.54 105.68L184.83 104.17L185.12 102.65L185.42 101.11L185.71 99.56L186.00 97.99L186.29 96.40L186.58 94.80L186.88 93.18L187.17 91.55L187.46 89.90L187.75 88.24L188.04 86.56L188.33 84.86L188.62 83.15L188.92 81.42L189.21 79.68L189.50 77.92L189.79 76.14L190.08 74.35L190.38 72.54L190.67 70.71L190.96 68.87L191.25 67.01L191.54 65.13L191.83 63.24L192.12 61.33L192.42 59.40L192.71 57.46L193.00 55.50'/><circle cx='43.0' cy='168.0' r='3.2' fill='currentColor'/><circle cx='118.0' cy='168.0' r='3.2' fill='currentColor'/><circle cx='168.0' cy='168.0' r='3.2' fill='currentColor'/></svg>",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Rozwiąż nierówność $W(x)>0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-2;1)u(3;inf)",
+              "tests": [
+                {
+                  "in": "(-2, 1) ∪ (3, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<-2;1)u(3;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres jest nad osią $x$ dla $x\\in(-2,1)$ oraz $x>3$."
+        },
+        {
+          "q": "Rozwiąż nierówność $W(x)\\le0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-2>u<1;3>",
+              "tests": [
+                {
+                  "in": "(-∞, -2⟩ ∪ ⟨1, 3⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-2)u<1;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres jest pod osią lub na niej dla $x\\le-2$ oraz $1\\le x\\le3$."
+        },
+        {
+          "q": "Rozwiąż nierówność $W(x)\\cdot(x-3)\\le0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "<-2;1>u{3}",
+              "tests": [
+                {
+                  "in": "⟨-2, 1⟩ ∪ {3}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-2;1>u{3}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Dla $x<3$ czynnik $x-3$ jest ujemny, więc potrzeba $W(x)\\ge0$: $\\langle-2,1\\rangle$. Dla $x>3$ czynnik $x-3$ jest dodatni, więc potrzeba $W(x)\\le0$, ale tam $W>0$: brak rozwiązań. Dochodzi $x=3$, gdzie $W(3)=0$. Odpowiedź: $\\langle-2,1\\rangle\\cup\\{3\\}$."
+        }
+      ]
+    },
+    {
+      "prompt": "Na rysunku jest wykres wielomianu $V$ stopnia trzeciego. <svg class='kt-fig' viewBox='0 0 215 336' role='img' aria-label='Wykres wielomianu V'><path class='g' d='M18.0 18.0V318.0M43.0 18.0V318.0M68.0 18.0V318.0M93.0 18.0V318.0M118.0 18.0V318.0M143.0 18.0V318.0M168.0 18.0V318.0M193.0 18.0V318.0M18.0 318.0H193.0M18.0 293.0H193.0M18.0 268.0H193.0M18.0 243.0H193.0M18.0 218.0H193.0M18.0 193.0H193.0M18.0 168.0H193.0M18.0 143.0H193.0M18.0 118.0H193.0M18.0 93.0H193.0M18.0 68.0H193.0M18.0 43.0H193.0M18.0 18.0H193.0'/><path class='ax' d='M18.0 218.0H205.0M205.0 218.0l-7 -3.5M205.0 218.0l-7 3.5M93.0 318.0V6.0M93.0 6.0l-3.5 7M93.0 6.0l3.5 7'/><text x='18.0' y='231.0' text-anchor='middle'>−3</text><text x='43.0' y='231.0' text-anchor='middle'>−2</text><text x='68.0' y='231.0' text-anchor='middle'>−1</text><text x='118.0' y='231.0' text-anchor='middle'>1</text><text x='143.0' y='231.0' text-anchor='middle'>2</text><text x='168.0' y='231.0' text-anchor='middle'>3</text><text x='193.0' y='231.0' text-anchor='middle'>4</text><text x='89.0' y='322.0' text-anchor='end'>−4</text><text x='89.0' y='297.0' text-anchor='end'>−3</text><text x='89.0' y='272.0' text-anchor='end'>−2</text><text x='89.0' y='247.0' text-anchor='end'>−1</text><text x='89.0' y='197.0' text-anchor='end'>1</text><text x='89.0' y='172.0' text-anchor='end'>2</text><text x='89.0' y='147.0' text-anchor='end'>3</text><text x='89.0' y='122.0' text-anchor='end'>4</text><text x='89.0' y='97.0' text-anchor='end'>5</text><text x='89.0' y='72.0' text-anchor='end'>6</text><text x='89.0' y='47.0' text-anchor='end'>7</text><text x='89.0' y='22.0' text-anchor='end'>8</text><text x='89.0' y='231.0' text-anchor='end'>0</text><text x='205.0' y='211.0' text-anchor='end'>x</text><text x='100.0' y='12.0'>y</text><path class='c' d='M33.46 322.56L33.75 320.53L34.04 318.52L34.33 316.53L34.62 314.57L34.92 312.64L35.21 310.73L35.50 308.84L35.79 306.97L36.08 305.13L36.38 303.31L36.67 301.52L36.96 299.74L37.25 297.99L37.54 296.27L37.83 294.56L38.12 292.88L38.42 291.22L38.71 289.59L39.00 287.97L39.29 286.38L39.58 284.81L39.88 283.26L40.17 281.73L40.46 280.23L40.75 278.74L41.04 277.28L41.33 275.84L41.62 274.42L41.92 273.02L42.21 271.64L42.50 270.28L42.79 268.94L43.08 267.63L43.38 266.33L43.67 265.05L43.96 263.80L44.25 262.56L44.54 261.34L44.83 260.15L45.12 258.97L45.42 257.81L45.71 256.68L46.00 255.56L46.29 254.46L46.58 253.38L46.88 252.32L47.17 251.28L47.46 250.25L47.75 249.25L48.04 248.26L48.33 247.29L48.62 246.34L48.92 245.41L49.21 244.50L49.50 243.60L49.79 242.72L50.08 241.86L50.38 241.02L50.67 240.19L50.96 239.38L51.25 238.59L51.54 237.82L51.83 237.06L52.12 236.32L52.42 235.60L52.71 234.89L53.00 234.20L53.29 233.53L53.58 232.87L53.88 232.23L54.17 231.60L54.46 230.99L54.75 230.39L55.04 229.82L55.33 229.25L55.62 228.70L55.92 228.17L56.21 227.65L56.50 227.15L56.79 226.66L57.08 226.19L57.38 225.73L57.67 225.29L57.96 224.86L58.25 224.45L58.54 224.04L58.83 223.66L59.12 223.29L59.42 222.93L59.71 222.58L60.00 222.25L60.29 221.93L60.58 221.63L60.88 221.34L61.17 221.06L61.46 220.79L61.75 220.54L62.04 220.30L62.33 220.07L62.62 219.86L62.92 219.66L63.21 219.47L63.50 219.29L63.79 219.12L64.08 218.97L64.38 218.83L64.67 218.70L64.96 218.58L65.25 218.47L65.54 218.37L65.83 218.29L66.12 218.22L66.42 218.15L66.71 218.10L67.00 218.06L67.29 218.03L67.58 218.01L67.88 218.00L68.17 218.00L68.46 218.01L68.75 218.03L69.04 218.06L69.33 218.10L69.62 218.16L69.92 218.21L70.21 218.28L70.50 218.36L70.79 218.45L71.08 218.55L71.38 218.65L71.67 218.77L71.96 218.89L72.25 219.02L72.54 219.16L72.83 219.31L73.12 219.47L73.42 219.63L73.71 219.81L74.00 219.99L74.29 220.18L74.58 220.37L74.88 220.58L75.17 220.79L75.46 221.01L75.75 221.23L76.04 221.46L76.33 221.70L76.62 221.95L76.92 222.20L77.21 222.46L77.50 222.73L77.79 223.00L78.08 223.28L78.38 223.57L78.67 223.86L78.96 224.15L79.25 224.45L79.54 224.76L79.83 225.08L80.12 225.39L80.42 225.72L80.71 226.05L81.00 226.38L81.29 226.72L81.58 227.07L81.88 227.41L82.17 227.77L82.46 228.12L82.75 228.49L83.04 228.85L83.33 229.22L83.62 229.60L83.92 229.97L84.21 230.36L84.50 230.74L84.79 231.13L85.08 231.52L85.38 231.92L85.67 232.32L85.96 232.72L86.25 233.12L86.54 233.53L86.83 233.94L87.12 234.35L87.42 234.76L87.71 235.18L88.00 235.60L88.29 236.02L88.58 236.44L88.88 236.87L89.17 237.30L89.46 237.72L89.75 238.15L90.04 238.58L90.33 239.02L90.62 239.45L90.92 239.88L91.21 240.32L91.50 240.75L91.79 241.19L92.08 241.63L92.38 242.06L92.67 242.50L92.96 242.94L93.25 243.37L93.54 243.81L93.83 244.25L94.12 244.69L94.42 245.12L94.71 245.56L95.00 245.99L95.29 246.43L95.58 246.86L95.88 247.29L96.17 247.72L96.46 248.15L96.75 248.58L97.04 249.01L97.33 249.43L97.62 249.86L97.92 250.28L98.21 250.70L98.50 251.12L98.79 251.53L99.08 251.94L99.38 252.36L99.67 252.76L99.96 253.17L100.25 253.57L100.54 253.97L100.83 254.37L101.12 254.76L101.42 255.15L101.71 255.53L102.00 255.92L102.29 256.30L102.58 256.67L102.88 257.04L103.17 257.41L103.46 257.77L103.75 258.13L104.04 258.49L104.33 258.84L104.62 259.18L104.92 259.52L105.21 259.86L105.50 260.19L105.79 260.51L106.08 260.83L106.38 261.15L106.67 261.46L106.96 261.76L107.25 262.06L107.54 262.35L107.83 262.64L108.12 262.92L108.42 263.19L108.71 263.46L109.00 263.72L109.29 263.98L109.58 264.23L109.88 264.47L110.17 264.70L110.46 264.93L110.75 265.15L111.04 265.36L111.33 265.57L111.62 265.77L111.92 265.96L112.21 266.14L112.50 266.32L112.79 266.49L113.08 266.64L113.38 266.80L113.67 266.94L113.96 267.07L114.25 267.20L114.54 267.32L114.83 267.42L115.12 267.52L115.42 267.61L115.71 267.69L116.00 267.77L116.29 267.83L116.58 267.88L116.88 267.93L117.17 267.96L117.46 267.98L117.75 268.00L118.04 268.00L118.33 267.99L118.63 267.98L118.92 267.95L119.21 267.91L119.50 267.86L119.79 267.80L120.08 267.73L120.38 267.65L120.67 267.56L120.96 267.45L121.25 267.34L121.54 267.21L121.83 267.07L122.12 266.92L122.42 266.76L122.71 266.59L123.00 266.40L123.29 266.20L123.58 265.99L123.88 265.77L124.17 265.53L124.46 265.28L124.75 265.02L125.04 264.75L125.33 264.46L125.62 264.16L125.92 263.84L126.21 263.51L126.50 263.17L126.79 262.82L127.08 262.45L127.38 262.07L127.67 261.67L127.96 261.26L128.25 260.83L128.54 260.40L128.83 259.94L129.12 259.47L129.42 258.99L129.71 258.49L130.00 257.98L130.29 257.45L130.58 256.91L130.88 256.35L131.17 255.77L131.46 255.18L131.75 254.58L132.04 253.96L132.33 253.32L132.62 252.66L132.92 251.99L133.21 251.31L133.50 250.61L133.79 249.89L134.08 249.15L134.38 248.40L134.67 247.63L134.96 246.84L135.25 246.04L135.54 245.22L135.83 244.38L136.12 243.53L136.42 242.65L136.71 241.76L137.00 240.85L137.29 239.93L137.58 238.98L137.88 238.02L138.17 237.04L138.46 236.04L138.75 235.02L139.04 233.98L139.33 232.93L139.62 231.85L139.92 230.76L140.21 229.64L140.50 228.51L140.79 227.36L141.08 226.19L141.38 225.00L141.67 223.79L141.96 222.56L142.25 221.31L142.54 220.04L142.83 218.75L143.12 217.44L143.42 216.10L143.71 214.75L144.00 213.38L144.29 211.99L144.58 210.57L144.88 209.14L145.17 207.68L145.46 206.20L145.75 204.70L146.04 203.18L146.33 201.64L146.62 200.07L146.92 198.49L147.21 196.88L147.50 195.25L147.79 193.59L148.08 191.92L148.38 190.22L148.67 188.50L148.96 186.76L149.25 184.99L149.54 183.20L149.83 181.39L150.12 179.56L150.42 177.70L150.71 175.82L151.00 173.91L151.29 171.98L151.58 170.03L151.88 168.05L152.17 166.05L152.46 164.03L152.75 161.98L153.04 159.90L153.33 157.80L153.62 155.68L153.92 153.53L154.21 151.36L154.50 149.16L154.79 146.94L155.08 144.69L155.38 142.42L155.67 140.12L155.96 137.80L156.25 135.45L156.54 133.07L156.83 130.67L157.12 128.24L157.42 125.79L157.71 123.31L158.00 120.80L158.29 118.27L158.58 115.71L158.88 113.12L159.17 110.51L159.46 107.87L159.75 105.20L160.04 102.50L160.33 99.78L160.62 97.03L160.92 94.25L161.21 91.45L161.50 88.61L161.79 85.75L162.08 82.86L162.38 79.95L162.67 77.00L162.96 74.03L163.25 71.02L163.54 67.99L163.83 64.93L164.12 61.84L164.42 58.73L164.71 55.58L165.00 52.40L165.29 49.20L165.58 45.96L165.88 42.69L166.17 39.40L166.46 36.08L166.75 32.72L167.04 29.34L167.33 25.92L167.62 22.47L167.92 19.00L168.21 15.49'/><circle cx='68.0' cy='218.0' r='3.2' fill='currentColor'/><circle cx='143.0' cy='218.0' r='3.2' fill='currentColor'/><circle cx='93.0' cy='243.0' r='3.2' fill='currentColor'/></svg>",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Rozwiąż nierówność $V(x)\\ge0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "{-1}u<2;inf)",
+              "tests": [
+                {
+                  "in": "{-1} ∪ ⟨2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "{-1}u(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Wykres dotyka osi w $x=-1$ (pierwiastek dwukrotny) i jest nad osią dla $x>2$. Zbiór: $\\{-1\\}\\cup\\langle2,+\\infty)$."
+        },
+        {
+          "q": "Rozwiąż nierówność $V(x)<0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-1)u(-1;2)",
+              "tests": [
+                {
+                  "in": "(-∞, -1) ∪ (-1, 2)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1>u(-1;2)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pod osią dla $x<2$, ale bez punktu $x=-1$, w którym $V=0$."
+        },
+        {
+          "q": "Wykres przechodzi przez punkt $(0,-1)$. Który wzór opisuje wielomian $V$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$V(x)=\\frac12(x+1)(x-2)^2$",
+                "$V(x)=\\frac12(x+1)^2(x-2)$",
+                "$V(x)=-\\frac12(x+1)^2(x-2)$",
+                "$V(x)=\\frac12(x+1)(x-2)$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Pierwiastek $-1$ jest dwukrotny, a $2$ jednokrotny, więc $V(x)=a(x+1)^2(x-2)$. Z $V(0)=-1$: $a\\cdot1\\cdot(-2)=-1$, $a=\\frac12$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Zbiorem rozwiązań nierówności $W(x)<0$ jest $(-2,1)\\cup(3,+\\infty)$. Który wzór może opisywać $W$?",
+          "answers": [
+            {
+              "type": "choice",
+              "options": [
+                "$W(x)=(x+2)(x-1)(x-3)$",
+                "$W(x)=-(x+2)(x-1)(x-3)$",
+                "$W(x)=(x-2)(x+1)(x+3)$",
+                "$W(x)=-(x-2)(x+1)(x+3)$"
+              ],
+              "key": 1
+            }
+          ],
+          "solution": "Pierwiastki to $-2,1,3$, co wyklucza dwa ostatnie wzory. Wielomian $(x+2)(x-1)(x-3)$ jest dodatni na $(-2,1)$ i dla $x>3$, czyli odwrotnie niż trzeba. Dlatego potrzebny jest znak minus."
+        },
+        {
+          "q": "Wielomian $W$ stopnia 4 ma pierwiastki: $-1$ i $2$ (jednokrotne) oraz $4$ (dwukrotny). Zbiorem rozwiązań nierówności $W(x)\\ge0$ jest $\\langle-1,2\\rangle\\cup\\{4\\}$, a $W(0)=32$. Podaj współczynnik $a$ we wzorze $W(x)=a(x+1)(x-2)(x-4)^2$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "-1",
+              "label": "$a=$"
+            }
+          ],
+          "solution": "$W(0)=a\\cdot1\\cdot(-2)\\cdot16=-32a=32$, więc $a=-1$. Zgadza się ze znakiem: przy $a<0$ wielomian jest dodatni tylko między $-1$ a $2$ (i zerem w $4$)."
+        },
+        {
+          "q": "Dla wielomianu z poprzedniego podpunktu oblicz $W(1)$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "18",
+              "label": "$W(1)=$"
+            }
+          ],
+          "solution": "$W(1)=-(2)(-1)(9)=18$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania z treścią",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Iloczyn trzech kolejnych liczb naturalnych wynosi $336$. Niech $n$ będzie najmniejszą z nich. Rozwiąż równanie $n(n+1)(n+2)=336$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$n\\in$",
+              "key": [
+                "6"
+              ],
+              "tests": [
+                {
+                  "in": "x = 6",
+                  "expect": "ok"
+                },
+                {
+                  "in": "99",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$n^3+3n^2+2n-336=0$. $W(6)=216+108+12-336=0$. Horner: $1,\\ 9,\\ 56,\\ 0$. Trójmian $n^2+9n+56$ ma $\\Delta=81-224<0$. Jedyny pierwiastek: $n=6$."
+        },
+        {
+          "q": "Podaj największą z tych trzech liczb.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "8",
+              "label": "liczba:"
+            }
+          ],
+          "solution": "$6\\cdot7\\cdot8=336$, największa to $8$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Podstawą prostopadłościanu jest kwadrat o boku $x$ cm. Wysokość prostopadłościanu jest o $3$ cm większa od boku podstawy, a objętość wynosi $112\\ \\text{cm}^3$. Oblicz $x$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "4"
+              ],
+              "tests": [
+                {
+                  "in": "x = 4",
+                  "expect": "ok"
+                },
+                {
+                  "in": "99",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2(x+3)=112$, czyli $x^3+3x^2-112=0$. $W(4)=64+48-112=0$. Horner: $1,\\ 7,\\ 28,\\ 0$, a $x^2+7x+28$ ma $\\Delta=49-112<0$. Zatem $x=4$ (cm)."
+        },
+        {
+          "q": "Wysokość walca jest o $2$ większa od promienia podstawy $r$, a objętość walca wynosi $45\\pi$. Oblicz $r$.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$r\\in$",
+              "key": [
+                "3"
+              ],
+              "tests": [
+                {
+                  "in": "x = 3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "99",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$\\pi r^2(r+2)=45\\pi$, więc $r^3+2r^2-45=0$. $W(3)=27+18-45=0$. Horner: $1,\\ 5,\\ 15,\\ 0$, a $r^2+5r+15$ ma $\\Delta=25-60<0$. Zatem $r=3$."
+        }
+      ]
+    },
+    {
+      "label": "Zadania trudniejsze",
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Wielomian $W(x)=x^5-4x^4+4x^3$ można zapisać jako $W(x)=x^3(x-p)^2$. Podaj $p$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "2",
+              "label": "$p=$"
+            }
+          ],
+          "solution": "$x^3(x^2-4x+4)=x^3(x-2)^2$, więc $p=2$. Pierwiastek $0$ jest trzykrotny, pierwiastek $2$ dwukrotny."
+        },
+        {
+          "q": "Rozwiąż nierówność $W(x)>0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(0;2)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(0, 2) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<0;2)u(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Od prawej: $+$ dla $x>2$; w $2$ (krotność $2$) odbicie, więc $+$ na $(0,2)$; w $0$ (krotność $3$) znak się zmienia: $-$ dla $x<0$. Punkt $2$ wyłączamy, bo tam $W=0$."
+        },
+        {
+          "q": "Rozwiąż nierówność $W(x)\\le0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;0>u{2}",
+              "tests": [
+                {
+                  "in": "(-∞, 0⟩ ∪ {2}",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;0)u{2}",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Ujemne dla $x<0$, zero w $x=0$ i w $x=2$. Zbiór: $(-\\infty,0\\rangle\\cup\\{2\\}$."
+        },
+        {
+          "q": "Ile liczb całkowitych z przedziału $\\langle-3,5\\rangle$ spełnia nierówność $W(x)\\le0$?",
+          "answers": [
+            {
+              "type": "num",
+              "key": "5",
+              "label": "liczba:"
+            }
+          ],
+          "solution": "Z poprzedniego podpunktu: $-3,-2,-1,0$ oraz $2$. Razem $5$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Z kwadratowego kartonu o boku $12$ dm wycinamy w rogach cztery kwadraty o boku $x$ dm i zaginamy brzegi, tworząc pudełko bez wieczka. Podaj dziedzinę funkcji $V(x)$, czyli objętości pudełka.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(0;6)",
+              "tests": [
+                {
+                  "in": "(0, 6)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "<0;6)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Bok wyciętego kwadratu jest dodatni, a z boku $12$ wycinamy dwa takie kawałki: $x>0$ i $12-2x>0$, czyli $x<6$."
+        },
+        {
+          "q": "Pudełko ma podstawę kwadratu o boku $12-2x$ i wysokość $x$. Zapisz $V(x)=ax^3+bx^2+cx$ i podaj $a$, $b$, $c$.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "4",
+              "label": "$a=$"
+            },
+            {
+              "type": "num",
+              "key": "-48",
+              "label": "$b=$"
+            },
+            {
+              "type": "num",
+              "key": "144",
+              "label": "$c=$"
+            }
+          ],
+          "solution": "$V(x)=x(12-2x)^2=x(144-48x+4x^2)=4x^3-48x^2+144x$."
+        },
+        {
+          "q": "Dla jakich $x$ objętość pudełka wynosi $108\\ \\text{dm}^3$? Podaj rozwiązania z dziedziny.",
+          "answers": [
+            {
+              "type": "set",
+              "label": "$x\\in$",
+              "key": [
+                "3",
+                "(9-3*sqrt(5))/2"
+              ],
+              "tests": [
+                {
+                  "in": "(9-3*sqrt(5))/2; 3",
+                  "expect": "ok"
+                },
+                {
+                  "in": "3",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$4x^3-48x^2+144x=108 \\iff x^3-12x^2+36x-27=0$. $x=3$ jest pierwiastkiem ($27-108+108-27=0$). Horner: $1,\\ -9,\\ 9,\\ 0$. Z $x^2-9x+9=0$: $\\Delta=45$, $x=\\frac{9\\pm3\\sqrt5}{2}$. Wartość $\\frac{9+3\\sqrt5}{2}\\approx7{,}85>6$ odrzucamy. Zostaje $3$ i $\\frac{9-3\\sqrt5}{2}\\approx1{,}15$."
+        },
+        {
+          "q": "Dla jakich $x$ z dziedziny objętość pudełka jest większa niż $108\\ \\text{dm}^3$?",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "((9-3*sqrt(5))/2;3)",
+              "tests": [
+                {
+                  "in": "((9-3√5)/2, 3)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "((9-3*sqrt(5))/2;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$V(x)-108=4(x-3)\\left(x-\\frac{9-3\\sqrt5}2\\right)\\left(x-\\frac{9+3\\sqrt5}2\\right)>0$. Pierwiastki: $\\approx1{,}15$, $3$, $\\approx7{,}85$. Od prawej: $+,-,+,-$. W dziedzinie $(0,6)$ dodatnie na $\\left(\\frac{9-3\\sqrt5}2,3\\right)$."
+        },
+        {
+          "q": "Wykaż, że $V(x)-128=4(x-2)^2(x-8)$, i podaj największą objętość pudełka.",
+          "answers": [
+            {
+              "type": "num",
+              "key": "128",
+              "label": "$V_{max}=$",
+              "unit": "dm³"
+            }
+          ],
+          "solution": "$4(x-2)^2(x-8)=4(x^2-4x+4)(x-8)=4(x^3-12x^2+36x-32)=V(x)-128$. Dla $x\\in(0,6)$ mamy $x-8<0$ oraz $(x-2)^2\\ge0$, więc $V(x)\\le128$, z równością tylko dla $x=2$. Największa objętość: $V(2)=2\\cdot8^2=128$."
+        }
+      ]
+    },
+    {
+      "cols": 1,
+      "parts": [
+        {
+          "q": "Rozwiąż nierówność $x^4-10x^2+9\\le0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "<-3;-1>u<1;3>",
+              "tests": [
+                {
+                  "in": "⟨-3, -1⟩ ∪ ⟨1, 3⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-3;-1>u<1;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$(x^2-1)(x^2-9)=(x-1)(x+1)(x-3)(x+3)\\le0$. Pierwiastki $-3,-1,1,3$, od prawej $+,-,+,-,+$. Niedodatnie: $\\langle-3,-1\\rangle\\cup\\langle1,3\\rangle$."
+        },
+        {
+          "q": "Rozwiąż nierówność $(x^2+x+1)(x^2-x-2)>0$.",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "(-inf;-1)u(2;inf)",
+              "tests": [
+                {
+                  "in": "(-∞, -1) ∪ (2, +∞)",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-inf;-1>u(2;inf)",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "$x^2+x+1$: $\\Delta=-3<0$, ramiona w górę, więc ten czynnik jest zawsze dodatni. Zostaje $x^2-x-2=(x-2)(x+1)>0$."
+        },
+        {
+          "q": "Rozwiąż układ nierówności $\\begin{cases}x^4-10x^2+9\\le0\\\\ (x^2+x+1)(x^2-x-2)>0\\end{cases}$",
+          "answers": [
+            {
+              "type": "interval",
+              "label": "$x\\in$",
+              "key": "<-3;-1)u(2;3>",
+              "tests": [
+                {
+                  "in": "⟨-3, -1) ∪ (2, 3⟩",
+                  "expect": "ok"
+                },
+                {
+                  "in": "(-3;-1)u(2;3>",
+                  "expect": "bad"
+                }
+              ]
+            }
+          ],
+          "solution": "Pierwsza: $\\langle-3,-1\\rangle\\cup\\langle1,3\\rangle$. Druga: $(-\\infty,-1)\\cup(2,+\\infty)$. Część wspólna: $\\langle-3,-1)\\cup(2,3\\rangle$. Uwaga na koniec $-1$: w drugiej nierówności jest wyłączony."
+        },
+        {
+          "q": "Ile liczb całkowitych spełnia ten układ?",
+          "answers": [
+            {
+              "type": "num",
+              "key": "3",
+              "label": "liczba:"
+            }
+          ],
+          "solution": "Z $\\langle-3,-1)$: $-3,-2$. Z $(2,3\\rangle$: $3$. Razem $3$ liczby."
+        }
+      ]
+    }
+  ]
+}
