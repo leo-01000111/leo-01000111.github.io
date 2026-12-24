@@ -188,7 +188,7 @@ KG = {
     "kg-profile-btn": '<span class="btn-label">Profil Kaggle</span>' + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(315 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg>',
 }
 
-PAGES = {"project1": P1, "lgflow": LG, "f1predictor": F1, "kaggle": KG}
+PAGES = {"project1": P1, "f1predictor": F1, "kaggle": KG}
 
 
 def esc(s):
