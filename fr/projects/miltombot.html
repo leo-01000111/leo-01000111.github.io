@@ -91,7 +91,7 @@
 
             <rect x="80" y="82" width="260" height="42" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
             <text x="210" y="101" text-anchor="middle" font-family="var(--font-sans)" font-size="14" fill="var(--ink)">règles par mots-clés</text>
-            <text x="210" y="115" text-anchor="middle" font-family="var(--font-sans)" font-size="12" fill="var(--ink-muted)">paires de mots à 5 mots près, ou code CPV</text>
+            <text x="210" y="115" text-anchor="middle" font-family="var(--font-sans)" font-size="12" fill="var(--ink-muted)">retiennent les annonces utiles</text>
             <line x1="210" y1="126" x2="210" y2="152" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#mb-arrow)"/>
 
             <rect x="80" y="154" width="260" height="42" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
@@ -123,10 +123,9 @@
     <section class="proj-section" aria-label="Vidéo de présentation du projet">
       <figure class="shot">
         <video autoplay loop muted playsinline controls width="1920" height="1080"
-               poster="/assets/video/miltombot.webp" aria-label="MILTOM-Bot: présentation en 20 secondes. La boucle des appels d'offres, le panneau commercial et les métriques validées du modèle en production.">
-          <source src="/assets/video/miltombot.mp4" type="video/mp4" />
+               poster="/assets/video/miltombot.webp" aria-label="MILTOM-Bot : présentation en 15 secondes. La boucle des appels d'offres et l'application commerciale.">
+          <source src="/assets/video/miltombot-overview.mp4" type="video/mp4" />
         </video>
-        <figcaption class="label">présentation en 20 secondes. La boucle des appels d'offres, le panneau commercial et les métriques validées du modèle en production.</figcaption>
       </figure>
     </section>
 
@@ -140,9 +139,7 @@
         </p>
         <p class="muted" style="margin: 0 0 12px; line-height: 1.72;">
           Toutes les heures, le bot récupère les nouvelles annonces. Des règles par mots-clés décident lesquelles entrent
-          dans la sélection. Un nom comme <em>zbiornik</em> (réservoir) doit apparaître à moins de cinq mots d'un
-          qualificatif comme <em>przeciwpożarowy</em> (anti-incendie), ou l'annonce doit porter l'un de quatre codes CPV.
-          Les règles se modifient en direct depuis l'interface d'administration.
+          dans la sélection, et l'équipe peut modifier ces règles sans toucher au code.
         </p>
         <p class="muted" style="margin: 0; line-height: 1.72;">
           Le classifieur trie la sélection, le meilleur appel d'offres en premier. Chaque commercial voit un appel
@@ -152,35 +149,20 @@
           réentraîné chaque soir.
         </p>
         <figure class="shot">
-          <img src="/assets/shots/miltombot-salesman.webp" width="1030" height="475" loading="lazy"
-               alt="Application commerciale : une carte d'appel d'offres avec son code CPV, des liens vers l'annonce BZP et le dossier de consultation, et les boutons TAK, NIE et POMIŃ." />
+          <img src="/assets/shots/miltombot-panel.webp" width="1030" height="475" loading="lazy"
+               alt="Application commerciale : une carte d'appel d'offres avec des liens vers l'annonce BZP et le dossier de consultation, et les boutons TAK, NIE et POMIŃ." />
           <figcaption class="label">L'application commerciale, un appel d'offres par carte, trois boutons</figcaption>
         </figure>
       </div>
 
       <div class="card" style="grid-column: 1 / -1;">
         <h2>Le classifieur</h2>
-        <div class="table-wrap" style="margin-top:10px;">
-          <table class="results-table kv-table">
-            <tbody>
-              <tr><td>Caractéristiques</td><td>TF-IDF sur les mots (mots vides polonais et formules types du BZP retirés), TF-IDF sur les n-grammes de caractères, codes CPV en one-hot, signal des règles par mots-clés</td></tr>
-              <tr><td>Modèle</td><td>régression logistique scikit-learn, C = 0,3</td></tr>
-              <tr><td>Validation</td><td>validation croisée stratifiée à 5 plis, groupée par appel d'offres</td></tr>
-              <tr><td>Condition d'entraînement</td><td>au moins 30 étiquettes, dont au moins 10 par classe</td></tr>
-              <tr><td>Repli</td><td>correspondances de mots-clés, code CPV et votes TAK moins NIE, tant qu'aucun modèle ne passe le seuil d'AUC</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted" style="margin: 14px 0 0; line-height: 1.72;">
-          Le 24 septembre 2026, le modèle en production était la version 84, entraînée sur 437 étiquettes. Seules 36
-          sont des TAK, donc l'exactitude de 94&nbsp;% ne dit pas grand-chose. Les chiffres utiles sont l'AUC en validation
-          croisée de 0,81, la précision de 91&nbsp;% et le rappel de 68&nbsp;%.
+        <p class="muted" style="margin: 0; line-height: 1.72;">
+          Une régression logistique scikit-learn sur des caractéristiques TF-IDF du texte des annonces. Elle est
+          réentraînée chaque soir sur les réponses de l'équipe commerciale et vérifiée par validation croisée. La plupart
+          des réponses sont des non, donc l'exactitude seule ne dit pas grand-chose. Je juge plutôt le modèle sur la
+          précision, le rappel et l'AUC.
         </p>
-        <figure class="shot">
-          <img src="/assets/shots/miltombot-model.webp" width="1030" height="704" loading="lazy"
-               alt="Page Modèle de l'administration : version v84 avec exactitude 94 %, précision 91 %, rappel 68 %, F1 74 % et AUC 81 % en validation croisée, au-dessus d'un graphique de ces métriques de v1 à v84." />
-          <figcaption class="label">Administration, page du modèle, métriques en validation croisée pour chaque version depuis v1</figcaption>
-        </figure>
       </div>
 
       <div class="card" style="grid-column: 1 / -1;">
@@ -203,44 +185,6 @@
             commerciale.</p>
           </div>
         </div>
-      </div>
-
-      <div class="card" style="grid-column: 1 / -1;">
-        <h2>Architecture</h2>
-        <p class="muted" style="margin: 0 0 4px; font-size: 0.9rem; line-height: 1.65;">
-          Six services Docker Compose sur un seul serveur. Tous les ports écoutent sur localhost, et Caddy gère le TLS des sites publics.
-        </p>
-        <div class="table-wrap" style="margin-top:10px;">
-          <table class="results-table kv-table">
-            <thead><tr><th>Service</th><th>Rôle</th></tr></thead>
-            <tbody>
-              <tr><td>db</td><td>PostgreSQL 16, 17 tables, schéma géré par Alembic</td></tr>
-              <tr><td>migrate</td><td>applique les migrations une fois, avant le démarrage des autres services</td></tr>
-              <tr><td>notifier</td><td>APScheduler : récupération horaire, réentraînement à 20:00, rapport d'exploitation à 21:00</td></tr>
-              <tr><td>admin</td><td>état du système, règles par mots-clés, métriques du modèle, comptes des commerciaux</td></tr>
-              <tr><td>salesman</td><td>la pile d'appels d'offres, les réponses, les réservations et l'historique</td></tr>
-              <tr><td>label_endpoint</td><td>liens d'étiquetage signés pour le résumé par e-mail, désactivé depuis que l'application l'a remplacé</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted" style="margin: 14px 0 0; line-height: 1.72;">
-          Environ 5 800 lignes de Python : FastAPI, SQLAlchemy 2 avec asyncpg, scikit-learn et selectolax. 212 tests
-          tournent sur une vraie base PostgreSQL. ruff et mypy --strict doivent passer.
-        </p>
-        <figure class="shot">
-          <img src="/assets/shots/miltombot-admin.webp" width="1030" height="582" loading="lazy"
-               alt="Accueil de l'administration : dernière récupération BZP avec statut OK, 9 nouveaux appels d'offres et 17 réponses sur 24 heures, 110 pistes dans la sélection, 67 mots-clés actifs, 5 préfixes CPV, et le modèle actif v84 avec un bouton de réentraînement." />
-          <figcaption class="label">Administration, état du système</figcaption>
-        </figure>
-      </div>
-
-      <div class="card" style="grid-column: 1 / -1;">
-        <h2>Travaux en cours</h2>
-        <ul class="muted open-list">
-          <li>Flexion polonaise. Les listes de mots-clés énumèrent à la main chaque forme fléchie. Un analyseur morphologique comme Morfeusz2 les remplacerait.</li>
-          <li>Dossiers de consultation. Le bot pourrait lire la capacité et les dimensions des réservoirs dans les fichiers SWZ. Une première version téléchargeait les PDF, mais ils ne tenaient pas sur le disque de 8,8 Go du serveur, donc je l'ai retirée.</li>
-          <li>Classification par LLM, proposée par l'équipe commerciale pour les appels d'offres que les règles par mots-clés manquent.</li>
-        </ul>
       </div>
 
     </section>

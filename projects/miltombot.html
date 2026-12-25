@@ -90,7 +90,7 @@
 
             <rect x="80" y="82" width="260" height="42" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
             <text x="210" y="101" text-anchor="middle" font-family="var(--font-sans)" font-size="14" fill="var(--ink)">keyword rules</text>
-            <text x="210" y="115" text-anchor="middle" font-family="var(--font-sans)" font-size="12" fill="var(--ink-muted)">word pairs within 5 words, or a CPV code</text>
+            <text x="210" y="115" text-anchor="middle" font-family="var(--font-sans)" font-size="12" fill="var(--ink-muted)">pick the relevant notices</text>
             <line x1="210" y1="126" x2="210" y2="152" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#mb-arrow)"/>
 
             <rect x="80" y="154" width="260" height="42" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
@@ -122,10 +122,9 @@
     <section class="proj-section" aria-label="Project overview video">
       <figure class="shot">
         <video autoplay loop muted playsinline controls width="1920" height="1080"
-               poster="/assets/video/miltombot.webp" aria-label="MILTOM-Bot: 20-second overview. The tender loop, the sales panel and the live model's cross-validated metrics.">
-          <source src="/assets/video/miltombot.mp4" type="video/mp4" />
+               poster="/assets/video/miltombot.webp" aria-label="MILTOM-Bot: 15-second overview. The tender loop and the sales panel.">
+          <source src="/assets/video/miltombot-overview.mp4" type="video/mp4" />
         </video>
-        <figcaption class="label">20-second overview. The tender loop, the sales panel and the live model's cross-validated metrics.</figcaption>
       </figure>
     </section>
 
@@ -138,9 +137,8 @@
           water tanks. Before the bot, someone had to read the listings by hand every morning.
         </p>
         <p class="muted" style="margin: 0 0 12px; line-height: 1.72;">
-          Every hour the bot fetches new notices. Keyword rules decide which ones enter the pool. A noun such as
-          <em>zbiornik</em> (tank) must appear within five words of a modifier such as <em>przeciwpożarowy</em>
-          (fire-protection), or the notice must carry one of four CPV codes. The admin panel edits these rules live.
+          Every hour the bot fetches new notices. Keyword rules decide which ones enter the pool, and the team can change
+          the rules without touching the code.
         </p>
         <p class="muted" style="margin: 0; line-height: 1.72;">
           The classifier sorts the pool, best tender first. Each salesperson sees one tender at a time and answers
@@ -149,34 +147,19 @@
           training label, and the model retrains every evening.
         </p>
         <figure class="shot">
-          <img src="/assets/shots/miltombot-salesman.webp" width="1030" height="475" loading="lazy"
-               alt="Sales panel: one tender card with its CPV match, links to the BZP notice and the tender documents, and TAK, NIE and POMIŃ buttons." />
+          <img src="/assets/shots/miltombot-panel.webp" width="1030" height="475" loading="lazy"
+               alt="Sales panel: one tender card with links to the BZP notice and the tender documents, and TAK, NIE and POMIŃ buttons." />
           <figcaption class="label">The sales panel, one tender per card, three buttons</figcaption>
         </figure>
       </div>
 
       <div class="card" style="grid-column: 1 / -1;">
         <h2>The classifier</h2>
-        <div class="table-wrap" style="margin-top:10px;">
-          <table class="results-table kv-table">
-            <tbody>
-              <tr><td>Features</td><td>word TF-IDF (Polish and BZP boilerplate stopwords removed), character n-gram TF-IDF, CPV one-hot, keyword-rule signal</td></tr>
-              <tr><td>Model</td><td>scikit-learn logistic regression, C = 0.3</td></tr>
-              <tr><td>Validation</td><td>5-fold stratified cross-validation, grouped by tender</td></tr>
-              <tr><td>Training rule</td><td>at least 30 labels, with at least 10 of each class</td></tr>
-              <tr><td>Fallback</td><td>keyword matches, CPV match and TAK minus NIE votes, until a model passes the AUC threshold</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted" style="margin: 14px 0 0; line-height: 1.72;">
-          On 24 September 2026 the live model was version 84, trained on 437 labels. Only 36 of them are TAK, so the 94%
-          accuracy says little. The numbers to watch are the cross-validated AUC of 0.81, precision of 91% and recall of 68%.
+        <p class="muted" style="margin: 0; line-height: 1.72;">
+          A scikit-learn logistic regression on TF-IDF features of the notice text. It retrains every evening on the sales
+          team's answers and is checked with cross-validation. Most tenders are a no, so plain accuracy says little. I
+          judge the model on precision, recall and AUC instead.
         </p>
-        <figure class="shot">
-          <img src="/assets/shots/miltombot-model.webp" width="1030" height="704" loading="lazy"
-               alt="Admin Model page: current version v84 with cross-validated accuracy 94%, precision 91%, recall 68%, F1 74% and AUC 81%, above a chart of these metrics across versions v1 to v84." />
-          <figcaption class="label">Admin panel, model page, cross-validated metrics for every version since v1</figcaption>
-        </figure>
       </div>
 
       <div class="card" style="grid-column: 1 / -1;">
@@ -198,44 +181,6 @@
             by the simple keyword score, so a weak model never reaches the sales team.</p>
           </div>
         </div>
-      </div>
-
-      <div class="card" style="grid-column: 1 / -1;">
-        <h2>Architecture</h2>
-        <p class="muted" style="margin: 0 0 4px; font-size: 0.9rem; line-height: 1.65;">
-          Six Docker Compose services on one server. All ports bind to localhost, and Caddy terminates TLS for the public sites.
-        </p>
-        <div class="table-wrap" style="margin-top:10px;">
-          <table class="results-table kv-table">
-            <thead><tr><th>Service</th><th>Role</th></tr></thead>
-            <tbody>
-              <tr><td>db</td><td>PostgreSQL 16, 17 tables, schema managed by Alembic</td></tr>
-              <tr><td>migrate</td><td>runs the migrations once, before anything else starts</td></tr>
-              <tr><td>notifier</td><td>APScheduler: hourly fetch, retrain at 20:00, ops report at 21:00</td></tr>
-              <tr><td>admin</td><td>system health, keyword rules, model metrics, salesperson accounts</td></tr>
-              <tr><td>salesman</td><td>the tender deck, answers, claims and answer history</td></tr>
-              <tr><td>label_endpoint</td><td>signed label links for the email digest, which is switched off since the panel replaced it</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted" style="margin: 14px 0 0; line-height: 1.72;">
-          About 5,800 lines of Python: FastAPI, SQLAlchemy 2 with asyncpg, scikit-learn and selectolax. 212 tests run
-          against a real PostgreSQL database. ruff and mypy --strict must pass.
-        </p>
-        <figure class="shot">
-          <img src="/assets/shots/miltombot-admin.webp" width="1030" height="582" loading="lazy"
-               alt="Admin panel home: last BZP fetch with status OK, 9 new tenders and 17 answers in the last 24 hours, 110 leads in the pool, 67 active keywords, 5 CPV prefixes, and the active model v84 with a Retrain now button." />
-          <figcaption class="label">Admin panel, system health</figcaption>
-        </figure>
-      </div>
-
-      <div class="card" style="grid-column: 1 / -1;">
-        <h2>Open work</h2>
-        <ul class="muted open-list">
-          <li>Polish inflection. The keyword lists spell out every inflected form by hand. A morphological analyser such as Morfeusz2 would replace them.</li>
-          <li>Tender documents. The bot could read tank capacity and dimensions from the SWZ files. A first version downloaded the PDFs, but they did not fit on the 8.8 GB server disk, so I removed it.</li>
-          <li>LLM classification, which the sales team suggested for tenders that the keyword rules miss.</li>
-        </ul>
       </div>
 
     </section>
