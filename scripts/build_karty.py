@@ -209,10 +209,10 @@ def render_sheet(s, sheets):
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="/korepetycje/style.css"/>
-<link rel="stylesheet" href="{KATEX}/katex.min.css" crossorigin="anonymous"/>
+<link rel="stylesheet" href="{KATEX}/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"/>
 <link rel="stylesheet" href="/korepetycje/karty/karty.css"/>
-<script defer src="{KATEX}/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="{KATEX}/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{KATEX}/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="{KATEX}/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 <script defer src="/korepetycje/karty/karty.js"></script>
 </head>
 <body>
