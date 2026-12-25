@@ -100,17 +100,30 @@ def project_href(p, lang):
 DEMO_LABEL = {"en": "Curious?", "fr": "Curieux ?"}
 
 
-def render_card(p, index, lang, tone=None, demo=False):
+def split_title(title):
+    """Phones show only the name: the ": what it is" half goes in a .phone-cut span."""
+    m = re.search(r"\s?:\s", title)
+    if not m:
+        return esc(title)
+    return f'{esc(title[:m.start()])}<span class="phone-cut">{esc(title[m.start():])}</span>'
+
+
+def render_card(p, index, lang, tone=None, demo=False, compact=False):
     """tone: None (default signal), 'plain', or 'hold'.
     demo: the card carries the project's "Curious?" button (for
     projects with a "demo" key). A button may not sit inside a link, so that card
-    is a div and its title link is stretched over it (see components.css)."""
+    is a div and its title link is stretched over it (see components.css).
+    compact: home page, adds the project's one-line "brief" that phones show
+    in place of the description (see phone.css)."""
     title = (p.get("title") or {}).get(lang) or (p.get("title") or {}).get("en") or ""
     desc = (p.get("description") or {}).get(lang) or (p.get("description") or {}).get("en") or ""
     tags = p.get("tags") or []
     meta = p.get("meta") or []
     href = project_href(p, lang)
     idx_str = f"{index:02d}"
+    title_html = split_title(title) if compact else esc(title)
+    brief = (p.get("brief") or {}).get(lang) or desc
+    brief_html = f'<p class="hp-card__short">{esc(brief)}</p>' if compact else ""
 
     classes = "hp-card"
     if tone == "hold":
@@ -129,8 +142,8 @@ def render_card(p, index, lang, tone=None, demo=False):
             f'<span aria-hidden="true">{idx_str}</span>'
             f'<button class="hp-card__demo" type="button" data-demo="{esc(p["demo"])}">{DEMO_LABEL[lang]}</button></div>'
             f'<div class="hp-card__body">{kicker_html}'
-            f'<h3 class="hp-card__title"><a class="hp-card__link" href="{href}">{esc(title)}</a></h3>'
-            f'<p class="hp-card__summary">{esc(desc)}</p>'
+            f'<h3 class="hp-card__title"><a class="hp-card__link" href="{href}">{title_html}</a></h3>'
+            f'{brief_html}<p class="hp-card__summary">{esc(desc)}</p>'
             f'<div class="hp-card__foot">'
             f'<ul class="hp-tags" aria-label="Stack">{tags_html}</ul>'
             f'<span class="hp-card__go" aria-hidden="true">{GO_ARROW}</span>'
@@ -142,8 +155,8 @@ def render_card(p, index, lang, tone=None, demo=False):
         f'<div class="hp-card__index" aria-hidden="true">'
         f'<span>{idx_str}</span></div>'
         f'<div class="hp-card__body">{kicker_html}'
-        f'<h3 class="hp-card__title">{esc(title)}</h3>'
-        f'<p class="hp-card__summary">{esc(desc)}</p>'
+        f'<h3 class="hp-card__title">{title_html}</h3>'
+        f'{brief_html}<p class="hp-card__summary">{esc(desc)}</p>'
         f'<div class="hp-card__foot">'
         f'<ul class="hp-tags" aria-label="Stack">{tags_html}</ul>'
         f'<span class="hp-card__go" aria-hidden="true">{GO_ARROW}</span>'
@@ -191,7 +204,7 @@ def render_list(projects, lang, alternate_plain=False, lead_hold=False):
             tone = "hold"
         elif alternate_plain and (i % 2 == 0):
             tone = "plain"
-        out.append(render_card(p, i, lang, tone, demo=True))
+        out.append(render_card(p, i, lang, tone, demo=True, compact=lead_hold))
     return "\n".join(out)
 
 

@@ -16,6 +16,10 @@
       "en": "A desktop workbench for classical and state-space control. It has analysis plots, a block-diagram simulator and a MATLAB-style command window. Python and PySide6, 1236 tests.",
       "fr": "Un logiciel de bureau pour l'automatique classique et la représentation d'état. Il réunit des tracés d'analyse, un simulateur de schémas-blocs et une console de commandes façon MATLAB. Python et PySide6, 1236 tests."
     },
+    "brief": {
+      "en": "Control-systems workbench with a block-diagram simulator.",
+      "fr": "Atelier d'automatique avec un simulateur de schémas-blocs."
+    },
     "tags": [
       "Python",
       "PySide6",
@@ -41,6 +45,10 @@
     "description": {
       "en": "In production at MILTOM. Every hour it ranks new tenders for the sales team. Their answers train the next model.",
       "fr": "En production chez MILTOM. Toutes les heures, il classe les nouveaux appels d'offres pour l'équipe commerciale. Leurs réponses entraînent le modèle suivant."
+    },
+    "brief": {
+      "en": "Ranks new public tenders every hour for a sales team.",
+      "fr": "Classe toutes les heures les nouveaux marchés publics pour une équipe commerciale."
     },
     "tags": [
       "Python",
@@ -141,6 +149,10 @@
     "description": {
       "en": "An XGBoost ranking model orders F1 drivers from qualifying, practice, weather and race history. A race simulation with retirements turns the predictions into win and podium probabilities.",
       "fr": "Un modèle de classement XGBoost ordonne les pilotes de F1 à partir des qualifications, des essais libres, de la météo et de l'historique. Une simulation de course avec abandons en tire les probabilités de victoire et de podium."
+    },
+    "brief": {
+      "en": "Win and podium probabilities for every race.",
+      "fr": "Probabilités de victoire et de podium pour chaque course."
     },
     "tags": [
       "Machine Learning",

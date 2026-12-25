@@ -5,6 +5,7 @@
   var KEY = "hp-theme";
   var COLORS = { light: "#e7e8e3", dark: "#0e0f11" };
   var root = document.documentElement;
+  root.classList.add("js-nav");   // phones: header folds into a bar + burger from the first paint (phone.css)
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }

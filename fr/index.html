@@ -28,10 +28,11 @@
 <link href="https://www.leongorecki.eu/" hreflang="en" rel="alternate"/>
 <link href="https://www.leongorecki.eu/" hreflang="x-default" rel="alternate"/>
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
-<script src="/assets/theme.js"></script>
+<script src="/assets/theme.js?v=20261225"></script>
 <link rel="stylesheet" href="/assets/tokens.css?v=20261206" />
 <link rel="stylesheet" href="/assets/components.css?v=20261206" />
 <link rel="stylesheet" href="/assets/style.css?v=20261206" />
+<link rel="stylesheet" href="/assets/phone.css?v=20261225" />
 <link rel="stylesheet" href="/assets/corridor.css?v=20261206" />
 <script src="/assets/corridor.js?v=20261209"></script>
 <script type="application/ld+json">
@@ -89,7 +90,7 @@
 <div class="home-hero__major">
 <p class="home-hero__kicker"><span class="home-hero__rule" aria-hidden="true"></span><span class="label">Portfolio d&rsquo;ing&eacute;nierie</span></p>
 <h1 class="display home-hero__headline">Avions, robotique, contrôle</h1>
-<p class="lede home-hero__lede">Ing&eacute;nieur a&eacute;rospatial, je construis des syst&egrave;mes de commande, des cha&icirc;nes de simulation et des outils de ML. &Eacute;tudiant en master Contr&ocirc;le et Robotique (CORO&#8209;IMARO) &agrave; Centrale Nantes.</p>
+<p class="lede home-hero__lede">Ing&eacute;nieur a&eacute;rospatial<span class="phone-cut">, je construis des syst&egrave;mes de commande, des cha&icirc;nes de simulation et des outils de ML</span>. &Eacute;tudiant en master Contr&ocirc;le et Robotique<span class="phone-cut"> (CORO&#8209;IMARO)</span> &agrave; Centrale Nantes.</p>
 <div class="home-hero__actions-wrap">
 <div class="home-hero__actions">
 <a class="hp-btn hp-btn--primary" href="mailto:leon.gorecki.fr@proton.me"><span>M&rsquo;&eacute;crire</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></a>
@@ -100,6 +101,7 @@
 <a class="home-hero__tutoring" href="/korepetycje/" aria-label="Korepetycje&nbsp;: cours particuliers en physique, math&eacute;matiques et informatique">
 <span class="hp-sign hp-sign--info hp-sign--sm" aria-hidden="true"><span>Korepetycje</span></span>
 <span class="home-hero__tutoring-text">
+<span class="phone-only" lang="pl">fizyka, matma, IT</span>
 <span class="home-hero__tutoring-pl" lang="pl">Kontakt w sprawie korepetycji: fizyka, matematyka, informatyka</span>
 <span class="home-hero__tutoring-en small">Cours particuliers en physique, math&eacute;matiques et informatique</span>
 </span>
@@ -133,9 +135,9 @@
 <section class="home-projects" id="projects" aria-label="Projets s&eacute;lectionn&eacute;s">
 <div class="hp-card-list">
 <!-- projects:start -->
-<div class="hp-card hp-card--hold hp-card--demo"><div class="hp-card__index"><span aria-hidden="true">01</span><button class="hp-card__demo" type="button" data-demo="pendulum">Curieux ?</button></div><div class="hp-card__body"><h3 class="hp-card__title"><a class="hp-card__link" href="https://evans.leongorecki.eu/">Evans : un atelier d'automatique en Python</a></h3><p class="hp-card__summary">Un logiciel de bureau pour l'automatique classique et la représentation d'état. Il réunit des tracés d'analyse, un simulateur de schémas-blocs et une console de commandes façon MATLAB. Python et PySide6, 1236 tests.</p><div class="hp-card__foot"><ul class="hp-tags" aria-label="Stack"><li><span class="hp-tag">Python</span></li><li><span class="hp-tag">PySide6</span></li><li><span class="hp-tag">Control Systems</span></li><li><span class="hp-tag">SciPy</span></li></ul><span class="hp-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></span></div></div></div>
-<a class="hp-card" href="/fr/projects/miltombot.html"><div class="hp-card__index" aria-hidden="true"><span>02</span></div><div class="hp-card__body"><h3 class="hp-card__title">MILTOM-Bot : veille des marchés publics avec un classifieur entraîné par l'équipe commerciale</h3><p class="hp-card__summary">En production chez MILTOM. Toutes les heures, il classe les nouveaux appels d'offres pour l'équipe commerciale. Leurs réponses entraînent le modèle suivant.</p><div class="hp-card__foot"><ul class="hp-tags" aria-label="Stack"><li><span class="hp-tag">Python</span></li><li><span class="hp-tag">FastAPI</span></li><li><span class="hp-tag">PostgreSQL</span></li><li><span class="hp-tag">scikit-learn</span></li></ul><span class="hp-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></span></div></div></a>
-<a class="hp-card" href="https://undercut.leongorecki.eu/fr/"><div class="hp-card__index" aria-hidden="true"><span>03</span></div><div class="hp-card__body"><h3 class="hp-card__title">Prédicteur de Course F1</h3><p class="hp-card__summary">Un modèle de classement XGBoost ordonne les pilotes de F1 à partir des qualifications, des essais libres, de la météo et de l'historique. Une simulation de course avec abandons en tire les probabilités de victoire et de podium.</p><div class="hp-card__foot"><ul class="hp-tags" aria-label="Stack"><li><span class="hp-tag">Machine Learning</span></li><li><span class="hp-tag">XGBoost</span></li><li><span class="hp-tag">Python</span></li><li><span class="hp-tag">GitHub Actions</span></li></ul><span class="hp-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></span></div></div></a>
+<div class="hp-card hp-card--hold hp-card--demo"><div class="hp-card__index"><span aria-hidden="true">01</span><button class="hp-card__demo" type="button" data-demo="pendulum">Curieux ?</button></div><div class="hp-card__body"><h3 class="hp-card__title"><a class="hp-card__link" href="https://evans.leongorecki.eu/">Evans<span class="phone-cut"> : un atelier d'automatique en Python</span></a></h3><p class="hp-card__short">Atelier d'automatique avec un simulateur de schémas-blocs.</p><p class="hp-card__summary">Un logiciel de bureau pour l'automatique classique et la représentation d'état. Il réunit des tracés d'analyse, un simulateur de schémas-blocs et une console de commandes façon MATLAB. Python et PySide6, 1236 tests.</p><div class="hp-card__foot"><ul class="hp-tags" aria-label="Stack"><li><span class="hp-tag">Python</span></li><li><span class="hp-tag">PySide6</span></li><li><span class="hp-tag">Control Systems</span></li><li><span class="hp-tag">SciPy</span></li></ul><span class="hp-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></span></div></div></div>
+<a class="hp-card" href="/fr/projects/miltombot.html"><div class="hp-card__index" aria-hidden="true"><span>02</span></div><div class="hp-card__body"><h3 class="hp-card__title">MILTOM-Bot<span class="phone-cut"> : veille des marchés publics avec un classifieur entraîné par l'équipe commerciale</span></h3><p class="hp-card__short">Classe toutes les heures les nouveaux marchés publics pour une équipe commerciale.</p><p class="hp-card__summary">En production chez MILTOM. Toutes les heures, il classe les nouveaux appels d'offres pour l'équipe commerciale. Leurs réponses entraînent le modèle suivant.</p><div class="hp-card__foot"><ul class="hp-tags" aria-label="Stack"><li><span class="hp-tag">Python</span></li><li><span class="hp-tag">FastAPI</span></li><li><span class="hp-tag">PostgreSQL</span></li><li><span class="hp-tag">scikit-learn</span></li></ul><span class="hp-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></span></div></div></a>
+<a class="hp-card" href="https://undercut.leongorecki.eu/fr/"><div class="hp-card__index" aria-hidden="true"><span>03</span></div><div class="hp-card__body"><h3 class="hp-card__title">Prédicteur de Course F1</h3><p class="hp-card__short">Probabilités de victoire et de podium pour chaque course.</p><p class="hp-card__summary">Un modèle de classement XGBoost ordonne les pilotes de F1 à partir des qualifications, des essais libres, de la météo et de l'historique. Une simulation de course avec abandons en tire les probabilités de victoire et de podium.</p><div class="hp-card__foot"><ul class="hp-tags" aria-label="Stack"><li><span class="hp-tag">Machine Learning</span></li><li><span class="hp-tag">XGBoost</span></li><li><span class="hp-tag">Python</span></li><li><span class="hp-tag">GitHub Actions</span></li></ul><span class="hp-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></span></div></div></a>
 <!-- projects:end -->
 </div>
 <a class="hp-btn hp-btn--ghost home-projects__all" href="/fr/projects/" data-ui="allProjects"><span>Tous les projets</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(0 12 12)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12H18.5"></path><path d="M12 5.2L18.8 12L12 18.8"></path></g></svg></a>
@@ -150,8 +152,8 @@
 <dt>Code</dt><dd>Python, C++, MATLAB, Simulink</dd>
 <dt>ML</dt><dd>PyTorch, scikit-learn, XGBoost, NumPy</dd>
 <dt>Backend</dt><dd>FastAPI, PostgreSQL, SQLAlchemy, Docker, GH Actions</dd>
-<dt>Docs</dt><dd>LaTeX, r&eacute;daction technique</dd>
-<dt>Outils</dt><dd>Git, GitHub, Linux, Office</dd>
+<dt class="phone-cut">Docs</dt><dd class="phone-cut">LaTeX, r&eacute;daction technique</dd>
+<dt class="phone-cut">Outils</dt><dd class="phone-cut">Git, GitHub, Linux, Office</dd>
 <dt>Langues</dt><dd>Polonais, Anglais, Fran&ccedil;ais, Allemand</dd>
 </dl>
 </div>
@@ -283,7 +285,7 @@
 </footer>
 </main>
 </div>
-<script defer="" src="/assets/main.js?v=20261206"></script>
+<script defer="" src="/assets/main.js?v=20261225"></script>
 <script defer="" src="/assets/flipboard.js"></script>
 <script>
 (function() {

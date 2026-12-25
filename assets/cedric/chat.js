@@ -75,7 +75,11 @@
     const home = document.querySelector("[data-cedric-home]");
     let homeC = null, bluePokes = 0, invite = null;
     const blueHome = lines.blue_home || ["blub."];
-    const loadCity = () => import(BASE + "city/main.js");
+    const loadCity = () => import(BASE + "city/main.js?v=20261225");
+    const openCity = onClosed => loadCity().then(city => {
+      if (wrap.dataset.state !== "closed") shut();
+      return city.open({ lang, home: homeC, ocean: all && all.ocean, onClosed });
+    });
     function onHomePoke() {
       if (document.documentElement.dataset.cedric !== "blue") return false;   // normal coral pokes
       homeC.flick();
@@ -88,20 +92,13 @@
       invite.type = "button";
       homeC.root.appendChild(invite);
       invite.addEventListener("click", () => {
-        loadCity().then(city => {
-          if (wrap.dataset.state !== "closed") shut();
-          invite.remove();
-          invite = null;
-          homeC.root.classList.remove("is-inviting");
-          return city.open({
-            lang, home: homeC, ocean: all && all.ocean,
-            onClosed: () => { bluePokes = 0; homeC.root.querySelector(".cedric__btn").focus(); },
-          });
-        }).catch(() => {   // no city (old browser, offline): stay quiet, keep the page usable
+        const done = () => {
           if (invite) invite.remove();
           invite = null;
           homeC.root.classList.remove("is-inviting");
-        });
+        };
+        // no city (old browser, offline): stay quiet, keep the page usable
+        openCity(() => { bluePokes = 0; homeC.root.querySelector(".cedric__btn").focus(); }).then(done, done);
       });
       return true;
     }
@@ -143,6 +140,15 @@
     });
     head.append(h("span", "cchat__title", UI.title), h("span", "cchat__ref", "LG-03"), pin, close);
     const hero = h("div", "cchat__hero");
+    // Blue Cédric's trip, offered in the chat on every page (cedric.css shows it only while he is blue).
+    const trip = h("button", "ctrip ctrip--chat", lines.trip || "Take a trip with me?");
+    trip.type = "button";
+    trip.addEventListener("click", () => {
+      trip.disabled = true;
+      openCity(() => launcher.focus())
+        .catch(() => big.say("blub."))   // no city (old browser, offline)
+        .then(() => { trip.disabled = false; });
+    });
     const log = h("ol", "cchat__log");
     log.setAttribute("aria-live", "polite");
     const input = h("form", "cchat__input");
@@ -175,6 +181,7 @@
       launcher.setAttribute("aria-expanded", "true");
       if (!big) {
         big = Cedric.mount({ design, target: hero, fixed: false, lines, label: UI.poke });
+        hero.appendChild(trip);
         setTimeout(() => big.say(lines.chat.hello), 1300);
       }
       ta.focus();

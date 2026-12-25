@@ -67,17 +67,53 @@
     else (host.querySelector(".header-tools") || host).appendChild(badge);
   }
 
+  // Phones: burger button for the header (phone.css hides it above 640px)
+  function _initMenu() {
+    const root = document.documentElement;
+    const nav = document.querySelector(".header-inner .hp-signarray");
+    if (!nav) return;
+    const extra = document.createElement("a");
+    extra.className = "hp-sign hp-sign--direction hp-sign--sm nav-extra";
+    extra.href = _joinRoot("korepetycje/");
+    extra.lang = "pl";
+    extra.textContent = "Korepetycje";
+    nav.appendChild(extra);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-burger";
+    btn.setAttribute("aria-label", "Menu");
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true">' +
+        '<path class="bars" d="M3 5.5H21M3 12H21M3 18.5H21"/><path class="x" d="M5 5L19 19M19 5L5 19"/>' +
+      "</svg>";
+    nav.before(btn);   // before the links, so Tab goes from the button into the menu
+    const set = (open) => {
+      root.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    set(false);
+    btn.addEventListener("click", () => set(!root.classList.contains("menu-open")));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".site-header") || e.target.closest(".hp-sign--direction")) set(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !root.classList.contains("menu-open")) return;
+      set(false);
+      btn.focus();
+    });
+  }
+
   // Cedric the shrimp: "talk to Cedric" launcher in the corner (it replaced the back-to-top
   // button) and the home-page Cedric. Stylesheet first, then scripts in order.
   function _initCedric() {
-    const base = _siteRoot() + "assets/cedric/";
+    const base = _siteRoot() + "assets/cedric/", v = "?v=20261225";
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = base + "cedric.css";
+    css.href = base + "cedric.css" + v;
     css.onload = css.onerror = function () {
       ["design.js", "cedric.js", "chat.js"].forEach(function (f) {
         const s = document.createElement("script");
-        s.src = base + f;
+        s.src = base + f + v;
         s.async = false;
         document.head.appendChild(s);
       });
@@ -96,6 +132,7 @@
     a.setAttribute("href", lang === "fr" ? (_siteRoot() + "fr/projects/") : (_siteRoot() + "projects/"));
   });
   _initAiBadge(lang);
+  _initMenu();
   _initCedric();
 
   // "Curious?" demo buttons: load the demo's script on the first click only

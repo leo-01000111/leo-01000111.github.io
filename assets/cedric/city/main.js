@@ -198,7 +198,7 @@ export function open(ctx = {}) {
     const engine = createEngine(g, canvas, root);
     L2.engine = engine;
     const q = params.get("quality");
-    const phone = bench && (coarse || narrow);
+    const phone = bench && (touchOnly || narrow);
     engine.setTier(TIERS[q] ? q : (phone ? "low" : guessTier()), !!TIERS[q] || phone);
     events.on("escape", () => { if (g.ui && g.ui.escape()) return; L2.close(); }); // HUD overlays close first
 

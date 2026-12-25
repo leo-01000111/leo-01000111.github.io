@@ -1,0 +1,97 @@
+/* Phone layout (640px and below). Load after style.css. Apart from the hidden phone-only
+   elements, everything is inside one media query: tablet, desktop and corridor mode are untouched.
+   The menu rules need html.js-nav (theme.js) and the burger that main.js adds, so without
+   JavaScript the header keeps its plain row of signs. */
+.nav-burger, .nav-extra, .hp-card__short, .phone-only{ display: none; }
+
+@media (max-width: 640px){
+  html{ scroll-padding-top: 72px; }
+  body{ overflow-x: clip; } /* overflow-x:hidden would break position:sticky */
+  .wrap{ padding-bottom: 0; }
+
+  /* 1. Sticky bar + burger */
+  .js-nav .site-header{ position: sticky; top: 0; z-index: 50; height: 58px; padding-top: 0; padding-bottom: 0; }
+  .js-nav .header-inner{ display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-rows: 56px; align-items: center; gap: 0; min-height: 58px;
+    margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4); background: var(--ground); border-bottom: var(--stroke-bold) solid var(--rule); }
+  .js-nav .header-inner .hp-signarray{ display: contents; }
+  .js-nav .hp-signarray > .hp-sign--location{ grid-area: 1 / 1; justify-self: start; min-height: 36px; border-radius: var(--radius-plate); }
+  .nav-burger{ display: grid; place-items: center; grid-area: 1 / 2; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-plate);
+    background: var(--signal); color: var(--on-signal); cursor: pointer; }
+  .nav-burger svg{ width: 24px; height: 24px; }
+  .nav-burger .x, .menu-open .nav-burger .bars{ display: none; }
+  .menu-open .nav-burger .x{ display: inline; }
+  .js-nav .header-inner .hp-sign--direction, .js-nav .header-tools{ display: none; }
+  .js-nav.menu-open .header-inner .hp-sign--direction{ display: flex; grid-column: 1 / -1; min-height: 48px; font-size: 18px;
+    margin-bottom: 3px; border-radius: var(--radius-plate); }
+  .header-inner .hp-sign--direction span + svg{ margin-left: auto; }
+  .js-nav.menu-open .header-tools{ display: flex; grid-column: 1 / -1; justify-content: space-between; padding: var(--space-3) 0 var(--space-4); }
+  .js-nav .hp-lang button, .js-nav .hp-lang a, .js-nav .hp-lang span{ min-height: 40px; min-width: 44px; }
+
+  /* 2. Hero: name the job, two rows of buttons, one-line tutoring link */
+  .home-hero{ margin-top: var(--space-5); }
+  .home-hero__kicker, .home-hero__minor, .phone-cut{ display: none; }
+  .home-hero__headline{ font-size: clamp(42px, 13.4vw, 58px); margin-bottom: var(--space-3); }
+  .home-hero__lede{ font-size: 17px; line-height: 26px; margin-bottom: var(--space-4); }
+  .home-hero__actions-wrap{ display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: var(--space-2); }
+  .home-hero__actions{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-hero__actions .hp-btn{ padding: 0 var(--space-2); white-space: nowrap; }
+  .home-hero__tutoring{ min-height: 48px; padding: 0 var(--space-4) 0 0; gap: var(--space-3); }
+  .home-hero__tutoring .hp-sign{ min-height: 48px; }
+  .home-hero__tutoring-pl, .home-hero__tutoring-en{ display: none; }
+  .home-hero__tutoring .phone-only{ display: block; font-size: 14px; white-space: nowrap; }
+
+  /* 3. Section rhythm: 40px in place of 84px */
+  .home-marking{ margin: 40px 0 var(--space-4); }
+  .home-projects{ margin: 0 0 40px; }
+  .home-columns{ margin: 40px 0; gap: 40px; }
+
+  /* 4. Project rows: number | title + arrow, one sentence, one line of stack */
+  .hp-card-list{ gap: var(--space-3); }
+  .home-projects .hp-card{ grid-template-columns: 52px minmax(0, 1fr); min-height: 0; }
+  .home-projects .hp-card__index{ min-height: 0; }
+  .home-projects .hp-card__index span{ font-size: 32px; left: 0; right: 0; top: 14px; bottom: auto; text-align: center; letter-spacing: -.04em; }
+  .home-projects .hp-card__body{ position: relative; padding: 14px var(--space-3) 14px 14px; gap: 6px; }
+  .home-projects .hp-card__title{ font-size: 21px; padding-right: 36px; }
+  .home-projects .hp-card__title .phone-cut, .home-projects .hp-card__summary{ display: none; }
+  .hp-card__short{ display: block; margin: 0; font-size: 15px; line-height: 22px; }
+  .home-projects .hp-card__foot{ margin: 0; flex-wrap: nowrap; }
+  .home-projects .hp-card__go{ position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; }
+  .home-projects .hp-tags{ flex-wrap: nowrap; gap: 0; }
+  .home-projects .hp-tags li:nth-child(n+4){ display: none; }
+  .home-projects .hp-tag{ display: inline; padding: 0; box-shadow: none; color: var(--ink-muted); white-space: nowrap; }
+  .home-projects .hp-tags li + li .hp-tag::before{ content: "\00b7"; margin: 0 6px; }
+  .home-projects .hp-card--demo .hp-card__body{ padding-bottom: 60px; }
+  .home-projects .hp-card--demo .hp-card__index{ position: static; }
+  .home-projects .hp-card--demo .hp-card__index span{ right: auto; width: 52px; }
+  .hp-card__demo{ right: auto; left: 66px; bottom: 14px; min-height: 40px; background: var(--hold); color: var(--on-hold); box-shadow: none; }
+  .home-projects__all{ width: 100%; margin-top: var(--space-3); }
+
+  /* 5. Skills, activity, background */
+  .home-skills > .sr-only, .home-background > .sr-only{ position: static; width: auto; height: auto; overflow: visible; clip: auto;
+    margin: 0 0 var(--space-3); font: 720 26px/1.1 var(--font-display); letter-spacing: -.01em; }
+  .home-skills__list{ gap: 6px var(--space-4); font-size: 15px; line-height: 22px; }
+  .home-contrib{ margin-top: var(--space-5); }
+  html .home-flip, html .home-cedric{ display: none; }
+  .home-tl-entry{ padding-bottom: var(--space-4); }
+  .home-tl-title{ line-height: 22px; }
+  .home-tl-org{ margin: 0; }
+  .home-tl-desc{ display: none; }
+
+  /* 6. Contact: one statement, one button; the footer has the other links */
+  .home-contact{ margin: 0 0 var(--space-5); }
+  .home-contact__minor{ display: none; }
+  .home-contact__major{ gap: var(--space-3); }
+  .home-contact__lede{ font-size: 17px; line-height: 26px; }
+  .home-contact .hp-btn{ width: 100%; }
+  html .site-footer{ padding: 0 0 var(--space-5); }
+  .site-footer__row{ padding-right: 72px; }
+
+  /* 7. Cedric: one entry point, small enough to sit in the corner.
+     The html prefix outranks cedric.css, which main.js loads after this file. */
+  html .cchat__launcher{ width: 56px; height: 56px; right: 12px; bottom: 12px; padding: 4px; }
+  html .cchat__face{ padding: 0; }
+  html .cchat__label{ display: none; }
+}
+
+/* Smallest phones: two stack tags fit on one line, three don't */
+@media (max-width: 359px){ .home-projects .hp-tags li:nth-child(n+3){ display: none; } }
