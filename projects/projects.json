@@ -13,8 +13,8 @@
       "fr": "Evans : un atelier d'automatique en Python"
     },
     "description": {
-      "en": "A desktop workbench for classical and state-space control. It has analysis plots, a block-diagram simulator and a MATLAB-style command window. Python and PySide6, 1236 tests.",
-      "fr": "Un logiciel de bureau pour l'automatique classique et la représentation d'état. Il réunit des tracés d'analyse, un simulateur de schémas-blocs et une console de commandes façon MATLAB. Python et PySide6, 1236 tests."
+      "en": "A desktop workbench for classical and state-space control. It has analysis plots, a block-diagram simulator and a MATLAB-style command window. Python and PySide6, over 8,700 tests.",
+      "fr": "Un logiciel de bureau pour l'automatique classique et la représentation d'état. Il réunit des tracés d'analyse, un simulateur de schémas-blocs et une console de commandes façon MATLAB. Python et PySide6, plus de 8 700 tests."
     },
     "brief": {
       "en": "Control-systems workbench with a block-diagram simulator.",
@@ -31,6 +31,7 @@
   {
     "id": 3,
     "slug": "lgflow",
+    "featuredOrder": 2,
     "href": "https://lgflow.leongorecki.eu/",
     "short": "LG-Flow",
     "code": "OPS",
@@ -39,8 +40,12 @@
       "fr": "LG-Flow : un simulateur d'écoulements open source"
     },
     "description": {
-      "en": "A desktop app and solver for 2D incompressible flow, in C++20 with Qt. Finite volumes with SIMPLE coupling, validated against the Ghia et al. cavity benchmark and the Poiseuille profile.",
-      "fr": "Une application de bureau et un solveur pour les écoulements incompressibles 2D, en C++20 avec Qt. Volumes finis avec couplage SIMPLE, validés sur la cavité entraînée de Ghia et al. et sur le profil de Poiseuille."
+      "en": "A desktop app and finite-volume solver for incompressible flow in 2D and 3D, in C++20 with Qt. It also computes heat and turbulence. Tested against published results, including NASA cases.",
+      "fr": "Une application de bureau et un solveur volumes finis pour les écoulements incompressibles 2D et 3D, en C++20 avec Qt. Il calcule aussi la chaleur et la turbulence. Testé sur des résultats publiés, dont des cas de la NASA."
+    },
+    "brief": {
+      "en": "Desktop app that simulates air and water flow in 2D and 3D.",
+      "fr": "Application de bureau qui simule l'air et l'eau en 2D et 3D."
     },
     "tags": [
       "C++",
@@ -55,7 +60,7 @@
     "slug": "f1predictor",
     "href": "https://undercut.leongorecki.eu/",
     "href_fr": "https://undercut.leongorecki.eu/fr/",
-    "short": "F1 Predictor",
+    "short": "Undercut",
     "featuredOrder": 3,
     "code": "ML",
     "meta": [
@@ -63,16 +68,16 @@
       "Live"
     ],
     "title": {
-      "en": "F1 Race Predictor",
-      "fr": "Prédicteur de Course F1"
+      "en": "Undercut: F1 podium predictions, scored in public",
+      "fr": "Undercut : pronostics de podium F1, notés en public"
     },
     "description": {
-      "en": "An XGBoost ranking model orders F1 drivers from qualifying, practice, weather and race history. A race simulation with retirements turns the predictions into win and podium probabilities.",
-      "fr": "Un modèle de classement XGBoost ordonne les pilotes de F1 à partir des qualifications, des essais libres, de la météo et de l'historique. Une simulation de course avec abandons en tire les probabilités de victoire et de podium."
+      "en": "Predicts the podium of every Grand Prix after qualifying, then scores it against the result. An XGBoost ranking model feeds 10,000 simulated races. In 2026 it called 15 of 23 winners.",
+      "fr": "Prédit le podium de chaque Grand Prix après les qualifications, puis le compare au résultat. Un modèle de classement XGBoost alimente 10 000 courses simulées. En 2026, il a trouvé 15 vainqueurs sur 23."
     },
     "brief": {
-      "en": "Win and podium probabilities for every race.",
-      "fr": "Probabilités de victoire et de podium pour chaque course."
+      "en": "F1 podium predictions, scored against every result.",
+      "fr": "Pronostics de podium F1, comparés à chaque résultat."
     },
     "tags": [
       "Machine Learning",
@@ -85,7 +90,6 @@
     "id": 7,
     "slug": "miltombot",
     "short": "MILTOM-Bot",
-    "featuredOrder": 2,
     "code": "OPS",
     "meta": [
       "2026",
