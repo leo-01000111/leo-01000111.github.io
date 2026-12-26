@@ -270,5 +270,25 @@
       "Python",
       "HTML/CSS"
     ]
+  },
+  {
+    "id": 12,
+    "slug": "machine",
+    "href": "https://machine.leongorecki.eu/",
+    "short": "MACHINE",
+    "code": "OPS",
+    "title": {
+      "en": "MACHINE: an AI agent with no assignment",
+      "fr": "MACHINE : un agent IA sans consigne"
+    },
+    "description": {
+      "en": "An AI agent runs on its own once a week, with a small budget and no instructions. Everything it makes goes in a house you can walk around: films, stories, games, music and maps.",
+      "fr": "Un agent IA tourne seul une fois par semaine, avec un petit budget et sans instructions. Tout ce qu'il produit est exposé dans une maison à visiter : films, histoires, jeux, musique et cartes."
+    },
+    "tags": [
+      "AI Agents",
+      "Automation",
+      "Generative"
+    ]
   }
 ]
