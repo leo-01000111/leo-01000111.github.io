@@ -96,7 +96,7 @@ a.hp-card:hover, a.hp-card:focus-visible, .hp-card:has(> .hp-card__body .hp-card
 a.hp-card:hover .hp-card__go svg, .hp-card:has(.hp-card__link:hover) .hp-card__go svg { transform: translateX(3px); }
 .hp-card--hold .hp-card__index { background: var(--hold); color: var(--on-hold); }
 .hp-card--plain .hp-card__index { background: var(--plate); color: var(--on-plate); }
-/* A card with its own button (the Evans demo): the card is a div, the title link
+/* A card with its own button (the "Curious?" demos): the card is a div, the title link
    is stretched over the whole card, and the button sits above that link. */
 .hp-card__link { color: inherit; text-decoration: none; outline: none; }
 .hp-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
@@ -105,6 +105,8 @@ a.hp-card:hover .hp-card__go svg, .hp-card:has(.hp-card__link:hover) .hp-card__g
   padding: 0 var(--space-3); border: 0; border-radius: var(--radius-plate); background: var(--on-hold); color: var(--hold);
   font: 760 15px/1 var(--font-display); font-stretch: var(--stretch-sign); letter-spacing: .02em; cursor: pointer;
   box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink); transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out); }
+.hp-card:not(.hp-card--hold) .hp-card__demo { background: var(--on-signal); color: var(--signal); }
+.hp-card.hp-card--plain .hp-card__demo { background: var(--signal); color: var(--on-signal); }
 .hp-card__demo:hover { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), 3px 3px 0 var(--ink); }
 .hp-card__demo:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 620px) { .hp-card { grid-template-columns: 1fr; } .hp-card__index { min-height: 96px; } .hp-card__index span { font-size: 120px; bottom: -20px; } }

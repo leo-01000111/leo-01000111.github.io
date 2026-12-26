@@ -1101,3 +1101,17 @@ figure.shot .theme-night{ display: none; }
   .pend__arch{ display: none; }
   .pend__head{ gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-3); }
 }
+
+/* ——— "Curious?" demo on the LG-Flow card: wind tunnel (assets/windtunnel.js), in the same dialog ——— */
+.tunnel .pend__stage{ background-image: none; }
+.tunnel .pend__stage canvas{ cursor: crosshair; }
+.tunnel .pend__stage canvas.is-grabbable{ cursor: grab; }
+.tunnel .pend__stage canvas.is-grabbing{ cursor: grabbing; }
+.tunnel .pend__hint{ flex: 1 1 auto; }
+.tunnel__tilt{ display: inline-flex; align-items: center; gap: 8px; font: 400 12px/1.3 var(--font-mono); color: var(--ink-muted); }
+.tunnel__tilt input{ width: 150px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.tunnel__tilt output{ min-width: 4ch; text-align: right; color: var(--ink); }
+.tunnel__out{ margin: 0; font: 400 12px/1.3 var(--font-mono); color: var(--ink-muted); white-space: nowrap; }
+.tunnel__out b{ display: inline-block; min-width: 4ch; margin-right: 6px; font-size: 14px; color: var(--ink); }
+@media (max-width: 1000px){ .tunnel .pend__bar{ flex-wrap: wrap; gap: 6px var(--space-4); } .tunnel .pend__hint{ flex-basis: 100%; } .tunnel__tilt{ flex: 1 1 auto; } .tunnel__tilt input{ flex: 1 1 60px; min-width: 60px; } }
+@media (max-width: 760px), (max-height: 560px){ .tunnel .pend__modes{ flex: 1 1 auto; } .tunnel .pend__mode{ padding: 0 8px; font-size: 13px; } }

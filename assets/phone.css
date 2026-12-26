@@ -64,6 +64,7 @@
   .home-projects .hp-card--demo .hp-card__index{ position: static; }
   .home-projects .hp-card--demo .hp-card__index span{ right: auto; width: 52px; }
   .hp-card__demo{ right: auto; left: 66px; bottom: 14px; min-height: 40px; background: var(--hold); color: var(--on-hold); box-shadow: none; }
+  .hp-card:not(.hp-card--hold) .hp-card__demo{ background: var(--signal); color: var(--on-signal); }
   .home-projects__all{ width: 100%; margin-top: var(--space-3); }
 
   /* 5. Skills, activity, background */

@@ -136,16 +136,21 @@
   _initCedric();
 
   // "Curious?" demo buttons: load the demo's script on the first click only
+  const DEMOS = {
+    pendulum: { src: "/assets/pendulum.js?v=20261206", name: "PendulumDemo" },
+    windtunnel: { src: "/assets/windtunnel.js?v=20261226", name: "WindTunnelDemo" },
+  };
   document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest('[data-demo="pendulum"]');
-    if (!b) return;
+    const b = e.target.closest && e.target.closest("[data-demo]");
+    const demo = b && DEMOS[b.dataset.demo];
+    if (!demo) return;
     e.preventDefault();
-    if (window.PendulumDemo) { window.PendulumDemo.open(); return; }
+    if (window[demo.name]) { window[demo.name].open(); return; }
     if (b.dataset.loading) return;
     b.dataset.loading = "1";
     const s = document.createElement("script");
-    s.src = "/assets/pendulum.js?v=20261206";
-    s.onload = () => { delete b.dataset.loading; window.PendulumDemo.open(); };
+    s.src = demo.src;
+    s.onload = () => { delete b.dataset.loading; window[demo.name].open(); };
     s.onerror = () => { delete b.dataset.loading; };
     document.head.appendChild(s);
   });
