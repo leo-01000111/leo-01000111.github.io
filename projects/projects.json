@@ -29,86 +29,6 @@
     ]
   },
   {
-    "id": 7,
-    "slug": "miltombot",
-    "short": "MILTOM-Bot",
-    "featuredOrder": 2,
-    "code": "OPS",
-    "meta": [
-      "2026",
-      "Miltom"
-    ],
-    "title": {
-      "en": "MILTOM-Bot: public-tender monitoring with a classifier trained by the sales team",
-      "fr": "MILTOM-Bot : veille des marchés publics avec un classifieur entraîné par l'équipe commerciale"
-    },
-    "description": {
-      "en": "In production at MILTOM. Every hour it ranks new tenders for the sales team. Their answers train the next model.",
-      "fr": "En production chez MILTOM. Toutes les heures, il classe les nouveaux appels d'offres pour l'équipe commerciale. Leurs réponses entraînent le modèle suivant."
-    },
-    "brief": {
-      "en": "Ranks new public tenders every hour for a sales team.",
-      "fr": "Classe toutes les heures les nouveaux marchés publics pour une équipe commerciale."
-    },
-    "tags": [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "scikit-learn",
-      "Docker"
-    ]
-  },
-  {
-    "id": 9,
-    "slug": "mostmobilemouse",
-    "short": "MostMobileMouse",
-    "featuredOrder": 7,
-    "code": "GNC",
-    "meta": [
-      "2026",
-      "In progress"
-    ],
-    "title": {
-      "en": "MostMobileMouse: a phone as a desk mouse",
-      "fr": "MostMobileMouse : un téléphone comme souris de bureau"
-    },
-    "description": {
-      "en": "A phone lies face-down on the desk and works as a mouse. The rear camera tracks the ceiling, and the IMU sets the scale and detects taps and lifts. Work in progress.",
-      "fr": "Un téléphone posé face contre le bureau sert de souris. La caméra arrière suit le plafond, et la centrale inertielle fixe l'échelle et détecte les tapes et les levées. Projet en cours."
-    },
-    "tags": [
-      "Sensor Fusion",
-      "Computer Vision",
-      "Kotlin",
-      "Python",
-      "Android"
-    ]
-  },
-  {
-    "id": 1,
-    "slug": "project1",
-    "short": "BEng thesis",
-    "code": "GNC",
-    "meta": [
-      "2025",
-      "Thesis"
-    ],
-    "title": {
-      "en": "BEng Thesis: PPO vs Robust MPC on a Simulated Roomba",
-      "fr": "Mémoire de licence : PPO vs MPC robuste sur un Roomba simulé"
-    },
-    "description": {
-      "en": "Tube robust MPC and PPO compared on a simulated robot, with and without GNSS. The metrics are stability, tracking accuracy, robustness and computing cost.",
-      "fr": "Tube RMPC et PPO comparés sur un robot simulé, avec et sans GNSS. Les critères sont la stabilité, la précision de suivi, la robustesse et le coût de calcul."
-    },
-    "tags": [
-      "Control",
-      "Reinforcement Learning",
-      "Robust MPC",
-      "Python"
-    ]
-  },
-  {
     "id": 3,
     "slug": "lgflow",
     "href": "https://lgflow.leongorecki.eu/",
@@ -159,6 +79,110 @@
       "XGBoost",
       "Python",
       "GitHub Actions"
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "miltombot",
+    "short": "MILTOM-Bot",
+    "featuredOrder": 2,
+    "code": "OPS",
+    "meta": [
+      "2026",
+      "Miltom"
+    ],
+    "title": {
+      "en": "MILTOM-Bot: public-tender monitoring with a classifier trained by the sales team",
+      "fr": "MILTOM-Bot : veille des marchés publics avec un classifieur entraîné par l'équipe commerciale"
+    },
+    "description": {
+      "en": "In production at MILTOM. Every hour it ranks new tenders for the sales team. Their answers train the next model.",
+      "fr": "En production chez MILTOM. Toutes les heures, il classe les nouveaux appels d'offres pour l'équipe commerciale. Leurs réponses entraînent le modèle suivant."
+    },
+    "brief": {
+      "en": "Ranks new public tenders every hour for a sales team.",
+      "fr": "Classe toutes les heures les nouveaux marchés publics pour une équipe commerciale."
+    },
+    "tags": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "scikit-learn",
+      "Docker"
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "postapocpp",
+    "short": "Post-Apocalyptic C++",
+    "code": "EDU",
+    "meta": [
+      "2026",
+      "Centrale Nantes"
+    ],
+    "title": {
+      "en": "Post-Apocalyptic C++: an offline exam kit",
+      "fr": "Post-Apocalyptic C++ : un kit d'examen hors ligne"
+    },
+    "description": {
+      "en": "A C++ exam kit for a drive: cheat-sheets, compiling algorithm templates and a solved past exam, searchable from one page that works without internet.",
+      "fr": "Un kit d'examen C++ pour clé USB : antisèches, modèles d'algorithmes qui compilent et un ancien examen résolu, consultables depuis une seule page qui marche sans internet."
+    },
+    "tags": [
+      "C++",
+      "Bash",
+      "Python",
+      "HTML/CSS"
+    ]
+  },
+  {
+    "id": 1,
+    "slug": "project1",
+    "short": "BEng thesis",
+    "code": "GNC",
+    "meta": [
+      "2025",
+      "Thesis"
+    ],
+    "title": {
+      "en": "BEng Thesis: PPO vs Robust MPC on a Simulated Roomba",
+      "fr": "Mémoire de licence : PPO vs MPC robuste sur un Roomba simulé"
+    },
+    "description": {
+      "en": "Tube robust MPC and PPO compared on a simulated robot, with and without GNSS. The metrics are stability, tracking accuracy, robustness and computing cost.",
+      "fr": "Tube RMPC et PPO comparés sur un robot simulé, avec et sans GNSS. Les critères sont la stabilité, la précision de suivi, la robustesse et le coût de calcul."
+    },
+    "tags": [
+      "Control",
+      "Reinforcement Learning",
+      "Robust MPC",
+      "Python"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "mostmobilemouse",
+    "short": "MostMobileMouse",
+    "featuredOrder": 7,
+    "code": "GNC",
+    "meta": [
+      "2026",
+      "In progress"
+    ],
+    "title": {
+      "en": "MostMobileMouse: a phone as a desk mouse",
+      "fr": "MostMobileMouse : un téléphone comme souris de bureau"
+    },
+    "description": {
+      "en": "A phone lies face-down on the desk and works as a mouse. The rear camera tracks the ceiling, and the IMU sets the scale and detects taps and lifts. Work in progress.",
+      "fr": "Un téléphone posé face contre le bureau sert de souris. La caméra arrière suit le plafond, et la centrale inertielle fixe l'échelle et détecte les tapes et les levées. Projet en cours."
+    },
+    "tags": [
+      "Sensor Fusion",
+      "Computer Vision",
+      "Kotlin",
+      "Python",
+      "Android"
     ]
   },
   {
@@ -245,30 +269,6 @@
       "Web Audio",
       "ADS-B",
       "JavaScript"
-    ]
-  },
-  {
-    "id": 11,
-    "slug": "postapocpp",
-    "short": "Post-Apocalyptic C++",
-    "code": "EDU",
-    "meta": [
-      "2026",
-      "Centrale Nantes"
-    ],
-    "title": {
-      "en": "Post-Apocalyptic C++: an offline exam kit",
-      "fr": "Post-Apocalyptic C++ : un kit d'examen hors ligne"
-    },
-    "description": {
-      "en": "A C++ exam kit for a drive: cheat-sheets, compiling algorithm templates and a solved past exam, searchable from one page that works without internet.",
-      "fr": "Un kit d'examen C++ pour clé USB : antisèches, modèles d'algorithmes qui compilent et un ancien examen résolu, consultables depuis une seule page qui marche sans internet."
-    },
-    "tags": [
-      "C++",
-      "Bash",
-      "Python",
-      "HTML/CSS"
     ]
   },
   {
