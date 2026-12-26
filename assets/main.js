@@ -139,6 +139,7 @@
   const DEMOS = {
     pendulum: { src: "/assets/pendulum.js?v=20261206", name: "PendulumDemo" },
     windtunnel: { src: "/assets/windtunnel.js?v=20261226", name: "WindTunnelDemo" },
+    undercut: { src: "/assets/undercut.js?v=20261227", name: "UndercutDemo" },
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-demo]");

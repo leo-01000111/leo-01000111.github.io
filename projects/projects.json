@@ -61,6 +61,7 @@
     "slug": "f1predictor",
     "href": "https://undercut.leongorecki.eu/",
     "href_fr": "https://undercut.leongorecki.eu/fr/",
+    "demo": "undercut",
     "short": "Undercut",
     "featuredOrder": 3,
     "code": "ML",
